@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SNLP Model Paper – PEC-CS-D-701</title>
+<style>
+:root{--bg:#000;--tx:#e8e8e8;--mu:#8d8d8d;--ac:#5eead4;--hi:#ff5c5c;--md:#fbbf24;--lo:#60a5fa;--cd:#0a0a0a;--bd:#232323;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:var(--tx);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:14px;max-width:760px;margin-inline:auto}
+h1{font-size:21px;margin:6px 0 2px;color:var(--ac)}
+h2{font-size:16px;margin:26px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--bd);color:var(--ac)}
+.sub,.mu{color:var(--mu);font-size:13px}
+.box{background:var(--cd);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;margin:10px 0}
+.q{background:var(--cd);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;margin:10px 0}
+.qh{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;font-weight:600;margin-bottom:6px}
+.tag{flex:none;font-size:11px;font-weight:700;border-radius:20px;padding:2px 8px;border:1px solid;white-space:nowrap}
+.hi{color:var(--hi)}.md{color:var(--md)}.lo{color:var(--lo)}
+.tag small{font-weight:400;color:var(--mu);display:block;font-size:10px;text-align:right}
+ul,ol{margin:4px 0;padding-left:20px}li{margin:2px 0}
+b{color:#fff}.k{color:var(--ac)}
+code{background:#151515;padding:1px 5px;border-radius:4px;color:var(--md);font-size:13px}
+.sc{overflow-x:auto}
+table{border-collapse:collapse;font-size:13px;min-width:100%}td,th{border:1px solid var(--bd);padding:5px 7px;text-align:left;vertical-align:top}th{color:var(--ac)}
+.m{color:var(--mu);font-size:12px}
+</style></head><body>
+<h1>SNLP Model Paper</h1>
+<div class="sub">PEC-CS-D-701 · 3 hrs · 75 marks · built from Dec 2023, 2024, 2025 papers</div>
+<div class="box"><b>Game plan:</b> Part A: all 10 (15 marks). Part B: any 4 of 6 (60 marks).<br>
+<b>Pick these first:</b> Q3 (HMM) → Q4 (Parsing) → Q5 (ATN/RTN) → Q2 (ASR). Backups: Q6, Q7.<br>
+<span class="hi">🔴 HIGH = 3 of 3 years</span> · <span class="md">🟡 MED = 2 of 3</span> · <span class="lo">🔵 LOW = 1</span></div>
+
+<h2>PART A: 1.5 marks each (2-3 lines each)</h2>
+
+<div class="q"><div class="qh"><span>1(a) What is Morphology? Why morphological analysis?</span><span class="tag hi">HIGH ×3<small>2023·24·25</small></span></div>
+Study of word structure: how words form from morphemes (root + prefix/suffix), e.g. <i>un-happi-ness</i>. Needed to find root and POS, handle inflections (run/running), reduce vocabulary size, and for spell-check, MT, and morphologically rich languages like Hindi.</div>
+
+<div class="q"><div class="qh"><span>1(b) Word Error Rate (WER) and its significance</span><span class="tag md">MED ×2<small>2023·24</small></span></div>
+<code>WER = (S + D + I) / N × 100</code> where S = substitutions, D = deletions, I = insertions, N = words in the reference. Lower WER means a more accurate ASR system; it is the standard benchmark for comparing ASR systems.</div>
+
+<div class="q"><div class="qh"><span>1(c) Natural vs formal language</span><span class="tag md">MED ×2<small>2023·24</small></span></div>
+Natural language (Hindi, English) evolved naturally, is ambiguous and has irregular rules, e.g. “I saw her duck”. Formal language (C, regex, Prolog) is designed, has strict precise syntax and is unambiguous, e.g. <code>a = b + c;</code></div>
+
+<div class="q"><div class="qh"><span>1(d) Impact of speaker variability on speech recognition</span><span class="tag md">MED ×2<small>2023·24</small></span></div>
+Accent, pitch, speed, age and gender make the same word sound different, so accuracy drops for unseen speakers. Remedies: train on diverse data, speaker adaptation, normalisation (e.g. VTLN).</div>
+
+<div class="q"><div class="qh"><span>1(e) Show in transformational grammar (passive)</span><span class="tag md">MED ×2<small>2023·24</small></span></div>
+Active: <i>John eats the apple</i> (NP1 + V + NP2). Rule: NP2 + be + V(past participle) + by + NP1 → <b>The apple is eaten by John.</b> “Umesh was killed”: deep structure = <i>Someone killed Umesh</i>; the passive transformation moves the object to subject and drops the agent.</div>
+
+<div class="q"><div class="qh"><span>1(f) Left-associative / left-recursive grammar</span><span class="tag md">MED ×2<small>2024·25</small></span></div>
+Left-associative grammar (LA-grammar): parses left to right, adding one word at a time to the sentence start, in linear time. Left-recursive: rule <code>A → Aα</code>; top-down parsers loop forever on it. Fix: <code>A → βA′</code>, <code>A′ → αA′ | ε</code>.</div>
+
+<div class="q"><div class="qh"><span>1(g) Tokenization / Lemmatization</span><span class="tag md">MED ×2<small>2023·24</small></span></div>
+Tokenization: splitting text into tokens (words, punctuation), “I love NLP” → [I, love, NLP]. Lemmatization: reducing a word to its dictionary base form using morphology and POS, e.g. <i>better → good, running → run</i>.</div>
+
+<div class="q"><div class="qh"><span>1(h) Ambiguity in NL and how it is resolved</span><span class="tag hi">HIGH ×3<small>2023·24·25</small></span></div>
+One input has multiple interpretations (“I saw the man with a telescope”). Resolved using context, POS tagging, word sense disambiguation, probabilistic parsing (PCFG) and world knowledge.</div>
+
+<div class="q"><div class="qh"><span>1(i) Applications of NLP / ASR (give two to five)</span><span class="tag hi">HIGH ×3<small>2023·24·25</small></span></div>
+Machine translation, voice assistants (Alexa, Siri), chatbots, sentiment analysis, speech-to-text captioning, spam filtering, summarisation.</div>
+
+<div class="q"><div class="qh"><span>1(j) Challenges for ASR in noise / why NLP is difficult</span><span class="tag md">MED ×2<small>2023</small></span></div>
+Noise: background sound, overlapping speakers, reverberation and low signal-to-noise ratio confuse the acoustic model. Fixes: noise suppression, beamforming, robust features (MFCC). NLP is hard due to ambiguity, context dependence, slang and idioms.</div>
+
+<h2>PART B: attempt any 4, 15 marks each</h2>
+
+<div class="q"><div class="qh"><span>Q2 (a) Major steps of ASR (10) (b) Prosody and naturalness (5)</span><span class="tag hi">HIGH ×3<small>2023 (15) · 2024 (10+5) · 2025 (1.5)</small></span></div>
+<b>(a) ASR pipeline:</b>
+<ol><li><b>Speech capture:</b> microphone → digital signal (sampling).</li>
+<li><b>Pre-processing:</b> noise removal, end-point detection.</li>
+<li><b>Feature extraction:</b> framing (~25 ms) → MFCC vectors.</li>
+<li><b>Acoustic model:</b> maps features to phonemes (HMM/DNN).</li>
+<li><b>Pronunciation lexicon:</b> phoneme sequences → words.</li>
+<li><b>Language model:</b> n-gram gives P(word sequence).</li>
+<li><b>Decoder:</b> Viterbi search for <code>W* = argmax P(O|W)·P(W)</code>.</li>
+<li><b>Output text.</b></li></ol>
+<div class="m">Draw the block diagram: Speech → Pre-processing → Features → Decoder (with Acoustic Model, Lexicon, Language Model) → Text.</div>
+<b>(b) Prosody:</b> rhythm, stress, intonation, pitch, duration and pauses of speech. In recognition it helps with sentence boundaries, question vs statement and emotion. In synthesis, without prosody speech sounds robotic; correct prosody makes it natural and expressive.</div>
+
+<div class="q"><div class="qh"><span>Q3 (a) HMM in speech recognition + hidden vs observable states (10) (b) POS tagging (5)</span><span class="tag hi">HIGH ×3<small>HMM: 2023·24·25 · POS: 2023·24·25</small></span></div>
+<b>(a) HMM</b> is a probabilistic model of a system with hidden states that emit observations. Components: states <b>Q</b>, observations <b>O</b>, transition probabilities <b>A</b>, emission probabilities <b>B</b>, initial probabilities <b>π</b>.<br>
+<b>Hidden vs observable:</b> hidden = states we cannot see directly (phonemes / sub-phone states); observable = what we measure (acoustic feature vectors).<br>
+<b>Example:</b> Weather is hidden (Rainy/Sunny); we only see the activity (walk, shop, clean). From the activity sequence we infer the weather sequence. Likewise in ASR, from sound features we infer the phoneme sequence.<br>
+<b>Role in ASR:</b> each phoneme/word is a left-to-right HMM; the Viterbi algorithm finds the most probable state sequence for the input.<br>
+<b>3 problems:</b> Evaluation (Forward algorithm), Decoding (Viterbi), Learning (Baum-Welch).<br><br>
+<b>(b) POS tagging:</b> assigning a grammatical category (noun, verb, adjective…) to each word, e.g. <i>The/DT dog/NN barks/VBZ</i>. Methods: rule-based, stochastic (HMM), transformation-based (Brill). <b>Use in syntactic analysis:</b> resolves ambiguity (<i>book</i> noun vs verb), gives parsers the word categories, and helps NER and word sense disambiguation.</div>
+
+<div class="q"><div class="qh"><span>Q4 (a) Top-down vs bottom-up parsing (7) (b) CKY and Earley (8)</span><span class="tag hi">HIGH ×3<small>2023·24·25</small></span></div>
+<b>(a)</b><div class="sc"><table><tr><th></th><th>Top-down</th><th>Bottom-up</th></tr>
+<tr><td>Starts from</td><td>Start symbol S</td><td>Input words</td></tr>
+<tr><td>Method</td><td>Expands rules to reach the sentence (goal-driven)</td><td>Reduces words to S (data-driven)</td></tr>
+<tr><td>Pro</td><td>Never builds trees that cannot reach S</td><td>Never wastes time on rules not matching input</td></tr>
+<tr><td>Con</td><td>Left recursion loops; wasted backtracking</td><td>Builds many useless partial parses</td></tr></table></div>
+<b>Example:</b> “The dogs cried”: S → NP VP → ART N VP → the N VP → the dogs VP → the dogs V → <b>the dogs cried</b>.<br><br>
+<b>(b) CKY:</b> bottom-up dynamic-programming parser; grammar must be in Chomsky Normal Form (A→BC or A→a). Fill a triangular table: cell(i,j) = all non-terminals spanning words i..j. Sentence is valid if S is in the top cell. Time O(n³).<br>
+<i>Example “the cat sleeps”</i> (S→NP VP, NP→Det N): diagonal = Det, N, VP; cell(1,2) = NP (Det+N); cell(1,3) = NP+VP = <b>S ✔</b><br>
+<b>Earley:</b> top-down chart parser, works left to right, handles left recursion, no CNF needed. Uses dotted items <code>A → α • β, i</code> and three operations: <b>Predictor</b> (adds expected rules), <b>Scanner</b> (matches the next word), <b>Completer</b> (advances items when a constituent finishes). Time O(n³).</div>
+
+<div class="q"><div class="qh"><span>Q5 (a) ATN and RTN (10) (b) Graph models and optimization in semantics (5)</span><span class="tag hi">HIGH ×3<small>ATN/RTN: 2023·24·25 · Graph: 2023·24·25</small></span></div>
+<b>(a) RTN:</b> a set of networks (states joined by arcs labelled with a word, category, or a call to another network). Arcs can <b>PUSH</b> into a sub-network (e.g. NP inside S) and <b>POP</b> back, so recursion is supported. A sentence is accepted if a path reaches a final state.<br>
+<b>ATN:</b> RTN + <b>registers</b> (store info such as number, tense) + <b>tests/actions</b> on arcs. It can handle agreement and produce parse structure; more powerful than RTN.<br>
+<i>Networks:</i> S: S0 –NP→ S1 –V→ S2 –NP→ S3 (final). NP: N0 –ART→ N1 (loop ADJ) –N→ N2 (final). Relative clause (“which I bought”) = PUSH S inside NP.<br>
+<b>Uses:</b> parsing, natural-language interfaces, grammar checking, question answering.<br><br>
+<b>(b) Graph models:</b> meaning is a graph; <b>nodes</b> = words/concepts, <b>edges</b> = relations (agent, object, is-a). Examples: semantic networks, dependency graphs, conceptual graphs. <b>Optimization:</b> shortest-path or minimum-spanning-tree search picks the best interpretation; PageRank / spreading activation ranks word senses. Result: compact, searchable representation that supports inference.</div>
+
+<div class="q"><div class="qh"><span>Q6 Ambiguity: sources, ambiguous grammar, resolution and impact (15)</span><span class="tag hi">HIGH ×3<small>2023 (7) · 2024 (15) · 2025 (1.5+1.5)</small></span></div>
+<b>Ambiguous grammar:</b> a grammar where one string has more than one parse tree.<br>
+<b>Sources:</b>
+<ul><li><b>Lexical:</b> one word, many meanings (bank).</li>
+<li><b>Syntactic:</b> multiple structures (“saw the man with a telescope”).</li>
+<li><b>Semantic:</b> sentence meaning unclear (“Visiting relatives can be boring”).</li>
+<li><b>Anaphoric/referential:</b> unclear pronoun (“He said he…”).</li>
+<li><b>Pragmatic:</b> intent depends on context (“Can you pass the salt?”).</li></ul>
+<b>Challenges:</b> wrong parses, mistranslation, extra computation.<br>
+<b>Resolution:</b> POS tagging, word sense disambiguation, probabilistic/PCFG parsing, context and discourse, world knowledge, ML models.<br>
+<b>Impact:</b> good resolution improves accuracy but costs time and memory: a trade-off of accuracy vs efficiency.</div>
+
+<div class="q"><div class="qh"><span>Q7 (a) Phases of analysis in NLP (8) (b) Commercial uses of NLP (7)</span><span class="tag hi">HIGH ×3<small>Phases: 2023·25 · Uses: 2023·24·25</small></span></div>
+<b>(a) Phases:</b>
+<ol><li><b>Lexical/morphological:</b> split into words and morphemes (<i>unlockable → un+lock+able</i>).</li>
+<li><b>Syntactic:</b> check grammar and build parse tree (“Boy the ran” rejected).</li>
+<li><b>Semantic:</b> find literal meaning (“hot ice-cream” is anomalous).</li>
+<li><b>Discourse integration:</b> link to earlier sentences (“John came. <i>He</i> sat”: he = John).</li>
+<li><b>Pragmatic:</b> real intent from context (“Can you pass the salt?” = request).</li></ol>
+<b>(b) Commercial uses:</b> Google Translate (MT), Alexa/Siri/Google Assistant (ASR+NLU), customer-service chatbots, sentiment analysis of reviews, spam filters, Grammarly (grammar checking), live captions/transcription, call-centre analytics.</div>
+
+<h2>⚡ Bonus: one-liners (asked once, quick marks)</h2>
+<div class="box">
+<b>Lexicography:</b> compiling and organising dictionaries/lexicons for NLP. <span class="lo">LOW</span><br>
+<b>DCG (Prolog):</b> Definite Clause Grammar, grammar rules written as Prolog clauses, e.g. <code>s --> np, vp.</code>, usable for parsing and semantics. <span class="lo">LOW</span><br>
+<b>Syntax vs semantics:</b> syntax = structure/grammar; semantics = literal meaning. <span class="lo">LOW</span><br>
+<b>Semantics vs pragmatics:</b> semantics = meaning of words/sentences; pragmatics = meaning in context and speaker intent. <span class="lo">LOW</span><br>
+<b>Semantic roles:</b> agent, patient, instrument, location, source, goal. <span class="lo">LOW</span><br>
+<b>Logic and semantic nets:</b> logic (predicate calculus) gives precise meaning and inference; semantic nets show concepts and relations as a graph. Together they represent knowledge. <span class="md">MED</span><br>
+<b>Discourse analysis:</b> studies links across sentences: anaphora/pronoun resolution, coherence, discourse structure. <span class="lo">LOW</span><br>
+<b>Chomsky hierarchy:</b> Type 3 regular (finite automata) ⊂ Type 2 context-free (pushdown) ⊂ Type 1 context-sensitive (linear-bounded) ⊂ Type 0 unrestricted (Turing machine). CFG allows a single non-terminal on the left and nested structure; regular grammars cannot count or nest. <span class="md">MED</span><br>
+<b>Check “aadabccc”</b> (S→ADabC, A→aA|null, D→d, C→Cc|null): A→aaA→aa, D→d, then ab, C→Cc→Ccc→Cccc→ccc ⇒ <b>aa d ab ccc ✔ generated</b>. <span class="lo">LOW</span><br>
+<b>Grammar S→aBA, BA→Ba, BA→bA, A→c, C→null:</b> Type 0 (unrestricted), since the left side has more than one symbol and there is a null production. <span class="lo">LOW</span>
+</div>
+<p class="mu" style="text-align:center">Good luck. Attempt every question. 🙂</p>
+</body></html>
