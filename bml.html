@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Basics of Machine Learning (PEC-CS-D-501) – Model Paper</title>
+<style>
+:root{--bg:#000;--card:#0b0b0d;--line:#222;--tx:#e8e8ea;--mut:#9a9aa2;--hi:#ff5c7a;--med:#ffb347;--lo:#4fd1a5;--ac:#7cc4ff}
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:var(--tx);font:16px/1.6 Georgia,"Times New Roman",serif;padding:16px;max-width:860px;margin-inline:auto}
+h1{font-size:1.6rem;margin:.3em 0}h2{font-size:1.25rem;margin:1.8em 0 .5em;color:var(--ac);border-bottom:1px solid var(--line);padding-bottom:6px}
+h3{font-size:1.05rem;margin:1em 0 .3em}
+.sub{color:var(--mut);font-size:.9rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0}
+.q{font-weight:bold}
+.tag{display:inline-block;font:600 .72rem system-ui,sans-serif;padding:2px 8px;border-radius:99px;margin-left:6px;border:1px solid;vertical-align:middle}
+.High{color:var(--hi)}.Medium{color:var(--med)}.Low{color:var(--lo)}
+.rem{border-left:3px solid var(--ac);background:#070d12;padding:8px 12px;margin:10px 0;border-radius:0 8px 8px 0;font-size:.93rem}
+.rem b{color:var(--ac)}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font:.82rem system-ui,sans-serif;min-width:620px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{background:#111;color:var(--ac)}
+svg{max-width:100%;height:auto;display:block;margin:10px auto}
+svg text{fill:#e8e8ea;font:12px system-ui,sans-serif}
+code,.m{font-family:ui-monospace,Menlo,monospace;color:#ffd9a0;font-size:.9rem}
+ul,ol{padding-left:1.2em;margin:.3em 0}
+.meta{font:.78rem system-ui,sans-serif;color:var(--mut);margin-top:4px}
+</style></head><body>
+
+<h1>Basics of Machine Learning – Model Paper</h1>
+
+
+<h2>1. Model paper – Part A (all compulsory, 1.5 marks each)</h2>
+
+<div class="card"><div class="q">1(a) Define overfitting and underfitting. Explain the bias-variance trade-off. <span class="tag High">Asked 2× · Medium</span></div>
+<p><b>Underfitting:</b> model too simple, high error on both training and test data (high bias). <b>Overfitting:</b> model memorises training noise, low training error but high test error (high variance). <b>Trade-off:</b> increasing complexity lowers bias but raises variance; the best model sits where total error = bias² + variance + noise is minimum.</p>
+<div class="rem"><b>Remember:</b> Bias = "too stubborn" (misses the pattern). Variance = "too jumpy" (follows noise). Pick the middle.</div></div>
+
+<div class="card"><div class="q">(b) What is the purpose of using kernels in SVM? <span class="tag High">Asked 3× · High</span></div>
+<p>Kernels compute the dot product φ(x)·φ(z) in a higher-dimensional space without explicitly mapping the data, so a linear SVM can separate non-linearly separable data (kernel trick). Example: RBF, polynomial.</p>
+<div class="rem"><b>Remember:</b> Kernel = "lift the data up so a flat sheet can split it, without paying the cost of lifting".</div></div>
+
+<div class="card"><div class="q">(c) Explain the curse of dimensionality. <span class="tag Low">Asked 1× · Low</span></div>
+<p>As the number of features grows, data becomes sparse, distances between points become nearly equal, the number of samples needed grows exponentially and models overfit. Remedies: PCA, feature selection, regularisation.</p>
+<div class="rem"><b>Remember:</b> More dimensions, same data, more empty space.</div></div>
+
+<div class="card"><div class="q">(d) Define entropy and information gain. <span class="tag High">Asked 3× · High</span></div>
+<p>Entropy measures impurity of a set: <span class="m">H(S) = −Σ pᵢ log₂ pᵢ</span> (0 = pure, 1 = 50/50 for two classes). Information gain is the drop in entropy after splitting on attribute A: <span class="m">IG(S,A) = H(S) − Σ (|Sᵥ|/|S|)·H(Sᵥ)</span>. The decision tree splits on the attribute with the highest IG.</p>
+<div class="rem"><b>Remember:</b> Entropy = confusion. IG = how much confusion a question removes.</div></div>
+
+<div class="card"><div class="q">(e) What is a Random Forest and how does it work? <span class="tag High">Asked 3× · High</span></div>
+<p>An ensemble of many decision trees. Each tree is trained on a bootstrap sample and uses a random subset of features at every split. Final output is the majority vote (classification) or average (regression). This reduces variance and overfitting.</p>
+<div class="rem"><b>Remember:</b> Random Forest = bagging + random features.</div></div>
+
+<div class="card"><div class="q">(f) Explain AR, ARMA and ARIMA. <span class="tag High">Asked 2× · High</span></div>
+<p><b>AR(p):</b> current value regressed on its p past values. <b>MA(q):</b> current value depends on q past error terms. <b>ARMA(p,q):</b> AR + MA for stationary series. <b>ARIMA(p,d,q):</b> ARMA after differencing d times to make a non-stationary series stationary.</p>
+<div class="rem"><b>Remember:</b> I = Integrated = differencing. ARIMA(p,0,q) = ARMA.</div></div>
+
+<div class="card"><div class="q">(g) Why is Naive Bayes called "naive"? <span class="tag High">Asked 3× · High</span></div>
+<p>It assumes all features are conditionally independent given the class, so P(x₁…xₙ|C) = ΠP(xᵢ|C). This is rarely true in real data, hence "naive", but it makes the method fast and often accurate.</p></div>
+
+<div class="card"><div class="q">(h) What is k-fold cross validation? <span class="tag Medium">Asked 1× · Medium</span></div>
+<p>Data is split into k equal folds. The model is trained on k−1 folds and tested on the remaining fold, repeated k times so each fold is the test set once. The average score estimates generalisation performance (commonly k = 5 or 10).</p></div>
+
+<div class="card"><div class="q">(i) How does sparsity improve generalisation? <span class="tag High">Asked 3× · High</span></div>
+<p>Sparsity sets most weights to zero, so the model uses only the important features. A simpler model has lower variance, less overfitting and faster training and prediction.</p></div>
+
+<div class="card"><div class="q">(j) What is matrix completion? Give one use case. <span class="tag Low">Asked 1× · Low</span></div>
+<p>Filling the missing entries of a partially observed matrix, assuming it is low-rank (approximated by the product of two smaller matrices). Use case: movie recommendation (Netflix) predicting unrated user-movie ratings.</p></div>
+
+<h2>2. Part B (attempt any four, 15 marks each)</h2>
+
+<div class="card"><h3>Q2. SVM: primal, dual, soft margin, kernels <span class="tag High">Asked 4× · High</span></h3>
+<svg viewBox="0 0 360 190" role="img" aria-label="SVM maximum margin hyperplane">
+<line x1="40" y1="170" x2="320" y2="20" stroke="#ffb347" stroke-width="2"/>
+<line x1="20" y1="140" x2="300" y2="-10" stroke="#555" stroke-dasharray="5"/>
+<line x1="60" y1="200" x2="340" y2="50" stroke="#555" stroke-dasharray="5"/>
+<g fill="#ff5c7a"><circle cx="70" cy="60" r="6"/><circle cx="120" cy="40" r="6"/><circle cx="100" cy="95" r="6"/><circle cx="190" cy="50" r="6" stroke="#fff" stroke-width="2"/></g>
+<g fill="#4fd1a5"><circle cx="200" cy="165" r="6"/><circle cx="270" cy="140" r="6"/><circle cx="310" cy="105" r="6"/><circle cx="150" cy="130" r="6" stroke="#fff" stroke-width="2"/></g>
+<text x="215" y="25">wᵀx + b = 0</text><text x="20" y="185">margin = 2/‖w‖, white rings = support vectors</text></svg>
+<p><b>Primal (hard margin):</b> minimise <span class="m">½‖w‖²</span> subject to <span class="m">yᵢ(wᵀxᵢ + b) ≥ 1</span> for all i. Maximising the margin 2/‖w‖ is the same as minimising ‖w‖.</p>
+<p><b>Soft margin:</b> allows some violations using slack ξᵢ ≥ 0: minimise <span class="m">½‖w‖² + C Σξᵢ</span> s.t. <span class="m">yᵢ(wᵀxᵢ + b) ≥ 1 − ξᵢ</span>. Large C = narrow margin, few errors (overfit risk). Small C = wide margin, more errors allowed (underfit risk). They are computed by solving this convex quadratic program (or its dual).</p>
+<p><b>Dual:</b> using Lagrange multipliers αᵢ, maximise <span class="m">Σαᵢ − ½ΣΣ αᵢαⱼ yᵢyⱼ (xᵢ·xⱼ)</span> s.t. <span class="m">0 ≤ αᵢ ≤ C</span>, <span class="m">Σαᵢyᵢ = 0</span>. Then <span class="m">w = Σαᵢyᵢxᵢ</span>; only points with αᵢ &gt; 0 (support vectors) matter. The dual depends only on dot products, which allows kernels.</p>
+<p><b>Kernel functions:</b> K(x,z) = φ(x)·φ(z). Linear: <span class="m">xᵀz</span>. Polynomial: <span class="m">(xᵀz + c)^d</span>. RBF: <span class="m">exp(−γ‖x−z‖²)</span>. They let SVM draw non-linear boundaries cheaply.</p>
+<div class="rem"><b>Remember:</b> "Primal = fight with w, Dual = fight with α". Dual is preferred because it has dot products only, so the kernel trick works.</div></div>
+
+<div class="card"><h3>Q3. Decision tree numerical and overfitting <span class="tag High">Asked 6× · High</span></h3>
+<p><b>(a) Entropy of "Buys Computer"</b> (Yes = 6, No = 4 of 10):</p>
+<p class="m">H = −(0.6 log₂0.6 + 0.4 log₂0.4) = 0.442 + 0.529 = 0.971</p>
+<p><b>(b) IG for "Student":</b> Student = Yes: 5 rows (4 Yes, 1 No), H = 0.722. Student = No: 5 rows (2 Yes, 3 No), H = 0.971.</p>
+<p class="m">Weighted H = 0.5(0.722) + 0.5(0.971) = 0.847<br>IG(Student) = 0.971 − 0.847 ≈ 0.125 bits</p>
+<p>The gain is small, so Student is only a weak-to-moderate splitting attribute. Compare with other attributes (Age, Income, Credit Rating) and split on the highest IG.</p>
+<p><b>Overfitting in decision trees, and solutions:</b> deep trees memorise noise. Fixes: pre-pruning (max depth, minimum samples per split), post-pruning (reduced-error or cost-complexity), validation set for stopping, and ensembles such as random forest.</p>
+<div class="rem"><b>Remember steps:</b> (1) count Yes/No, (2) entropy of whole set, (3) entropy of each branch, (4) weight by branch size, (5) subtract. Always show the log values.</div></div>
+
+<div class="card"><h3>Q4. Ensembles: bagging, boosting, random forest <span class="tag High">Asked 3× · High</span></h3>
+<svg viewBox="0 0 380 120" role="img" aria-label="Bagging parallel versus boosting sequential">
+<g fill="none" stroke="#7cc4ff"><rect x="5" y="10" width="60" height="26"/><rect x="85" y="5" width="60" height="22"/><rect x="85" y="32" width="60" height="22"/><rect x="165" y="18" width="50" height="26"/></g>
+<text x="8" y="27">Data</text><text x="90" y="20">Model 1</text><text x="90" y="47">Model 2</text><text x="170" y="35">Vote</text>
+<path d="M65 23H85M145 16L165 28M145 43L165 34" stroke="#7cc4ff"/>
+<text x="5" y="75">Bagging: parallel, reduces variance</text>
+<g fill="none" stroke="#ffb347"><rect x="230" y="10" width="40" height="26"/><rect x="285" y="10" width="40" height="26"/><rect x="340" y="10" width="36" height="26"/></g>
+<text x="236" y="27">M1</text><text x="291" y="27">M2</text><text x="346" y="27">M3</text><path d="M270 23H285M325 23H340" stroke="#ffb347"/>
+<text x="230" y="52" style="font-size:10px">reweight errors →</text><text x="230" y="75">Boosting: sequential, reduces bias</text></svg>
+<ul><li><b>Ensemble:</b> combining several weak or base models to get a stronger, more stable model.</li>
+<li><b>Bagging:</b> train models independently on bootstrap samples; average or vote. Cuts variance.</li>
+<li><b>Boosting:</b> train models one after another; each focuses on the previous model's mistakes by raising the weights of misclassified points (AdaBoost, Gradient Boosting). Cuts bias.</li>
+<li><b>Random Forest:</b> bagging of decision trees + random feature subset at every split to decorrelate trees.</li></ul>
+<p><b>Analogy:</b> Bagging = 10 doctors examine the patient independently and vote. Boosting = a student redoing the questions they got wrong before every new test. Random Forest = the 10 doctors are also each shown different test reports, so they don't make the same mistakes.</p>
+<div class="rem"><b>Remember:</b> Bagging = Parallel = Variance. Boosting = Sequential = Bias.</div></div>
+
+<div class="card"><h3>Q5. PCA with numerical <span class="tag High">Asked 2× · High</span></h3>
+<p><b>Data:</b> (2,4), (3,6), (4,8), (5,10).</p>
+<svg viewBox="0 0 300 170" role="img" aria-label="PCA data on a line"><line x1="20" y1="150" x2="280" y2="20" stroke="#ffb347" stroke-width="2"/>
+<g fill="#7cc4ff"><circle cx="70" cy="125" r="5"/><circle cx="125" cy="98" r="5"/><circle cx="180" cy="70" r="5"/><circle cx="235" cy="43" r="5"/></g>
+<text x="190" y="110">PC1 direction (1, 2)/√5</text><text x="20" y="166">all points lie on y = 2x, so one component keeps 100% variance</text></svg>
+<ol><li><b>Mean:</b> x̄ = 3.5, ȳ = 7. Centred x: −1.5, −0.5, 0.5, 1.5. Centred y: −3, −1, 1, 3.</li>
+<li><b>Covariance</b> (n−1 = 3), derived from Cov(X,Y) = Σ(xᵢ−x̄)(yᵢ−ȳ)/(n−1): Var(x) = 5/3 = 1.667, Var(y) = 20/3 = 6.667, Cov(x,y) = 10/3 = 3.333.<br>
+<span class="m">C = [[1.667, 3.333],[3.333, 6.667]]</span></li>
+<li><b>Eigenvalues:</b> det(C − λI) = 0 gives λ² − 8.333λ + 0 = 0, so λ₁ = 8.333, λ₂ = 0.</li>
+<li><b>Eigenvector for λ₁:</b> (C − λ₁I)v = 0 gives v = (1, 2)/√5 = (0.447, 0.894).</li>
+<li><b>Project:</b> z = 0.447(x−3.5) + 0.894(y−7) = −3.354, −1.118, 1.118, 3.354. The 2-D data is reduced to 1-D with no loss (λ₁/Σλ = 100%).</li></ol>
+<div class="rem"><b>Remember:</b> Centre → Covariance → Eigen → Pick biggest λ → Project. Eigenvector = direction, eigenvalue = variance in that direction.</div></div>
+
+<div class="card"><h3>Q6. K-means numerical and L1 sparsity <span class="tag Medium">K-means 1× · Medium</span><span class="tag High">Sparse 3× · High</span></h3>
+<p><b>(a)</b> Points P1(1,2), P2(2,3), P3(5,8), P4(6,9), P5(10,12), P6(11,13); C1 = (2,3), C2 = (6,9).</p>
+<div class="tablewrap"><table><tr><th>Iteration 1</th><th>d to C1</th><th>d to C2</th><th>Cluster</th></tr>
+<tr><td>P1 (1,2)</td><td>1.41</td><td>8.60</td><td>C1</td></tr><tr><td>P2 (2,3)</td><td>0</td><td>7.21</td><td>C1</td></tr>
+<tr><td>P3 (5,8)</td><td>5.83</td><td>1.41</td><td>C2</td></tr><tr><td>P4 (6,9)</td><td>7.21</td><td>0</td><td>C2</td></tr>
+<tr><td>P5 (10,12)</td><td>12.04</td><td>5.00</td><td>C2</td></tr><tr><td>P6 (11,13)</td><td>13.45</td><td>6.40</td><td>C2</td></tr></table></div>
+<p>New centroids: C1 = (1.5, 2.5), C2 = (8, 10.5). <b>Iteration 2:</b> P1, P2 stay in C1 (0.71 vs far); P3 is 6.52 from C1 and 3.91 from C2, so C2; P4, P5, P6 stay in C2. No change, so the algorithm has converged.<br>
+<b>Final:</b> Cluster 1 = {P1, P2}, centroid (1.5, 2.5). Cluster 2 = {P3, P4, P5, P6}, centroid (8, 10.5).</p>
+<p><b>(b) Sparse modelling:</b> learning a model in which most coefficients are exactly zero. <b>L1 regularisation (Lasso):</b> minimise <span class="m">Loss + λΣ|wⱼ|</span>. The L1 constraint region is a diamond with corners on the axes, so the loss contour usually touches a corner and some weights become exactly 0 (L2 only shrinks, never zeroes). Role: automatic feature selection, simpler model, less overfitting, faster training.</p>
+<div class="rem"><b>Remember:</b> L1 = Lasso = Leaves out features. L2 = Ridge = Reduces size only.</div></div>
+
+<div class="card"><h3>Q7. Linear regression, MLE cost function, gradient descent <span class="tag Medium">Asked 3× · Medium</span></h3>
+<p><b>Linear regression:</b> models a continuous target as <span class="m">ŷ = w₀ + w₁x₁ + … = wᵀx</span>. Example: house price vs size. For x = (1,2,3), y = (2,4,5): slope = Σ(x−x̄)(y−ȳ)/Σ(x−x̄)² = 3/2 = 1.5, intercept = 3.667 − 1.5×2 = 0.667, so <span class="m">ŷ = 0.667 + 1.5x</span>.</p>
+<p><b>MLE derivation:</b> assume <span class="m">yᵢ = wᵀxᵢ + ε, ε ~ N(0, σ²)</span>, so yᵢ ~ N(wᵀxᵢ, σ²). Likelihood: <span class="m">L(w) = Πᵢ (1/√(2πσ²)) exp(−(yᵢ − wᵀxᵢ)²/(2σ²))</span>. Taking the log:</p>
+<p class="m">log L = −(n/2) log(2πσ²) − (1/2σ²) Σ(yᵢ − wᵀxᵢ)²</p>
+<p>The first term is constant, so maximising log L is the same as minimising <span class="m">J(w) = ½ Σ(yᵢ − wᵀxᵢ)²</span>, the sum of squared errors (least squares cost). Closed form: <span class="m">w = (XᵀX)⁻¹Xᵀy</span>.</p>
+<p><b>Gradient updates</b> (α = learning rate), with ∂J/∂wⱼ = Σ(h(xᵢ) − yᵢ)xᵢⱼ:</p>
+<ul><li><b>Batch GD:</b> <span class="m">wⱼ := wⱼ − α (1/n) Σᵢ₌₁ⁿ (h(xᵢ) − yᵢ) xᵢⱼ</span>. Uses all n samples per step: stable but slow.</li>
+<li><b>Stochastic GD:</b> <span class="m">wⱼ := wⱼ − α (h(xᵢ) − yᵢ) xᵢⱼ</span>. Uses one sample per step: fast, noisy, good for large or streaming data.</li></ul>
+<div class="rem"><b>Remember:</b> Gaussian noise + MLE = least squares. Batch = whole class votes, SGD = one student at a time.</div></div>
+
+<div class="card"><h3>Q8. Confusion matrix (numerical) and k-NN <span class="tag Medium">Asked 1× each · Medium</span></h3>
+<p><b>(a) Confusion matrix:</b> table of actual vs predicted classes. <b>TP:</b> sick and test positive. <b>TN:</b> healthy and test negative. <b>FP:</b> healthy but test positive (false alarm). <b>FN:</b> sick but test negative (missed case).</p>
+<div class="tablewrap"><table style="min-width:360px"><tr><th></th><th>Predicted +</th><th>Predicted −</th><th>Total</th></tr>
+<tr><td><b>Actual sick</b></td><td>TP = 620</td><td>FN = 380</td><td>1000</td></tr>
+<tr><td><b>Actual healthy</b></td><td>FP = 180</td><td>TN = 8820</td><td>9000</td></tr></table></div>
+<p class="m">Precision = TP/(TP+FP) = 620/800 = 0.775 (77.5%)<br>Recall = TP/(TP+FN) = 620/1000 = 0.62 (62%)<br>Accuracy = (620+8820)/10000 = 0.944, F1 = 2PR/(P+R) ≈ 0.689</p>
+<p>Accuracy looks high only because most patients are healthy; recall of 62% shows 38% of sick people are missed.</p>
+<p><b>(b) k-NN:</b> a lazy, instance-based method with no training phase. To classify a query: choose k, compute the (Euclidean) distance to all training points, take the k nearest, and give the majority class (or average for regression).</p>
+<svg viewBox="0 0 260 130" role="img" aria-label="k-NN with k=3"><circle cx="130" cy="65" r="45" fill="none" stroke="#7cc4ff" stroke-dasharray="4"/>
+<g fill="#ff5c7a"><circle cx="40" cy="40" r="6"/><circle cx="105" cy="45" r="6"/><circle cx="95" cy="85" r="6"/></g><g fill="#4fd1a5"><circle cx="160" cy="90" r="6"/><circle cx="220" cy="40" r="6"/><circle cx="200" cy="105" r="6"/></g>
+<path d="M130 59l6 12h-12z" fill="#ffb347"/><text x="75" y="125">k = 3: 2 red, 1 green, so red</text></svg>
+<p><b>Pros:</b> simple, no training, handles non-linear boundaries, adapts to new data. <b>Cons:</b> slow and memory-heavy at prediction time, sensitive to feature scaling, irrelevant features and the choice of k, and hurt by the curse of dimensionality.</p>
+<div class="rem"><b>Remember:</b> Precision = "of those I called positive, how many were right". Recall = "of all real positives, how many I caught". k-NN = "tell me who your neighbours are".</div></div>
+
+<div class="card"><h3>Q9. Bayesian learning and Naive Bayes numerical <span class="tag High">Asked 3× · High</span></h3>
+<p><b>(a) Bayesian learning and inference:</b> treat the parameters θ as random variables with a prior belief P(θ). After seeing data D, update the belief using Bayes' theorem:</p>
+<p class="m">P(θ|D) = P(D|θ) · P(θ) / P(D)  (posterior = likelihood × prior / evidence)</p>
+<p>MLE picks the θ that maximises the likelihood; MAP picks the maximum of the posterior; full Bayesian inference predicts by averaging over all θ: <span class="m">P(y|x,D) = ∫ P(y|x,θ) P(θ|D) dθ</span>. Advantages: uses prior knowledge, gives uncertainty estimates, works with small data. Disadvantage: integrals are costly (hence MCMC and variational methods).</p>
+<p><b>(b) Numerical:</b> classify X = (Green, Legs = 2, Tall, Smelly = No) using Naive Bayes. Priors: P(M) = P(H) = 4/8 = 0.5.</p>
+<div class="tablewrap"><table style="min-width:420px"><tr><th>Feature</th><th>P(·|M)</th><th>P(·|H)</th></tr>
+<tr><td>Color = Green</td><td>2/4</td><td>1/4</td></tr><tr><td>Legs = 2</td><td>1/4</td><td>4/4</td></tr>
+<tr><td>Height = Tall</td><td>1/4</td><td>2/4</td></tr><tr><td>Smelly = No</td><td>1/4</td><td>3/4</td></tr></table></div>
+<p class="m">P(M)·ΠP(xᵢ|M) = 0.5 × (1/2·1/4·1/4·1/4) = 0.5 × 0.0078 = 0.0039<br>P(H)·ΠP(xᵢ|H) = 0.5 × (1/4·1·1/2·3/4) = 0.5 × 0.09375 = 0.0469</p>
+<p>0.0469 &gt; 0.0039, so the species is <b>H</b> (posterior ≈ 0.0469/(0.0469+0.0039) ≈ 92%).</p>
+<div class="rem"><b>Remember:</b> Prior × multiply each feature's probability, for every class, then pick the biggest. If any count is 0, use Laplace smoothing.</div></div>
+
+<div class="card"><h3>Q10. Time series and Module-5 theory <span class="tag High">Time series 2× · High</span><span class="tag Low">Module 5 · Low</span></h3>
+<p><b>(a) Components of a time series:</b></p>
+<ul><li><b>Trend:</b> long-term rise or fall (sales growing over years).</li><li><b>Seasonality:</b> fixed-period repeating pattern (ice-cream sales every summer).</li>
+<li><b>Cyclic:</b> irregular-length, long-term swings (business cycles).</li><li><b>Irregular/random:</b> unpredictable noise.</li></ul>
+<p>Models: additive <span class="m">Y = T + S + C + I</span>, multiplicative <span class="m">Y = T × S × C × I</span>.</p>
+<p><b>Random walk:</b> <span class="m">yₜ = yₜ₋₁ + εₜ</span>, εₜ white noise (with drift: <span class="m">yₜ = c + yₜ₋₁ + εₜ</span>). Each value is the previous value plus a random step, so it is non-stationary (variance grows with t); the first difference <span class="m">yₜ − yₜ₋₁ = εₜ</span> is stationary, which is why ARIMA uses differencing. Best forecast = last observed value. Example: stock price.</p>
+<p><b>(b) Module-5 theory:</b></p>
+<ul><li><b>Online learning:</b> the model updates after each example (or small batch) as data streams in, with low memory (SGD, spam filters).</li>
+<li><b>Distributed learning:</b> data or model is split across many machines (data parallel / model parallel, parameter server) to train on very large datasets. Advantage over online: handles huge static datasets faster in parallel.</li>
+<li><b>Feature representation learning vs feature engineering:</b> engineering = humans hand-craft features; representation learning (deep nets, autoencoders) learns features automatically from raw data.</li>
+<li><b>Active vs reinforcement learning:</b> active = the learner chooses which unlabelled points to ask a labeller about; reinforcement = an agent learns by trial and reward from its environment.</li>
+<li><b>Recent trends:</b> transformers and large language models, self-supervised learning, federated learning (privacy), AutoML, explainable AI, diffusion models, reinforcement learning from human feedback.</li></ul>
+<div class="rem"><b>Remember:</b> TSCI = Trend, Seasonal, Cyclic, Irregular. Random walk = drunk person: next step is random from where they stand now.</div></div>
+
+<h2>3. Priority revision plan</h2>
+<div class="card"><ol>
+<li><b>High (do first):</b> entropy/IG numerical, SVM primal-dual-kernel, ensembles, PCA numerical, Naive Bayes classification table, L1 sparsity, AR/ARMA/ARIMA.</li>
+<li><b>Medium:</b> K-means numerical, k-NN, linear/logistic regression with MLE and gradient descent, overfitting and bias-variance, confusion matrix precision/recall.</li>
+<li><b>Low (one-liners):</b> matrix completion, ranking, online vs distributed, curse of dimensionality, statistical learning theory, active vs reinforcement learning.</li></ol>
+</div>
+</body></html>
