@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neural Network &amp; Deep Learning (PEC-CS-D-703) - Dec 2025 Solved</title>
+<style>
+:root{--bg:#000;--tx:#e6e6e6;--mut:#8a8a8a;--ac:#4dd0e1;--ac2:#ffb74d;--ln:#262626;--card:#0a0a0a}
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:var(--tx);font:16px/1.65 system-ui,Segoe UI,Roboto,sans-serif;padding:20px}
+main{max-width:860px;margin:auto}
+h1{color:var(--ac);font-size:1.6rem;margin:0 0 4px}
+.sub{color:var(--mut);margin-bottom:24px}
+h2{color:var(--ac2);border-bottom:1px solid var(--ln);padding-bottom:6px;margin-top:40px}
+h3{color:var(--ac);margin:26px 0 6px;font-size:1.1rem}
+.m{float:right;color:var(--mut);font-size:.85rem}
+.q{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:4px 18px 14px;margin:14px 0}
+b,strong{color:#fff}
+code,.f{background:#111;border:1px solid var(--ln);border-radius:5px;padding:1px 6px;color:var(--ac2);font-family:Consolas,monospace;font-size:.92em}
+.f{display:block;padding:8px 12px;margin:8px 0;overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:10px 0;display:block;overflow-x:auto}
+th,td{border:1px solid var(--ln);padding:6px 10px;text-align:left;white-space:nowrap}
+th{color:var(--ac);background:#0d0d0d}
+ul,ol{padding-left:22px;margin:6px 0}
+svg{display:block;margin:12px auto;max-width:100%;height:auto}
+.cap{text-align:center;color:var(--mut);font-size:.85rem;margin-top:-6px}
+.res{border-left:3px solid var(--ac);padding-left:12px;margin:10px 0}
+@media print{body{background:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}.q{break-inside:avoid}}
+</style></head><body><main>
+<h1>Neural Network &amp; Deep Learning (PEC-CS-D-703)</h1>
+<div class="sub">B.Tech Seventh Semester, Dec 2025 &middot; Solved: Part A (all) + Part B Q2, Q4, Q5, Q7</div>
+
+<h2>PART A <span class="m">1.5 marks each</span></h2>
+<div class="q">
+<p><b>1(a) Applications of ANN:</b> pattern/image recognition, speech recognition, medical diagnosis, stock and weather forecasting, NLP, robotics and control, fraud detection.</p>
+<p><b>(b) Activation function:</b> adds <b>non-linearity</b> so the network can learn complex mappings (without it, many layers collapse into one linear map). It also bounds the output, e.g. sigmoid, tanh, ReLU.</p>
+<p><b>(c) Hebbian rule:</b> "neurons that fire together, wire together." <span class="f">&Delta;w<sub>ij</sub> = &eta; x<sub>i</sub> y<sub>j</sub> &nbsp;&nbsp; w(new) = w(old) + x<sub>i</sub>y</span> Unsupervised, correlation-based.</p>
+<p><b>(d) Underfitting:</b> the model is too simple to capture the pattern, so error is high on both training and test data (high bias). On unseen data it gives poor accuracy and poor generalization. Fix: bigger model, more features, longer training.</p>
+<p><b>(e) Gradient descent:</b> minimizes the loss by updating weights opposite to the gradient: <code>w &larr; w &minus; &eta;&middot;&part;E/&part;w</code></p>
+<p><b>(f) Boltzmann networks are useful for:</b> optimization (e.g. travelling salesman), pattern completion/association, feature learning (RBM), generative modelling. Simulated annealing helps escape local minima.</p>
+<p><b>(g) LVQ:</b> supervised version of Kohonen's network. Labelled codebook vectors move <b>towards</b> an input of the same class and <b>away</b> from one of a different class. Used for classification.</p>
+<p><b>(h) ART (Adaptive Resonance Theory):</b> unsupervised clustering network that solves the <b>stability-plasticity dilemma</b>: it learns new patterns without forgetting old ones, using a vigilance parameter and resonance between F1 and F2 layers.</p>
+<p><b>(i) Supervised vs Unsupervised:</b></p>
+<table><tr><th>Supervised</th><th>Unsupervised</th></tr>
+<tr><td>Labelled data (input + target)</td><td>Unlabelled data</td></tr>
+<tr><td>Learns mapping by minimizing error</td><td>Finds hidden structure/clusters</td></tr>
+<tr><td>Backpropagation, Perceptron, LVQ</td><td>Kohonen SOM, ART, Hebbian</td></tr></table>
+<p><b>(j) Learning rate:</b> controls the step size of weight updates. Too high: oscillation/divergence. Too low: slow convergence, may get stuck. A good value balances speed and stability.</p>
+</div>
+
+<h2>PART B</h2>
+
+<h3>Q2(a) Biological neuron and its characteristics <span class="m">10 marks</span></h3>
+<div class="q">
+<p><b>Parts of a biological neuron:</b></p>
+<ol><li><b>Dendrites</b> receive signals from other neurons (input).</li>
+<li><b>Soma (cell body)</b> contains the nucleus; sums/processes incoming signals.</li>
+<li><b>Axon</b> long fibre carrying the output impulse; the myelin sheath speeds conduction.</li>
+<li><b>Synapse</b> junction between an axon terminal and the next dendrite; chemical transmission whose strength acts as the <b>weight</b>.</li></ol>
+<p>If the total input exceeds a <b>threshold</b>, the neuron fires.</p>
+<svg viewBox="0 0 640 230" width="640" font-family="sans-serif" font-size="13">
+<g stroke="#4dd0e1" fill="none" stroke-width="2">
+<path d="M20 40 L150 100"/><path d="M20 110 L148 112"/><path d="M20 180 L150 124"/>
+<circle cx="180" cy="112" r="38" stroke="#ffb74d"/><circle cx="180" cy="112" r="10" stroke="#ffb74d"/>
+<path d="M218 112 L470 112"/>
+<path d="M470 112 L520 70"/><path d="M470 112 L525 112"/><path d="M470 112 L520 155"/>
+</g>
+<g fill="#4dd0e1"><circle cx="525" cy="70" r="5"/><circle cx="530" cy="112" r="5"/><circle cx="525" cy="155" r="5"/></g>
+<rect x="290" y="104" width="120" height="16" rx="8" fill="none" stroke="#8a8a8a" stroke-dasharray="4 3"/>
+<g fill="#e6e6e6" text-anchor="middle">
+<text x="60" y="30">Dendrites</text><text x="180" y="168">Soma (nucleus)</text>
+<text x="350" y="92">Axon</text><text x="350" y="140" fill="#8a8a8a">Myelin sheath</text>
+<text x="565" y="60">Synapse</text><text x="565" y="185">to next neuron</text></g>
+<text x="20" y="215" fill="#8a8a8a">Inputs &rarr; Soma (sum + threshold) &rarr; Axon &rarr; Synapse (output)</text></svg>
+<div class="cap">Fig 1: Biological neuron</div>
+<table><tr><th>Biological</th><th>Artificial</th></tr>
+<tr><td>Dendrites</td><td>Inputs x<sub>1</sub>..x<sub>n</sub></td></tr>
+<tr><td>Synapse strength</td><td>Weights w<sub>i</sub></td></tr>
+<tr><td>Soma</td><td>Summation &Sigma;w<sub>i</sub>x<sub>i</sub> + b</td></tr>
+<tr><td>Firing threshold</td><td>Activation function</td></tr>
+<tr><td>Axon</td><td>Output y</td></tr></table>
+<p><b>Characteristics:</b> (1) massive parallelism, (2) learning and adaptation, (3) fault tolerance, (4) distributed memory, (5) non-linear threshold behaviour, (6) generalization to noisy/new inputs, (7) all-or-none response.</p>
+</div>
+
+<h3>Q2(b) Bidirectional Associative Memory (BAM) <span class="m">5 marks</span></h3>
+<div class="q">
+<p>BAM (Kosko, 1988) is a two-layer, <b>hetero-associative, recurrent</b> memory storing pairs (X, Y). Given X it recalls Y, and given Y it recalls X. Signals pass back and forth until a stable state (resonance) is reached.</p>
+<svg viewBox="0 0 420 190" width="420" font-family="sans-serif" font-size="13">
+<g stroke="#4dd0e1" stroke-width="1.3">
+<line x1="110" y1="40" x2="310" y2="40"/><line x1="110" y1="40" x2="310" y2="95"/><line x1="110" y1="40" x2="310" y2="150"/>
+<line x1="110" y1="95" x2="310" y2="40"/><line x1="110" y1="95" x2="310" y2="95"/><line x1="110" y1="95" x2="310" y2="150"/>
+<line x1="110" y1="150" x2="310" y2="40"/><line x1="110" y1="150" x2="310" y2="95"/><line x1="110" y1="150" x2="310" y2="150"/></g>
+<g fill="#000" stroke="#ffb74d" stroke-width="2">
+<circle cx="110" cy="40" r="14"/><circle cx="110" cy="95" r="14"/><circle cx="110" cy="150" r="14"/>
+<circle cx="310" cy="40" r="14"/><circle cx="310" cy="95" r="14"/><circle cx="310" cy="150" r="14"/></g>
+<g fill="#e6e6e6" text-anchor="middle"><text x="110" y="15">Layer X</text><text x="310" y="15">Layer Y</text>
+<text x="210" y="182">X &rarr; Y uses W, Y &rarr; X uses W<sup>T</sup> (bidirectional)</text></g></svg>
+<div class="cap">Fig 2: BAM architecture</div>
+<span class="f">W = &Sigma; s<sub>p</sub><sup>T</sup> t<sub>p</sub> &nbsp;|&nbsp; Y = f(XW) &nbsp;|&nbsp; X = f(YW<sup>T</sup>) &nbsp;(repeat until no change)</span>
+<p><b>Types:</b> (1) <b>Discrete BAM</b>: binary/bipolar, step activation, outer-product weights. (2) <b>Continuous BAM</b>: sigmoid activation, outputs in 0..1, smoother dynamics. (3) <b>Adaptive BAM</b>: weights updated continuously (Hebbian type). BAM is always stable: its energy function decreases at every update.</p>
+</div>
+
+<h3>Q4(a) PCA numerical <span class="m">10 marks</span></h3>
+<div class="q">
+<p>X = 4, 8, 13, 7 &nbsp; Y = 11, 4, 5, 14 &nbsp; (n = 4)</p>
+<p><b>Step 1 Means:</b> X&#772; = 32/4 = <b>8</b>, &nbsp;Ȳ = 34/4 = <b>8.5</b></p>
+<p><b>Step 2 Mean-centred data:</b></p>
+<table><tr><th></th><th>Ex1</th><th>Ex2</th><th>Ex3</th><th>Ex4</th></tr>
+<tr><td>X &minus; 8</td><td>&minus;4</td><td>0</td><td>5</td><td>&minus;1</td></tr>
+<tr><td>Y &minus; 8.5</td><td>2.5</td><td>&minus;4.5</td><td>&minus;3.5</td><td>5.5</td></tr></table>
+<p><b>Step 3 Covariance matrix</b> (divide by n&minus;1 = 3):</p>
+<span class="f">Var(X) = (16+0+25+1)/3 = 14 &nbsp; Var(Y) = (6.25+20.25+12.25+30.25)/3 = 23<br>Cov(X,Y) = (&minus;10+0&minus;17.5&minus;5.5)/3 = &minus;11<br>S = [ 14 &nbsp;&minus;11 ; &minus;11 &nbsp;23 ]</span>
+<p><b>Step 4 Eigenvalues:</b> |S &minus; &lambda;I| = 0</p>
+<span class="f">(14&minus;&lambda;)(23&minus;&lambda;) &minus; 121 = 0 &rArr; &lambda;&sup2; &minus; 37&lambda; + 201 = 0<br>&lambda;<sub>1</sub> = (37+&radic;565)/2 = 30.38 &nbsp;&nbsp; &lambda;<sub>2</sub> = 6.62</span>
+<p><b>Step 5 Eigenvector for &lambda;<sub>1</sub>:</b> (14&minus;30.38)u<sub>1</sub> &minus; 11u<sub>2</sub> = 0 &rArr; u<sub>2</sub> = &minus;1.4895 u<sub>1</sub>. Normalizing (length 1.794): <b>e<sub>1</sub> = [0.5574, &minus;0.8303]<sup>T</sup></b></p>
+<p><b>Step 6 First principal component</b> (e<sub>1</sub><sup>T</sup> &times; centred data):</p>
+<table><tr><th>Ex1</th><th>Ex2</th><th>Ex3</th><th>Ex4</th></tr><tr><td>&minus;4.31</td><td>3.74</td><td>5.69</td><td>&minus;5.12</td></tr></table>
+<p class="res">PC1 explains 30.38/37 = <b>82%</b> of the variance, so one component retains most of the information.</p>
+<p><b>Advantages of PCA:</b> reduces dimensions while keeping maximum variance; removes correlated/redundant features; reduces noise, overfitting and computation; helps 2D/3D visualization.</p>
+<p><b>Why Kernel PCA?</b> PCA is linear and fails on non-linear structure (e.g. concentric circles). Kernel PCA uses the kernel trick (RBF, polynomial) to map data implicitly to a high-dimensional space where it becomes linearly separable, then applies PCA there.</p>
+</div>
+
+<h3>Q4(b) Recurrent Neural Network <span class="m">5 marks</span></h3>
+<div class="q">
+<p>An RNN has <b>feedback connections</b>: the hidden state of the previous time step is fed back as input, giving the network memory for sequential data.</p>
+<svg viewBox="0 0 520 170" width="520" font-family="sans-serif" font-size="13">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4dd0e1"/></marker></defs>
+<g fill="none" stroke="#4dd0e1" stroke-width="2" marker-end="url(#a)">
+<path d="M60 140 L60 100"/><path d="M60 60 L60 25"/>
+<path d="M85 80 C130 80 130 80 150 80" stroke-dasharray="0"/>
+<path d="M90 70 C120 20 40 20 70 62" stroke="#ffb74d"/>
+<path d="M250 140 L250 100"/><path d="M250 60 L250 25"/>
+<path d="M320 80 L330 80" stroke="none"/><path d="M285 80 L330 80" stroke-dasharray="0"/>
+<path d="M440 140 L440 100"/><path d="M440 60 L440 25"/></g>
+<g fill="#000" stroke="#ffb74d" stroke-width="2"><circle cx="60" cy="80" r="22"/><circle cx="250" cy="80" r="22"/><circle cx="440" cy="80" r="22"/></g>
+<g fill="#e6e6e6" text-anchor="middle"><text x="60" y="84">h<tspan font-size="10" dy="3">t-1</tspan></text><text x="250" y="84">h<tspan font-size="10" dy="3">t</tspan></text><text x="440" y="84">h<tspan font-size="10" dy="3">t+1</tspan></text>
+<text x="60" y="160">x<tspan font-size="10" dy="3">t-1</tspan></text><text x="250" y="160">x<tspan font-size="10" dy="3">t</tspan></text><text x="440" y="160">x<tspan font-size="10" dy="3">t+1</tspan></text>
+<text x="60" y="15">y<tspan font-size="10" dy="3">t-1</tspan></text><text x="250" y="15">y<tspan font-size="10" dy="3">t</tspan></text><text x="440" y="15">y<tspan font-size="10" dy="3">t+1</tspan></text>
+<text x="170" y="72" fill="#8a8a8a">W<tspan font-size="10" dy="3">hh</tspan></text><text x="360" y="72" fill="#8a8a8a">W<tspan font-size="10" dy="3">hh</tspan></text></g>
+<path d="M82 80 L226 80" stroke="#4dd0e1" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M272 80 L416 80" stroke="#4dd0e1" stroke-width="2" fill="none" marker-end="url(#a)"/></svg>
+<div class="cap">Fig 3: RNN unrolled in time</div>
+<span class="f">h<sub>t</sub> = f(W<sub>xh</sub> x<sub>t</sub> + W<sub>hh</sub> h<sub>t&minus;1</sub> + b) &nbsp;|&nbsp; y<sub>t</sub> = g(W<sub>hy</sub> h<sub>t</sub>)</span>
+<p>Weights are shared across time steps; trained by Backpropagation Through Time (BPTT). Vanishing/exploding gradients are solved by LSTM/GRU.</p>
+<p><b>Applications:</b> (1) speech recognition / machine translation, (2) time-series and stock prediction.</p>
+</div>
+
+<h3>Q5(a) Backpropagation algorithm <span class="m">5 marks</span></h3>
+<div class="q">
+<p><b>Objective:</b> train a multilayer feedforward network by <b>minimizing the error</b> E = &frac12;&Sigma;(t&minus;y)&sup2; between target and actual output, by computing the gradient of E with respect to every weight.</p>
+<svg viewBox="0 0 520 170" width="520" font-family="sans-serif" font-size="13">
+<g stroke="#4dd0e1" stroke-width="1.2">
+<line x1="80" y1="40" x2="260" y2="30"/><line x1="80" y1="40" x2="260" y2="85"/><line x1="80" y1="40" x2="260" y2="140"/>
+<line x1="80" y1="110" x2="260" y2="30"/><line x1="80" y1="110" x2="260" y2="85"/><line x1="80" y1="110" x2="260" y2="140"/>
+<line x1="260" y1="30" x2="440" y2="85"/><line x1="260" y1="85" x2="440" y2="85"/><line x1="260" y1="140" x2="440" y2="85"/></g>
+<g fill="#000" stroke="#ffb74d" stroke-width="2"><circle cx="80" cy="40" r="14"/><circle cx="80" cy="110" r="14"/>
+<circle cx="260" cy="30" r="14"/><circle cx="260" cy="85" r="14"/><circle cx="260" cy="140" r="14"/><circle cx="440" cy="85" r="14"/></g>
+<g fill="#e6e6e6" text-anchor="middle"><text x="80" y="165">Input (x)</text><text x="260" y="168">Hidden (z)</text><text x="440" y="120">Output (y)</text>
+<text x="170" y="12" fill="#4dd0e1">Forward pass &rarr;</text><text x="350" y="12" fill="#ffb74d">&larr; Backward pass (errors &delta;)</text></g></svg>
+<div class="cap">Fig 4: Backpropagation network</div>
+<p><b>Forward pass:</b> hidden: net<sub>j</sub> = &Sigma;v<sub>ij</sub>x<sub>i</sub> + b<sub>j</sub>, z<sub>j</sub> = f(net<sub>j</sub>); output: net<sub>k</sub> = &Sigma;w<sub>jk</sub>z<sub>j</sub> + b<sub>k</sub>, y<sub>k</sub> = f(net<sub>k</sub>); then compute E.</p>
+<p><b>Backward pass:</b></p>
+<span class="f">&delta;<sub>k</sub> = (t<sub>k</sub> &minus; y<sub>k</sub>) f&prime;(net<sub>k</sub>) &nbsp;(output)<br>&delta;<sub>j</sub> = f&prime;(net<sub>j</sub>) &Sigma;<sub>k</sub> &delta;<sub>k</sub> w<sub>jk</sub> &nbsp;(hidden)</span>
+<p><b>Weight update:</b> <code>&Delta;w<sub>jk</sub> = &eta;&delta;<sub>k</sub>z<sub>j</sub></code>, <code>&Delta;v<sub>ij</sub> = &eta;&delta;<sub>j</sub>x<sub>i</sub></code>, w(new) = w(old) + &Delta;w. Repeat over epochs until the error is acceptable.</p>
+</div>
+
+<h3>Q7 Kohonen network, SOM compression and KSOM numerical <span class="m">15 marks</span></h3>
+<div class="q">
+<p><b>Kohonen network (SOM):</b> unsupervised, <b>competitive</b> (winner-takes-all) network; every input unit is connected to every output unit.</p>
+<svg viewBox="0 0 420 170" width="420" font-family="sans-serif" font-size="13">
+<g stroke="#4dd0e1" stroke-width="1.3">
+<line x1="70" y1="45" x2="300" y2="45"/><line x1="70" y1="45" x2="300" y2="100"/>
+<line x1="70" y1="100" x2="300" y2="45"/><line x1="70" y1="100" x2="300" y2="100"/>
+<line x1="70" y1="150" x2="300" y2="45" opacity=".6"/><line x1="70" y1="150" x2="300" y2="100"/></g>
+<g fill="#000" stroke="#ffb74d" stroke-width="2"><circle cx="70" cy="45" r="13"/><circle cx="70" cy="100" r="13"/><circle cx="70" cy="150" r="13"/>
+<circle cx="300" cy="45" r="16"/><circle cx="300" cy="100" r="16"/></g>
+<g fill="#e6e6e6" text-anchor="middle"><text x="70" y="20">Input x</text><text x="300" y="20">Cluster units (Y)</text>
+<text x="200" y="165" fill="#8a8a8a">weights w<tspan font-size="10" dy="3">ij</tspan></text><text x="345" y="75" fill="#8a8a8a">compete</text></g></svg>
+<div class="cap">Fig 5: Kohonen self-organizing map</div>
+
+<p><b>Derivation:</b> winner J = unit with minimum distance <code>D(j) = &Sigma;(w<sub>ij</sub> &minus; x<sub>i</sub>)&sup2;</code>. For the winner take E = &frac12;&Sigma;(x<sub>i</sub> &minus; w<sub>iJ</sub>)&sup2;. Then &part;E/&part;w<sub>iJ</sub> = &minus;(x<sub>i</sub> &minus; w<sub>iJ</sub>), and gradient descent gives &Delta;w = &minus;&alpha;&part;E/&part;w:</p>
+<span class="f">w<sub>iJ</sub>(new) = w<sub>iJ</sub>(old) + &alpha; [ x<sub>i</sub> &minus; w<sub>iJ</sub>(old) ]</span>
+<p><b>Algorithm:</b> (1) initialize weights, &alpha;, radius R. (2) For each input compute D(j) for all j. (3) Find winner J with minimum D(j). (4) Update J (and neighbours within R). (5) Reduce &alpha; and R; repeat until weights stabilize.</p>
+<p><b>SOM for data compression (vector quantization):</b> each cluster weight vector is a <b>codebook vector</b>. Train the SOM, then store/transmit only the <b>index of the winning unit</b> for each input instead of the full vector; the decoder rebuilds the vector from the codebook. Size reduces greatly (lossy), and topology preservation keeps similar data close.</p>
+
+<p><b>Numerical:</b> inputs x<sub>1</sub>=[0 0 1 1], x<sub>2</sub>=[1 0 0 0], x<sub>3</sub>=[0 1 1 0], x<sub>4</sub>=[0 0 0 1]; 2 clusters, &alpha; = 0.5.<br>
+From W: <b>w<sub>1</sub> = [0.2 0.4 0.6 0.8]</b>, <b>w<sub>2</sub> = [0.9 0.7 0.5 0.3]</b> (columns of the matrix).</p>
+<p><b>Input 1 [0 0 1 1]:</b> D(1) = .04+.16+.16+.04 = <b>0.40</b>; D(2) = .81+.49+.25+.49 = 2.04 &rArr; winner 1.<br>
+w<sub>1</sub> = w<sub>1</sub> + 0.5(x &minus; w<sub>1</sub>) = <b>[0.1 0.2 0.8 0.9]</b></p>
+<p><b>Input 2 [1 0 0 0]:</b> D(1) = .81+.04+.64+.81 = 2.30; D(2) = .01+.49+.25+.09 = <b>0.84</b> &rArr; winner 2.<br>
+w<sub>2</sub> = <b>[0.95 0.35 0.25 0.15]</b></p>
+<p><b>Input 3 [0 1 1 0]:</b> D(1) = .01+.64+.04+.81 = <b>1.50</b>; D(2) = .9025+.4225+.5625+.0225 = 1.91 &rArr; winner 1.<br>
+w<sub>1</sub> = <b>[0.05 0.6 0.9 0.45]</b></p>
+<p><b>Input 4 [0 0 0 1]:</b> D(1) = .0025+.36+.81+.3025 = <b>1.475</b>; D(2) = .9025+.1225+.0625+.7225 = 1.81 &rArr; winner 1.<br>
+w<sub>1</sub> = <b>[0.025 0.3 0.45 0.725]</b></p>
+<p><b>Final weight matrix (after 1 epoch):</b></p>
+<table><tr><th>Unit</th><th>Cluster 1</th><th>Cluster 2</th></tr>
+<tr><td>1</td><td>0.025</td><td>0.95</td></tr><tr><td>2</td><td>0.30</td><td>0.35</td></tr>
+<tr><td>3</td><td>0.45</td><td>0.25</td></tr><tr><td>4</td><td>0.725</td><td>0.15</td></tr></table>
+<p class="res"><b>Result:</b> Cluster 1 = {[0 0 1 1], [0 1 1 0], [0 0 0 1]}; Cluster 2 = {[1 0 0 0]}</p>
+</div>
+
+<h2>Q5(b) Boltzmann network <span class="m">10 marks</span></h2>
+<div class="q">
+<p>A <b>Boltzmann machine</b> is a stochastic, recurrent network of binary units with <b>symmetric weights</b> (w<sub>ij</sub> = w<sub>ji</sub>, w<sub>ii</sub> = 0). It uses simulated annealing to reach the global energy minimum.</p>
+<svg viewBox="0 0 420 190" width="420" font-family="sans-serif" font-size="13">
+<g stroke="#4dd0e1" stroke-width="1.3">
+<line x1="80" y1="50" x2="210" y2="50"/><line x1="210" y1="50" x2="340" y2="50"/><path d="M80 50 Q210 5 340 50" fill="none"/>
+<line x1="80" y1="140" x2="210" y2="140"/><line x1="210" y1="140" x2="340" y2="140"/><path d="M80 140 Q210 185 340 140" fill="none"/>
+<line x1="80" y1="50" x2="80" y2="140"/><line x1="210" y1="50" x2="210" y2="140"/><line x1="340" y1="50" x2="340" y2="140"/>
+<line x1="80" y1="50" x2="210" y2="140"/><line x1="210" y1="50" x2="80" y2="140"/><line x1="210" y1="50" x2="340" y2="140"/><line x1="340" y1="50" x2="210" y2="140"/></g>
+<g fill="#000" stroke="#ffb74d" stroke-width="2"><circle cx="80" cy="50" r="15"/><circle cx="210" cy="50" r="15"/><circle cx="340" cy="50" r="15"/>
+<circle cx="80" cy="140" r="15"/><circle cx="210" cy="140" r="15"/><circle cx="340" cy="140" r="15"/></g>
+<g fill="#e6e6e6" text-anchor="middle"><text x="80" y="55">V1</text><text x="210" y="55">V2</text><text x="340" y="55">V3</text>
+<text x="80" y="145">H1</text><text x="210" y="145">H2</text><text x="340" y="145">H3</text>
+<text x="395" y="55" fill="#8a8a8a">Visible</text><text x="395" y="145" fill="#8a8a8a">Hidden</text></g></svg>
+<div class="cap">Fig 6: Boltzmann machine (fully connected, symmetric links)</div>
+<span class="f">Consensus C = &Sigma;<sub>i&lt;j</sub> w<sub>ij</sub> x<sub>i</sub> x<sub>j</sub> &nbsp;(Energy E = &minus;C)</span>
+<p><b>Recall procedure:</b></p>
+<ol><li>Initialize weights (fixed from training/constraints) and set a high temperature T.</li>
+<li>Clamp the input units to the given pattern; set the other units randomly.</li>
+<li>While the stopping condition is false, repeat steps 4-8.</li>
+<li>Pick a free (unclamped) unit i at random.</li>
+<li>Compute the change in consensus if it flips: <code>&Delta;C = (1 &minus; 2x<sub>i</sub>)[&theta;<sub>i</sub> + &Sigma;<sub>j</sub> w<sub>ij</sub>x<sub>j</sub>]</code></li>
+<li>Acceptance probability: <code>A(T) = 1 / (1 + e<sup>&minus;&Delta;C/T</sup>)</code></li>
+<li>Generate random r in [0,1]. If r &lt; A(T), flip x<sub>i</sub> = 1 &minus; x<sub>i</sub>; else keep it.</li>
+<li>Reduce temperature: T(new) = 0.95 T(old).</li>
+<li>Stop when T reaches its minimum or states stop changing; the output units give the recalled pattern.</li></ol>
+</div>
+
+<p class="sub" style="margin-top:30px">Tip: in numericals (Q4a, Q7) write the formula first, then every step, since marks are given per step.</p>
+</main></body></html>
