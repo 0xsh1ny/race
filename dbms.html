@@ -1,0 +1,212 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DBMS Solved Model Paper</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:760px;padding:12px;background:#000;color:#e8e8e8;font:15px/1.55 system-ui,sans-serif}
+h1{font-size:19px;margin:4px 0 6px}h2{font-size:15px;color:#7cf;border-bottom:1px solid #222;padding-bottom:4px;margin:22px 0 8px}
+details{background:#0a0a0a;border:1px solid #222;border-radius:10px;margin:8px 0;padding:0 10px}
+summary{padding:10px 0;font-weight:600;cursor:pointer}
+.b{font:600 11px system-ui;font-style:normal;padding:2px 7px;border-radius:9px;margin-right:6px;background:#1c1c1c;color:#aaa;white-space:nowrap}
+.h{background:#0d2a17;color:#4ade80}.m{background:#2a2008;color:#fbbf24}
+p{margin:6px 0}ul,ol{padding-left:20px;margin:6px 0}small{color:#888}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:6px 0}td,th{border:1px solid #2a2a2a;padding:4px 6px;text-align:left;vertical-align:top}th{background:#111}
+.w{background:#06121b;border-left:3px solid #38bdf8;padding:6px 10px;margin:8px 0;font-size:13.5px;color:#cfe8f5}
+pre{white-space:pre-wrap;font:12.5px/1.5 ui-monospace,monospace;color:#fcd34d;margin:6px 0}
+button{background:#111;color:#7cf;border:1px solid #333;border-radius:8px;padding:6px 12px}
+svg{display:block;max-width:100%;height:auto;margin:8px auto}svg text{fill:#ddd;font:11px system-ui;text-anchor:middle}
+svg .r{fill:#050505;stroke:#6b8;stroke-width:1.3}svg .l{stroke:#9ab;stroke-width:1.3;fill:none}svg .t{fill:#7cf}svg .s{font-size:9px}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#9ab"/></marker></defs></svg>
+<h1>DBMS (PCC-CS-501): Solved Model Paper</h1>
+<p><small>Made from Dec 2023, 2024, 2025 papers + syllabus. Paper pattern: Part A = 10 × 1.5 (all compulsory), Part B = any 4 of 6 × 15. Badge = how many of the 3 papers asked it + my estimated chance this year (an estimate from repeats and syllabus weight, not a guarantee). Blue boxes = understand-it notes.</small></p>
+<p><b>Study order:</b> Timestamp → Precedence graph → Relational algebra + query tree → Normalization → ER → DBMS components → Distributed → B-tree → SQL injection → Models → 3-schema → Recovery. Do the green badges first.</p>
+<button onclick="document.querySelectorAll('details').forEach(d=>d.open=!d.open)">Open / close all</button>
+
+<h2>PART A: short answers (2 to 4 lines each)</h2>
+
+<details><summary><i class="b h">3× ’23 ’24 ’25 · 90%</i>DBA responsibilities and database users</summary>
+<p><b>DBA:</b> designs schema (DDL); chooses storage structures and indexes; grants access (authorization); defines integrity constraints; takes backup and does recovery; tunes performance; monitors usage.</p>
+<p><b>Users:</b> naive (use ready apps, e.g. ATM), application programmers, sophisticated (write queries directly, analysts), specialized (CAD, expert systems), DBA.</p></details>
+
+<details><summary><i class="b h">3× ’23 ’24 ’25 · 90%</i>Checkpoint</summary>
+<p>A checkpoint is a moment when the DBMS writes all modified buffers and log records to disk and adds a <code>&lt;checkpoint L&gt;</code> record to the log (L = active transactions). After a crash, recovery scans only back to the last checkpoint, so recovery is faster. (Full version in B11.)</p></details>
+
+<details><summary><i class="b h">3× ’23 ’24 ’25 · 90%</i>Armstrong's axioms: sound and complete (’23: write the inference rules)</summary>
+<p><b>Sound:</b> every FD derived by the axioms really holds (no wrong FD is ever derived). <b>Complete:</b> every FD implied by F can be derived, so we get the whole closure F⁺.</p>
+<p><b>Axioms:</b> Reflexivity (Y⊆X ⇒ X→Y); Augmentation (X→Y ⇒ XZ→YZ); Transitivity (X→Y, Y→Z ⇒ X→Z). <b>Derived:</b> Union (X→Y, X→Z ⇒ X→YZ); Decomposition (X→YZ ⇒ X→Y); Pseudo-transitivity (X→Y, WY→Z ⇒ WX→Z).</p></details>
+
+<details><summary><i class="b h">3× ’23 ’24 ’25 · 85%</i>KDD (Knowledge Discovery in Databases)</summary>
+<p>KDD is the whole process of finding useful, previously unknown patterns in large data. Steps: <b>Selection → Pre-processing (clean) → Transformation → Data mining → Interpretation/evaluation → Knowledge.</b></p>
+<div class="w">Data mining is only <i>one step</i> of KDD (applying algorithms: classification, clustering, association rules). For 5 marks write one line per step.</div></details>
+
+<details><summary><i class="b h">2× ’24 ’25 · 85%</i>Candidate, primary, foreign key (’23: super vs candidate key)</summary>
+<p><b>Super key:</b> any attribute set that uniquely identifies a tuple. <b>Candidate key:</b> a <i>minimal</i> super key. <b>Primary key:</b> the candidate key chosen to identify rows; no NULL, no duplicates. <b>Foreign key:</b> attribute(s) that refer to the primary key of another table; it enforces <b>referential integrity</b> (no value without a matching parent row).</p>
+<div class="w">Student(roll, email, name): roll and email are candidate keys; choose roll as primary key. Marks(roll, sub, m): roll is a foreign key.</div></details>
+
+<details><summary><i class="b h">2× ’24 ’25 · 80%</i>Authentication vs authorization</summary>
+<p><b>Authentication</b> proves who you are (password, OTP, biometrics); it happens first. <b>Authorization</b> decides what that verified user may do (privileges, roles; GRANT/REVOKE).</p></details>
+
+<details><summary><i class="b h">2× ’24 ’25 · 75%</i>Data warehouse vs database</summary>
+<table><tr><th></th><th>Database</th><th>Data warehouse</th></tr><tr><td>Use</td><td>OLTP: daily transactions</td><td>OLAP: analysis, decisions</td></tr><tr><td>Data</td><td>Current, detailed</td><td>Historical, integrated, summarized</td></tr><tr><td>Design</td><td>Normalized</td><td>Denormalized (star schema)</td></tr><tr><td>Access</td><td>Many short read/write</td><td>Mostly complex reads</td></tr></table></details>
+
+<details><summary><i class="b h">2× ’24 ’25 · 75%</i>Domain vs tuple relational calculus</summary>
+<p><b>TRC:</b> variables range over <i>tuples</i>: <code>{t | t ∈ Emp ∧ t.salary &gt; 50000}</code>. <b>DRC:</b> variables range over <i>attribute values</i>: <code>{&lt;n,s&gt; | &lt;n,s&gt; ∈ Emp ∧ s &gt; 50000}</code>. Both are non-procedural (say <i>what</i>, not <i>how</i>) and equal in power to relational algebra (for safe expressions).</p></details>
+
+<details><summary><i class="b m">1× ’24 · 50%</i>Wait-Die vs Wound-Wait (older = smaller timestamp)</summary>
+<table><tr><th></th><th>Wait-Die (non-preemptive)</th><th>Wound-Wait (preemptive)</th></tr><tr><td>Older asks for lock held by younger</td><td>Older waits</td><td>Older wounds (aborts) younger</td></tr><tr><td>Younger asks for lock held by older</td><td>Younger dies (rolled back)</td><td>Younger waits</td></tr></table></details>
+
+<details><summary><i class="b m">1× ’24 · 45%</i>Primary vs secondary index; nested-index vs nested-loop join</summary>
+<p><b>Primary index:</b> on the sorted key of the file, one per file, usually sparse. <b>Secondary index:</b> on a non-ordering field, many allowed, dense.</p>
+<p><b>Nested-index join:</b> for each outer tuple, look up matches through an index on the inner join column instead of scanning the whole inner relation. Cost ≈ b<sub>r</sub> + n<sub>r</sub>·c, against nested-loop b<sub>r</sub> + n<sub>r</sub>·b<sub>s</sub> (c, one index lookup, is far cheaper than b<sub>s</sub>, a full scan).</p></details>
+
+<details><summary><i class="b m">1× each · 40 to 50%</i>One-liners asked once (’23 and ’25)</summary>
+<ul><li><b>ACID:</b> Atomicity (all or nothing), Consistency (valid state to valid state), Isolation (concurrent = serial result), Durability (committed data survives crash).</li>
+<li><b>Referential integrity:</b> a foreign key value must match an existing primary key value, or be NULL.</li>
+<li><b>Mapping cardinality:</b> how many entities of one set relate to the other: 1:1, 1:N, N:1, M:N (a customer with many accounts = 1:N).</li>
+<li><b>SQL commands:</b> DDL (CREATE, ALTER, DROP), DML (INSERT, UPDATE, DELETE), DQL (SELECT), DCL (GRANT, REVOKE), TCL (COMMIT, ROLLBACK).</li>
+<li><b>Abstraction levels:</b> physical, logical, view.</li>
+<li><b>Participation constraint:</b> total (every entity must take part, double line) or partial (single line).</li>
+<li><b>Vertical fragmentation:</b> splitting a table by columns, with the primary key kept in every fragment so it can be rebuilt by join.</li>
+<li><b>Division R(A,B) ÷ S(B):</b> A-values that appear with <i>every</i> B in S.</li>
+<li><b>Rigorous 2PL:</b> a transaction keeps all locks (shared and exclusive) until it commits/aborts. <b>Upgrade:</b> shared → exclusive lock; <b>downgrade:</b> exclusive → shared.</li>
+<li><b>Rolled back when:</b> it fails, is aborted by the user, deadlock victim, or timestamp rule violated.</li></ul></details>
+
+<h2>PART B: long answers (pick any 4 in the exam, prepare all of these)</h2>
+
+<details><summary><i class="b h">3× ’23 ’24 ’25 · 95%</i>B1. Timestamp assignment and timestamp-ordering protocol (10 marks)</summary>
+<p><b>Timestamp TS(T):</b> a unique number given when a transaction starts; smaller = older. Ways to assign: (1) <b>system clock</b>, the time at entry; (2) <b>logical counter</b>, +1 for each new transaction.</p>
+<p>Each item Q keeps <b>R-TS(Q)</b> (largest TS that read it) and <b>W-TS(Q)</b> (largest TS that wrote it).</p>
+<table><tr><th>Ti does</th><th>If</th><th>Action</th></tr>
+<tr><td rowspan="2">read(Q)</td><td>TS(Ti) &lt; W-TS(Q)</td><td>Reject, roll back Ti (a younger txn already overwrote Q)</td></tr>
+<tr><td>otherwise</td><td>Execute; R-TS(Q) = max(R-TS(Q), TS(Ti))</td></tr>
+<tr><td rowspan="3">write(Q)</td><td>TS(Ti) &lt; R-TS(Q)</td><td>Reject, roll back (a younger txn already read the old value)</td></tr>
+<tr><td>TS(Ti) &lt; W-TS(Q)</td><td>Reject, roll back (obsolete write; Thomas write rule just skips it)</td></tr>
+<tr><td>otherwise</td><td>Execute; W-TS(Q) = TS(Ti)</td></tr></table>
+<div class="w"><b>Understand:</b> the older transaction must logically act first. If a younger one already touched the item, the older one is "too late", so it restarts with a new timestamp. Example: TS(T1)=5, W-TS(Q)=8, T1 does read(Q): 5 &lt; 8, so T1 rolls back. Result: conflict serializable in timestamp order, <b>no deadlock</b> (nobody waits), but possible starvation and cascading rollback.</div></details>
+
+<details><summary><i class="b h">3× ’23 ’24 ’25 · 95%</i>B2. Conflict serializability + precedence graph (5 to 10 marks)</summary>
+<p>A schedule is <b>conflict serializable</b> if it can be turned into a serial schedule by swapping only non-conflicting operations. Two operations <b>conflict</b> if they are from different transactions, on the same item, and at least one is a write.</p>
+<p><b>Test:</b> one node per transaction; edge Ti→Tj if an operation of Ti conflicts with, and comes before, one of Tj. <b>Cycle ⇒ NOT serializable.</b> No cycle ⇒ serializable (topological order = the serial order).</p>
+<p><b>Solve</b> S: R1(A), R2(A), R1(B), R2(B), R3(B), W1(A), W2(B)</p>
+<ul><li>Item A: R2(A) before W1(A) → <b>T2→T1</b></li><li>Item B: R1(B) before W2(B) → <b>T1→T2</b>; R3(B) before W2(B) → <b>T3→T2</b></li></ul>
+<svg viewBox="0 0 300 110"><circle class="r" cx="50" cy="55" r="22"/><circle class="r" cx="150" cy="55" r="22"/><circle class="r" cx="250" cy="55" r="22"/><text x="50" y="59">T1</text><text x="150" y="59">T2</text><text x="250" y="59">T3</text><path class="l" marker-end="url(#a)" d="M68 42Q100 20 132 42"/><path class="l" marker-end="url(#a)" d="M132 68Q100 90 68 68"/><path class="l" marker-end="url(#a)" d="M228 55H172"/><text class="t" x="100" y="22">B</text><text class="t" x="100" y="102">A</text><text class="t" x="200" y="48">B</text></svg>
+<p><b>Result:</b> cycle T1 ⇄ T2, so <b>S is NOT conflict serializable.</b></p>
+<div class="w"><b>Understand:</b> because of B, T1 must come before T2; because of A, T2 must come before T1. No serial order can satisfy both. <b>This exact schedule S was asked in both ’24 and ’25, so learn it.</b> Conflict vs view serializability: every conflict-serializable schedule is view-serializable, but not the reverse (view allows blind writes); the conflict test is a simple graph check, the view test is NP-complete.</div></details>
+
+<details><summary><i class="b h">3× ’23 ’24 ’25 · 95%</i>B3. Relational algebra queries, query processing, query tree optimization</summary>
+<p><b>Unary:</b> σ select (rows), π project (columns), ρ rename. <b>Binary:</b> ∪, −, ∩, × (Cartesian product), ⋈ (join), ÷ (division).</p>
+<p><b>’24 schema:</b> employee(name, empID, bdate, gender, address, salary, dno), department(dname, dnumber, managerID), project(pname, pnumber, plocation, dnum), works_on(empID, pno, hours)</p>
+<pre>(i)  π bdate,address (σ name='John Smith' (employee))
+(ii) π name,salary (σ dname='Research' (employee ⋈ dno=dnumber department))
+(iii) SMITH ← π pno (σ name='John Smith'(employee) ⋈ works_on)
+      ALL ← π empID,pno (works_on)
+      Result ← π name ((ALL ÷ SMITH) ⋈ employee)
+(iv) dno ℱ COUNT(empID), AVG(salary) (employee)
+(v)  π pnumber,dnum,name,bdate,address
+       (σ plocation='Stafford'(project) ⋈ dnum=dnumber department ⋈ managerID=empID employee)</pre>
+<div class="w"><b>Understand (iii):</b> "works on ALL projects that Smith works on" is a "for all" query, so use division. (iv) is grouping: group by dno, then count and average.</div>
+<p><b>SQL for (v):</b></p>
+<pre>SELECT P.pnumber, P.dnum, E.name, E.bdate, E.address
+FROM project P, department D, employee E
+WHERE P.dnum = D.dnumber AND D.managerID = E.empID
+  AND P.plocation = 'Stafford';</pre>
+<svg viewBox="0 0 340 172"><path class="l" d="M85 19V34M85 49V64M80 79L55 94M90 79L115 94M45 109L30 124M55 109L70 124M255 19V34M245 49L222 69M265 49L288 69M205 84L190 104M225 84L245 104M185 119V139"/><g class="s"><text x="85" y="15">π</text><text x="85" y="45">σ all conditions</text><text x="85" y="75">×</text><text x="50" y="105">×</text><text x="120" y="105">E</text><text x="25" y="135">P</text><text x="75" y="135">D</text><text x="255" y="15">π</text><text x="255" y="45">⋈ managerID=empID</text><text x="215" y="80">⋈ dnum=dnumber</text><text x="295" y="80">E</text><text x="185" y="115">σ loc='Stafford'</text><text x="250" y="115">D</text><text x="185" y="150">P</text></g><text class="t" x="85" y="168">Canonical</text><text class="t" x="255" y="168">Optimized</text></svg>
+<p><b>Query processing steps:</b> parse and translate (SQL → relational algebra) → optimize (generate equivalent plans, pick cheapest using statistics) → evaluate (execution engine) → result.</p>
+<p><b>Heuristic optimization rules:</b> (1) split conjunctive σ into a cascade; (2) push σ down towards the leaves; (3) replace × followed by σ with ⋈; (4) run the most restrictive σ/⋈ first; (5) push π down, keep only needed columns.</p>
+<div class="w"><b>Understand:</b> the canonical tree builds a huge Cartesian product and filters at the end. The optimized tree filters P first (few rows), then joins small results. Same answer, far less work.</div>
+<p><b>’23 schema</b> Branch(branch_name, branch_city), Account(branch_name, acc_no, balance), Depositor(customer_name, acc_no):</p>
+<pre>(i)   π customer_name (σ branch_name='abc' (Account ⋈ Depositor))
+(ii)  π customer_name (σ branch_city='Ahmedabad' ∧ balance&gt;10000 (Branch ⋈ Account ⋈ Depositor))
+(iii) branch_name ℱ MAX(balance) (Account)</pre>
+<p>Optimize (ii): apply σ branch_city on Branch and σ balance on Account <i>before</i> the joins.</p></details>
+
+<details><summary><i class="b h">3× ’23 ’24 ’25 · 95%</i>B4. Normalization numericals (keys, 2NF/3NF/BCNF, minimal cover)</summary>
+<div class="w"><b>Trick:</b> attributes that never appear on any right side must be in every key. Then add attributes until the closure X⁺ gives all columns. 3NF: every FD has LHS a superkey <i>or</i> RHS a prime (key) attribute. BCNF: every LHS must be a superkey.</div>
+<p><b>(a) ’25:</b> R(A,B,C,D,E), A→B, BC→E, ED→A</p>
+<pre>C, D never on a RHS → in every key. CD⁺ = CD (not enough).
+ACD⁺: A→B gives B; BC→E gives E   → ABCDE ✓
+BCD⁺: BC→E; ED→A; A→B             → ABCDE ✓
+CDE⁺: ED→A; A→B                   → ABCDE ✓
+Keys: ACD, BCD, CDE (all attributes are prime)</pre>
+<p><b>3NF: yes</b> (all RHS attributes B, E, A are prime). <b>BCNF: no</b>, since A→B has LHS A which is not a superkey.</p>
+<p><b>(b) ’24 minimal cover:</b> F = {ABCD→E, E→D, A→B, AC→D}</p>
+<pre>1. RHS already single.
+2. Remove extra LHS: A→B so B is extra in ABCD→E → ACD→E.
+   AC→D so D is extra in ACD→E → AC→E.
+   Now F = {AC→E, E→D, A→B, AC→D}
+3. Remove redundant FD: AC→D follows from AC→E, E→D → delete.
+Minimal cover = {AC→E, E→D, A→B}</pre>
+<p><b>(c) ’23:</b> R(A,B,C,D), AB→CD, B→C. Key = AB (A never on RHS). B→C is a <b>partial dependency</b> (B is part of key, C non-prime), so R is not in 2NF. Decompose: <b>R1(B,C)</b> and <b>R2(A,B,D)</b>. Both are in 2NF, and 3NF too.</p>
+<p><b>(d) ’24 BOOK</b>(book_title, author, type, listprice, author_affil, publisher). FDs: book_title→publisher,type; type→listprice; author→author_affil.</p>
+<ul><li><b>Primary key:</b> {book_title, author} (its closure gives all attributes).</li><li><b>Normal form: 1NF</b> only, because publisher, type depend on part of the key (book_title), and author_affil depends on author.</li><li><b>Decompose:</b> (book_title, author) · (author, author_affil) · (book_title, publisher, type) · (type, listprice). The last removes the transitive dependency book_title→type→listprice. Now 3NF/BCNF, lossless.</li></ul>
+<p><b>(e) 4NF vs 5NF:</b></p>
+<table><tr><th>4NF</th><th>5NF (PJNF)</th></tr><tr><td>Relation is in BCNF and has no non-trivial <b>multivalued dependency</b> (X→→Y) unless X is a superkey. Example: Student(name, course, hobby), where courses and hobbies are independent, splits into (name, course) and (name, hobby).</td><td>No non-trivial <b>join dependency</b> unless implied by candidate keys. It is decomposed only when a lossless join needs 3 or more projections. It removes redundancy that even 4NF cannot.</td></tr></table></details>
+
+<details><summary><i class="b h">3× ’23 ’24 ’25 · 90%</i>B5. ER diagram: insurance company (10 marks)</summary>
+<p>Customers own cars; each car has zero or more accidents; each policy covers one or more cars and has payments (due date, amount, date received). <small>(* = primary key)</small></p>
+<svg viewBox="0 0 340 402"><g class="l"><path d="M100 41V62M100 98V120M100 156V177M100 213V235M100 271V292M97 328V350M103 328V350M160 138H170M230 138H240"/></g><g class="r"><rect x="40" y="5" width="120" height="36"/><path d="M100 62L130 80L100 98L70 80Z"/><rect x="40" y="120" width="120" height="36"/><path d="M100 177L130 195L100 213L70 195Z"/><rect x="40" y="235" width="120" height="36"/><path d="M100 292L130 310L100 328L70 310Z"/><rect x="40" y="350" width="120" height="46"/><rect x="43" y="353" width="114" height="40"/><path d="M200 120L230 138L200 156L170 138Z"/><rect x="240" y="120" width="95" height="36"/></g>
+<text x="100" y="19">CUSTOMER</text><text class="s" x="100" y="32">cust_id*, name, address</text><text x="100" y="84">owns</text>
+<text x="100" y="134">CAR</text><text class="s" x="100" y="147">reg_no*, model, year</text><text x="100" y="199">covered by</text>
+<text x="100" y="249">POLICY</text><text class="s" x="100" y="262">policy_no*, start, end</text><text x="100" y="314">has</text>
+<text x="100" y="366">PAYMENT (weak)</text><text class="s" x="100" y="378">pay_no*, due_date,</text><text class="s" x="100" y="389">amount, recd_date</text>
+<text x="200" y="142">has</text><text x="287" y="132">ACCIDENT</text><text class="s" x="287" y="144">report_no*, date,</text><text class="s" x="287" y="153">damage</text>
+<g class="t s"><text x="109" y="57">1</text><text x="109" y="116">N</text><text x="109" y="172">N</text><text x="109" y="231">1</text><text x="109" y="287">1</text><text x="116" y="346">N</text><text x="165" y="134">1</text><text x="235" y="134">N</text></g></svg>
+<p><b>Cardinality:</b> Customer 1:N Car; Policy 1:N Car; Car 1:N Accident (zero or more, <i>partial</i> participation); Policy 1:N Payment. Payment is a <b>weak entity</b> (double box), identified by policy_no + pay_no, with <b>total</b> participation (double line). A customer's policies are reached through their cars (’25 version: add a Customer holds Policy 1:N link).</p>
+<p><b>Relational schemas (ER → tables):</b></p>
+<pre>Customer(cust_id, name, address)
+Policy(policy_no, start, end)
+Car(reg_no, model, year, cust_id→Customer, policy_no→Policy)
+Accident(report_no, date, damage, reg_no→Car)
+Payment(policy_no→Policy, pay_no, due_date, amount, recd_date)  PK=(policy_no, pay_no)</pre>
+<div class="w"><b>Understand:</b> the foreign key goes on the "many" side (Car holds cust_id and policy_no). The weak entity takes the owner's key as part of its own key. For "email the customer about the next due date", due_date and recd_date (NULL until paid) in Payment give exactly that.</div></details>
+
+<details><summary><i class="b h">2× ’23 ’25 · 85%</i>B6. Components of a DBMS (7 to 10 marks)</summary>
+<svg viewBox="0 0 320 262"><g class="r"><rect x="10" y="3" width="300" height="30"/><rect x="10" y="50" width="300" height="70"/><rect x="18" y="70" width="90" height="42"/><rect x="115" y="70" width="90" height="42"/><rect x="212" y="70" width="90" height="42"/><rect x="10" y="138" width="300" height="70"/><rect x="15" y="158" width="65" height="42"/><rect x="90" y="158" width="65" height="42"/><rect x="165" y="158" width="65" height="42"/><rect x="240" y="158" width="65" height="42"/><rect x="10" y="226" width="300" height="32"/></g>
+<g class="l"><path marker-end="url(#a)" d="M160 33V48M160 120V136M160 208V224"/></g>
+<text x="160" y="16">USERS</text><text class="s" x="160" y="28">Naive · App programmers · Sophisticated · DBA</text>
+<text class="t" x="160" y="63">QUERY PROCESSOR</text><g class="s"><text x="63" y="94">DDL interpreter</text><text x="160" y="87">DML compiler</text><text x="160" y="99">+ optimizer</text><text x="257" y="87">Query evaluation</text><text x="257" y="99">engine</text></g>
+<text class="t" x="160" y="151">STORAGE MANAGER</text><g class="s"><text x="47" y="177">Authorization</text><text x="47" y="189">&amp; integrity</text><text x="122" y="177">Transaction</text><text x="122" y="189">manager</text><text x="197" y="177">File</text><text x="197" y="189">manager</text><text x="272" y="177">Buffer</text><text x="272" y="189">manager</text></g>
+<text class="t" x="160" y="240">DISK STORAGE</text><text class="s" x="160" y="253">Data files · Data dictionary (catalog) · Indices</text></svg>
+<ul><li><b>DDL interpreter:</b> reads schema definitions and stores them in the data dictionary. <b>DML compiler:</b> converts DML/SQL into a low-level plan; the optimizer picks the cheapest. <b>Evaluation engine:</b> executes the plan.</li>
+<li><b>Authorization &amp; integrity manager:</b> checks access rights and constraints. <b>Transaction manager:</b> ACID, concurrency control, recovery. <b>File manager:</b> allocates disk space. <b>Buffer manager:</b> moves data between disk and memory.</li>
+<li><b>Disk:</b> data files, data dictionary (metadata), indices.</li></ul></details>
+
+<details><summary><i class="b h">4× ’23 ×2 ’24 ’25 · 85%</i>B7. Distributed databases: features, fragmentation, architecture, catalog</summary>
+<p><b>Features:</b> data spread over several sites on a network but looks like one database; <b>transparency</b> (location, fragmentation, replication); local autonomy; higher availability and reliability (one site failing does not stop all); faster local access and parallel processing; easy expansion; distributed query processing and commit (2PC).</p>
+<p><b>Fragmentation:</b> <b>horizontal</b> (rows, by a σ condition, e.g. employees by city); <b>vertical</b> (columns, by π, primary key repeated in each fragment, rebuilt by join); <b>mixed</b>.</p>
+<p><b>Architectures:</b> (1) <b>client-server</b>: clients ask server sites; (2) <b>peer-to-peer</b>: every site is both, with a global conceptual schema, fragmentation and allocation schemas, local conceptual and internal schemas; (3) <b>multidatabase / federated</b>: autonomous, often different DBMSs joined by a mediator.</p>
+<table><tr><th colspan="2">Catalog management (’25)</th></tr><tr><td>Centralized</td><td>One site keeps the catalog. Simple, but a bottleneck and a single point of failure.</td></tr><tr><td>Fully replicated</td><td>Copy at every site. Fast reads, costly updates.</td></tr><tr><td>Partitioned</td><td>Each site catalogs its own data. Finding remote data needs a broadcast.</td></tr><tr><td>Hybrid</td><td>Local catalog + central copy (or cache).</td></tr></table></details>
+
+<details><summary><i class="b h">2× ’24 ’25 · 85%</i>B8. B-tree: storage, search, insert, delete; vs index-sequential (8 to 10 marks)</summary>
+<p><b>Structure (order m):</b> balanced multiway tree; each node has at most m children and m−1 sorted keys; every non-root node has at least ⌈m/2⌉ children; <b>all leaves are on the same level</b>. Search: at each node find the key range, follow that child pointer, <b>O(log n)</b>.</p>
+<p><b>Insert:</b> find the correct leaf and insert the key in order. If the node overflows (m keys), <b>split</b> at the median; the median key moves up to the parent. The split can propagate to the root (the tree grows in height).</p>
+<p><b>Delete:</b> if the key is in an internal node, replace it with its inorder predecessor/successor, then delete from the leaf. If the node underflows, <b>borrow</b> a key from a sibling through the parent; if the sibling cannot spare one, <b>merge</b> with it and pull the separator down. This can propagate upward.</p>
+<div class="w"><b>vs index-sequential (ISAM):</b> ISAM is static. As records are inserted, overflow chains grow, search slows down, and periodic reorganization is needed. A B-tree is dynamic and self-balancing: always O(log n), no reorganization, efficient insert and delete. (’23 hashing: hash function h(key) gives the bucket address, e.g. h(k) = k mod 10; collisions are handled by chaining or overflow buckets.)</div></details>
+
+<details><summary><i class="b h">2× ’24 ’25 · 80%</i>B9. SQL injection and prevention; database security (’23)</summary>
+<p><b>SQL injection:</b> the attacker types SQL code into an input field, and the application pastes it into its query. Example: <code>SELECT * FROM users WHERE name='" + u + "' AND pass='" + p + "'</code>. Input <code>' OR '1'='1' --</code> makes the condition always true, so login is bypassed. Types: tautology, UNION-based (read other tables), piggy-backed (<code>; DROP TABLE x</code>), blind.</p>
+<p><b>Prevention:</b> prepared statements / parameterized queries (best); stored procedures; validate and whitelist input, escape special characters; least-privilege DB account; hide detailed error messages; web application firewall.</p>
+<p><b>Database security (’23, syllabus Module 5):</b> threats are physical, human, OS, network and DB level. <b>DAC:</b> owner grants/revokes privileges (GRANT/REVOKE). <b>MAC:</b> labels such as Top Secret &gt; Secret &gt; Confidential &gt; Unclassified; a user may read data at or below their level. <b>RBAC:</b> privileges go to roles, roles go to users. Also: authentication, encryption, auditing, intrusion detection.</p></details>
+
+<details><summary><i class="b h">2× ’24 ’25 · 80%</i>B10. Hierarchical vs network vs relational model (7 to 8 marks)</summary>
+<table><tr><th></th><th>Hierarchical</th><th>Network</th><th>Relational</th></tr>
+<tr><td>Structure</td><td>Tree: each child has one parent</td><td>Graph: a child can have many parents (owner-member sets)</td><td>Tables of rows and columns</td></tr>
+<tr><td>Relationships</td><td>1:N only; M:N needs duplicate data</td><td>M:N via link records</td><td>Any, via primary/foreign keys</td></tr>
+<tr><td>Access</td><td>Navigational, from root, via pointers</td><td>Navigational via pointers</td><td>Declarative (SQL)</td></tr>
+<tr><td>Data independence</td><td>Low</td><td>Low</td><td>High</td></tr>
+<tr><td>Example</td><td>IBM IMS</td><td>IDMS</td><td>Oracle, MySQL</td></tr></table>
+<div class="w"><b>Example:</b> a student taking 2 courses. Hierarchical: the student record is stored twice, once under each course. Network: one student record linked to both courses. Relational: Student(roll,name), Course(cid,cname), Enroll(roll,cid).</div></details>
+
+<details><summary><i class="b m">2× ’23 ’24 · 75%</i>B11. Three-schema architecture, levels of abstraction, data independence (7 marks)</summary>
+<svg viewBox="0 0 300 196"><g class="r"><rect x="30" y="4" width="240" height="40"/><rect x="30" y="78" width="240" height="40"/><rect x="30" y="152" width="240" height="40"/></g><g class="l"><path marker-end="url(#a)" d="M150 44V76M150 118V150"/></g>
+<text x="150" y="20">EXTERNAL (view) level</text><text class="s" x="150" y="34">View 1 · View 2 · View 3: what each user sees</text><text class="s t" x="225" y="64">external/conceptual mapping</text>
+<text x="150" y="94">CONCEPTUAL (logical) level</text><text class="s" x="150" y="108">Whole DB: tables, relationships, constraints</text><text class="s t" x="225" y="138">conceptual/internal mapping</text>
+<text x="150" y="168">INTERNAL (physical) level</text><text class="s" x="150" y="182">Files, indexes, storage on disk</text></svg>
+<p><b>Physical data independence:</b> change the internal schema (new index, file organization, storage device) without changing the conceptual schema. <b>Logical data independence:</b> change the conceptual schema (add a column or table) without changing external views or application programs; it is harder to achieve, because the view mappings must be updated.</p></details>
+
+<details><summary><i class="b m">1× ’23 · 65% (syllabus Module 4)</i>B12. Log-based recovery (immediate modification) + checkpoint role (10 marks)</summary>
+<p><b>Immediate modification:</b> a transaction may write to the database <i>before</i> it commits, so the log must hold old and new values: <code>&lt;Ti, X, old, new&gt;</code>, plus <code>&lt;Ti start&gt;</code> and <code>&lt;Ti commit&gt;</code>. Rule (write-ahead logging): the log record reaches stable storage <i>before</i> the data item changes.</p>
+<p><b>Recovery after a crash:</b></p>
+<ul><li>Log has <code>&lt;Ti start&gt;</code> <b>and</b> <code>&lt;Ti commit&gt;</code> → <b>REDO</b> (set items to new values, scanning forward).</li><li>Log has <code>&lt;Ti start&gt;</code> but <b>no commit</b> → <b>UNDO</b> (restore old values, scanning backward, then write <code>&lt;Ti abort&gt;</code>).</li></ul>
+<p><b>Role of checkpoint:</b> periodically write all log records and modified buffers to disk, then write <code>&lt;checkpoint L&gt;</code> (L = transactions active at that time). On a crash, scan back only to the last checkpoint. Transactions that committed before it are already safe, so only those in L or started later need redo/undo. This makes recovery faster and the log scan shorter.</p></details>
+
+<p><small>Last-night tip: read each blue "Understand" box once, then close the page and rewrite B1, B2 and B4 from memory. Those three plus B3 are the highest-scoring bets.</small></p>
+</body></html>
