@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DBMS (PCC-CS-501) — Exam-Ready Answers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    /* Utilitarian technical reference · compact answer-first hero · Part A then Part B · Inter + JetBrains Mono · AMOLED black #000000 · 0px radius · concise worked traces · SVG diagrams · 3 open tables */
+    :root {
+      --paper: #000000;
+      --ink: #FFFFFF;
+      --ink2: #D4D8DF;
+      --mute: #9CA3AF;
+      --hair: #22262E;
+      --accent: #38BDF8;
+      --accent-text: #7DD3FC;
+      --accent-2: #34D399;
+      --accent-2-text: #6EE7B7;
+      --pad-x: clamp(24px, 10.4vw, 112px);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      padding: 68px var(--pad-x) 92px;
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: 24px;
+    }
+
+    main {
+      grid-column: 1 / -1;
+      max-width: 960px;
+    }
+
+    h1 {
+      font-size: clamp(36px, 5vw, 52px);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      margin: 0 0 14px;
+      text-wrap: pretty;
+      color: var(--ink);
+    }
+
+    .deck {
+      font-size: 17px;
+      color: var(--ink2);
+      max-width: 68ch;
+      margin: 0 0 40px;
+    }
+
+    .sec {
+      margin-top: 64px;
+      padding-top: 28px;
+      border-top: 1px solid var(--hair);
+    }
+
+    h2 {
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      margin: 0 0 24px;
+      text-wrap: pretty;
+      color: var(--accent-text);
+    }
+
+    h3 {
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.3;
+      margin: 36px 0 12px;
+      color: var(--ink);
+      padding-left: 12px;
+      border-left: 3px solid var(--accent);
+    }
+
+    h3.first {
+      margin-top: 8px;
+    }
+
+    p {
+      margin: 0 0 14px;
+      max-width: 68ch;
+      color: var(--ink2);
+    }
+
+    strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    ul, ol {
+      margin: 0 0 16px;
+      padding-left: 22px;
+      max-width: 68ch;
+      color: var(--ink2);
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    code, pre {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13.5px;
+      color: var(--accent-2-text);
+    }
+
+    code {
+      padding: 1px 4px;
+    }
+
+    pre {
+      margin: 12px 0 18px;
+      padding: 12px 0 12px 14px;
+      border-left: 2px solid var(--hair);
+      overflow-x: auto;
+      line-height: 1.55;
+      color: var(--ink);
+      white-space: pre-wrap;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px 28px;
+      margin: 14px 0 20px;
+      padding: 14px 0;
+      border-top: 1px solid var(--hair);
+      border-bottom: 1px solid var(--hair);
+    }
+
+    .grid-2 div p {
+      margin-bottom: 6px;
+    }
+
+    .table-wrap {
+      overflow: visible;
+      margin: 16px 0 24px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+      text-align: left;
+    }
+
+    th {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent-text);
+      padding: 10px 12px 10px 0;
+      border-bottom: 1px solid var(--accent);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 10px 12px 10px 0;
+      border-bottom: 1px solid var(--hair);
+      color: var(--ink2);
+      vertical-align: top;
+    }
+
+    figure {
+      margin: 22px 0 28px;
+      padding: 0;
+    }
+
+    .fig-title {
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--ink);
+      margin: 0 0 10px;
+    }
+
+    figcaption {
+      font-size: 13px;
+      color: var(--mute);
+      margin-top: 8px;
+    }
+
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: var(--paper);
+    }
+
+    svg .node {
+      transition: opacity 0.15s ease;
+    }
+
+    svg:hover .node:not(:hover) {
+      opacity: 0.78;
+    }
+
+    .note {
+      padding-left: 14px;
+      border-left: 2px solid var(--accent-2);
+      margin: 14px 0 18px;
+      color: var(--ink2);
+      max-width: 68ch;
+    }
+
+    @media screen and (max-width: 720px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .table-wrap {
+        overflow-x: auto;
+      }
+    }
+
+    @media print {
+      @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
+      :root { --pad-x: 4mm; }
+      html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+      *:not(.img-wrap) { overflow: visible !important; }
+      * { white-space: normal !important; }
+      section, .sec, .sec-s { margin-top: 32px !important; }
+      table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 12px; }
+      thead { display: table-header-group; }
+      tfoot { display: table-row-group; }
+      th, td { overflow-wrap: break-word; padding: 6px 8px !important; }
+      img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
+      pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
+      tr, li, dt, dd, img, svg, figure, blockquote, pre, article, section > div > div, section > div:has(> h2:last-child, > h3:last-child) { break-inside: avoid; }
+      h1, h2, h3, h4, h5, h6, dt, :first-child:has(+ h2, + h3, + h4) { break-after: avoid; break-inside: avoid; }
+      p { orphans: 3; widows: 3; }
+      main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>DBMS (PCC-CS-501): Exam-Ready Answers</h1>
+    <p class="deck">Complete Part A (1.5 marks each) and Part B (10–15 marks each) solutions written in simple, memorable language with worked numericals and diagrams.</p>
+
+    <section class="sec">
+      <h2>Part A: Short Answers (1.5 Marks Each)</h2>
+
+      <h3 class="first">1. DBA Responsibilities and Database Users</h3>
+      <p><strong>DBA (Database Administrator):</strong> The person who controls the whole database. They design the schema (DDL), choose storage structures and indexes, grant/revoke user access, define integrity rules, take backups and perform recovery, and tune performance.</p>
+      <ul>
+        <li><strong>Naive users:</strong> Use ready-made apps without knowing SQL (e.g., ATM users).</li>
+        <li><strong>Application programmers:</strong> Write software that interacts with the database.</li>
+        <li><strong>Sophisticated users:</strong> Write their own SQL queries for analysis (e.g., analysts).</li>
+        <li><strong>Specialized users:</strong> Build custom tools like CAD or expert systems.</li>
+        <li><strong>DBA:</strong> Manages and protects the entire database system.</li>
+      </ul>
+
+      <h3>2. Checkpoint</h3>
+      <p>A checkpoint is a save point in the database log. Periodically, the DBMS writes all modified memory buffers to disk and adds a <code>&lt;checkpoint L&gt;</code> record to the log (where <code>L</code> is the list of active transactions). After a crash, recovery only scans back to the last checkpoint instead of the start of the log, making recovery much faster.</p>
+
+      <h3>3. Armstrong's Axioms (Sound, Complete &amp; Inference Rules)</h3>
+      <p><strong>Sound:</strong> Every functional dependency (FD) derived using these rules is guaranteed to hold. <strong>Complete:</strong> Every FD implied by a given set <code>F</code> can be derived using these rules (gives the full closure <code>F⁺</code>).</p>
+      <ul>
+        <li><strong>Basic Axioms:</strong> Reflexivity (<code>Y ⊆ X ⇒ X → Y</code>), Augmentation (<code>X → Y ⇒ XZ → YZ</code>), Transitivity (<code>X → Y, Y → Z ⇒ X → Z</code>).</li>
+        <li><strong>Derived Rules:</strong> Union (<code>X → Y, X → Z ⇒ X → YZ</code>), Decomposition (<code>X → YZ ⇒ X → Y</code>), Pseudo-transitivity (<code>X → Y, WY → Z ⇒ WX → Z</code>).</li>
+      </ul>
+
+      <h3>4. KDD (Knowledge Discovery in Databases)</h3>
+      <p>KDD is the complete process of finding useful, hidden patterns from large datasets. Data mining is only one step inside KDD.</p>
+      <p><strong>6 Steps (S-P-T-D-I-K):</strong> Selection → Pre-processing (clean noise) → Transformation (format data) → Data Mining (run clustering/classification algorithms) → Interpretation/Evaluation → Knowledge.</p>
+
+      <h3>5. Super, Candidate, Primary, and Foreign Keys</h3>
+      <ul>
+        <li><strong>Super Key:</strong> Any set of attributes that uniquely identifies a row (may contain extra columns).</li>
+        <li><strong>Candidate Key:</strong> A <em>minimal</em> super key with no extra columns (e.g., in <code>Student(roll, email, name)</code>, both <code>roll</code> and <code>email</code> are candidate keys).</li>
+        <li><strong>Primary Key:</strong> The one candidate key chosen to identify rows; it cannot be <code>NULL</code> or duplicate.</li>
+        <li><strong>Foreign Key:</strong> An attribute referring to the primary key of another table; it enforces <strong>referential integrity</strong> (no child value without a matching parent row).</li>
+      </ul>
+
+      <h3>6. Authentication vs. Authorization</h3>
+      <p><strong>Authentication</strong> proves <em>who you are</em> (password, OTP, biometrics) and happens first. <strong>Authorization</strong> decides <em>what you are allowed to do</em> after logging in (roles and privileges via <code>GRANT</code> / <code>REVOKE</code>).</p>
+
+      <h3>7. Data Warehouse vs. Database</h3>
+      <div class="grid-2">
+        <div>
+          <p><strong>Database (OLTP)</strong></p>
+          <p>Handles daily transactions (many short reads/writes). Stores current, detailed data in a normalized design.</p>
+        </div>
+        <div>
+          <p><strong>Data Warehouse (OLAP)</strong></p>
+          <p>Handles analysis and decision-making (mostly complex reads). Stores historical, summarized data in a denormalized star schema.</p>
+        </div>
+      </div>
+
+      <h3>8. Tuple vs. Domain Relational Calculus (TRC vs. DRC)</h3>
+      <p>Both are <strong>non-procedural</strong> languages (specify <em>what</em> to fetch, not <em>how</em>) and equal in expressive power to relational algebra.</p>
+      <ul>
+        <li><strong>TRC:</strong> Variables range over <em>tuples (rows)</em>: <code>{t | t ∈ Emp ∧ t.salary &gt; 50000}</code>.</li>
+        <li><strong>DRC:</strong> Variables range over <em>attribute values</em>: <code>{&lt;n, s&gt; | &lt;n, s&gt; ∈ Emp ∧ s &gt; 50000}</code>.</li>
+      </ul>
+
+      <h3>9. Wait-Die vs. Wound-Wait (Deadlock Prevention)</h3>
+      <p>Both use transaction timestamps (smaller timestamp = older transaction).</p>
+      <div class="grid-2">
+        <div>
+          <p><strong>Wait-Die (Non-preemptive)</strong></p>
+          <p>Older requests younger's lock: <strong>Older waits</strong>.<br>Younger requests older's lock: <strong>Younger dies</strong> (rolls back).</p>
+        </div>
+        <div>
+          <p><strong>Wound-Wait (Preemptive)</strong></p>
+          <p>Older requests younger's lock: <strong>Older wounds</strong> (aborts younger).<br>Younger requests older's lock: <strong>Younger waits</strong>.</p>
+        </div>
+      </div>
+
+      <h3>10. Primary vs. Secondary Index &amp; Nested-Index vs. Nested-Loop Join</h3>
+      <ul>
+        <li><strong>Primary vs. Secondary Index:</strong> A primary index is built on the sorted ordering key (one per file, usually sparse). A secondary index is built on a non-ordering field (many per file, dense).</li>
+        <li><strong>Nested-Index vs. Nested-Loop Join:</strong> Nested-loop scans the whole inner table for every outer row (<code>Cost ≈ b_r + n_r · b_s</code>). Nested-index uses an index on the inner join column (<code>Cost ≈ b_r + n_r · c</code>), which is far faster because one index lookup <code>c</code> beats a full table scan <code>b_s</code>.</li>
+      </ul>
+
+      <h3>11. Quick 1.5-Mark Concepts</h3>
+      <ul>
+        <li><strong>ACID Properties:</strong> Atomicity (all or nothing), Consistency (valid state to valid state), Isolation (concurrent execution matches serial result), Durability (committed data survives crashes).</li>
+        <li><strong>Referential Integrity:</strong> A foreign key value must match an existing primary key in the parent table, or be <code>NULL</code>.</li>
+        <li><strong>Mapping Cardinality:</strong> How many entities of one set link to another: <code>1:1</code>, <code>1:N</code> (one customer, many accounts), <code>N:1</code>, or <code>M:N</code>.</li>
+        <li><strong>SQL Commands:</strong> DDL (<code>CREATE, ALTER, DROP</code>), DML (<code>INSERT, UPDATE, DELETE</code>), DQL (<code>SELECT</code>), DCL (<code>GRANT, REVOKE</code>), TCL (<code>COMMIT, ROLLBACK</code>).</li>
+        <li><strong>Abstraction Levels:</strong> Physical (storage details), Logical (tables and relationships), View (what each user sees).</li>
+        <li><strong>Participation Constraint:</strong> Total (every entity must participate, double line) vs. Partial (optional, single line).</li>
+        <li><strong>Vertical Fragmentation:</strong> Splitting a table by columns while keeping the primary key in every fragment so it can be rebuilt via join.</li>
+        <li><strong>Division (<code>R(A,B) ÷ S(B)</code>):</strong> Finds all <code>A</code> values paired with <em>every</em> <code>B</code> value in <code>S</code>.</li>
+        <li><strong>Rigorous 2PL &amp; Lock Conversion:</strong> Holds all shared and exclusive locks until commit/abort. <strong>Upgrade:</strong> shared → exclusive; <strong>Downgrade:</strong> exclusive → shared.</li>
+        <li><strong>Rollback Reasons:</strong> System crash, user abort, deadlock victim selection, or timestamp rule violation.</li>
+      </ul>
+    </section>
+
+    <section class="sec">
+      <h2>Part B: Long Answers (10–15 Marks Each)</h2>
+
+      <h3 class="first">B1. Timestamp Assignment &amp; Timestamp-Ordering Protocol</h3>
+      <p>A timestamp <code>TS(Ti)</code> is a unique number assigned when transaction <code>Ti</code> starts; a smaller value means an <strong>older</strong> transaction. It is assigned using either the <strong>system clock</strong> (entry time) or a <strong>logical counter</strong> (incremented by 1 for each new transaction). Each data item <code>Q</code> maintains <code>R-TS(Q)</code> (largest timestamp that read <code>Q</code>) and <code>W-TS(Q)</code> (largest timestamp that wrote <code>Q</code>).</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Operation by Ti</th>
+              <th>Condition</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>read(Q)</code></td>
+              <td><code>TS(Ti) &lt; W-TS(Q)</code></td>
+              <td>Reject and roll back <code>Ti</code> (a younger transaction already overwrote <code>Q</code>).</td>
+            </tr>
+            <tr>
+              <td><code>read(Q)</code></td>
+              <td><code>TS(Ti) ≥ W-TS(Q)</code></td>
+              <td>Execute read; update <code>R-TS(Q) = max(R-TS(Q), TS(Ti))</code>.</td>
+            </tr>
+            <tr>
+              <td><code>write(Q)</code></td>
+              <td><code>TS(Ti) &lt; R-TS(Q)</code></td>
+              <td>Reject and roll back <code>Ti</code> (a younger transaction already read the old value).</td>
+            </tr>
+            <tr>
+              <td><code>write(Q)</code></td>
+              <td><code>TS(Ti) &lt; W-TS(Q)</code></td>
+              <td>Reject and roll back <code>Ti</code> (obsolete write).</td>
+            </tr>
+            <tr>
+              <td><code>write(Q)</code></td>
+              <td>Otherwise</td>
+              <td>Execute write; update <code>W-TS(Q) = TS(Ti)</code>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <p><strong>Worked Example:</strong> Suppose <code>T1</code> has <code>TS = 5</code> and <code>T2</code> has <code>TS = 8</code> (initially <code>R-TS(Q) = 0, W-TS(Q) = 0</code>). First, <code>T2</code> does <code>read(Q)</code>: <code>8 ≥ 0</code>, so it succeeds and <code>R-TS(Q)</code> becomes <code>8</code>. Next, <code>T1</code> tries <code>write(Q)</code>: <code>TS(T1) = 5 &lt; R-TS(Q) = 8</code>, so <code>T1</code> is rolled back and restarted with a new timestamp.</p>
+      </div>
+      <p><strong>Thomas' Write Rule:</strong> During <code>write(Q)</code>, if <code>TS(Ti) &lt; W-TS(Q)</code> (and <code>TS(Ti) ≥ R-TS(Q)</code>), instead of rolling back <code>Ti</code>, simply ignore the obsolete write. This protocol guarantees conflict serializability with <strong>zero deadlocks</strong>, though starvation and cascading rollbacks can occur.</p>
+
+      <h3>B2. Conflict Serializability &amp; Precedence Graph</h3>
+      <p>Two operations <strong>conflict</strong> if they belong to different transactions, access the same data item, and at least one is a write (<code>R-W</code>, <code>W-R</code>, or <code>W-W</code>). A schedule is <strong>conflict serializable</strong> if non-conflicting operations can be swapped to form a serial schedule.</p>
+      <p><strong>Precedence Graph Test:</strong> Draw one node per transaction and an edge <code>Ti → Tj</code> whenever an operation of <code>Ti</code> conflicts with and precedes an operation of <code>Tj</code>. A <strong>cycle</strong> means the schedule is <strong>not</strong> conflict serializable.</p>
+      <p><strong>Solved Schedule S:</strong> <code>R1(A), R2(A), R1(B), R2(B), R3(B), W1(A), W2(B)</code></p>
+      <ul>
+        <li><strong>On Item A:</strong> <code>R2(A)</code> precedes <code>W1(A)</code> → edge <code>T2 → T1</code>.</li>
+        <li><strong>On Item B:</strong> <code>R1(B)</code> precedes <code>W2(B)</code> → edge <code>T1 → T2</code>; <code>R3(B)</code> precedes <code>W2(B)</code> → edge <code>T3 → T2</code>.</li>
+      </ul>
+
+      <figure>
+        <div class="fig-title">Cycle between T1 and T2 proves schedule S is not conflict serializable</div>
+        <svg viewBox="0 0 640 200" width="100%" role="img" aria-label="Precedence graph showing T1 to T2, T2 to T1, and T3 to T2">
+          <defs>
+            <marker id="arr-cyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/>
+            </marker>
+          </defs>
+          <g class="node">
+            <title>Transaction T1</title>
+            <circle cx="140" cy="100" r="30" fill="#000000" stroke="#34D399" stroke-width="2.5"/>
+            <text x="140" y="106" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="700">T1</text>
+          </g>
+          <g class="node">
+            <title>Transaction T2</title>
+            <circle cx="340" cy="100" r="30" fill="#000000" stroke="#34D399" stroke-width="2.5"/>
+            <text x="340" y="106" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="700">T2</text>
+          </g>
+          <g class="node">
+            <title>Transaction T3</title>
+            <circle cx="520" cy="100" r="30" fill="#000000" stroke="#34D399" stroke-width="2.5"/>
+            <text x="520" y="106" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="700">T3</text>
+          </g>
+          <path d="M 166 82 Q 240 28 314 82" fill="none" stroke="#38BDF8" stroke-width="2" marker-end="url(#arr-cyan)"/>
+          <text x="240" y="46" text-anchor="middle" fill="#7DD3FC" font-size="14" font-weight="600">B</text>
+          <path d="M 314 118 Q 240 172 166 118" fill="none" stroke="#38BDF8" stroke-width="2" marker-end="url(#arr-cyan)"/>
+          <text x="240" y="168" text-anchor="middle" fill="#7DD3FC" font-size="14" font-weight="600">A</text>
+          <line x1="490" y1="100" x2="372" y2="100" stroke="#38BDF8" stroke-width="2" marker-end="url(#arr-cyan)"/>
+          <text x="431" y="88" text-anchor="middle" fill="#7DD3FC" font-size="14" font-weight="600">B</text>
+        </svg>
+        <figcaption>Conflict vs. view serializability: every conflict-serializable schedule is view-serializable, but view serializability allows blind writes and is NP-complete to test.</figcaption>
+      </figure>
+
+      <h3>B3. Relational Algebra, Query Processing &amp; Query Tree Optimization</h3>
+      <p><strong>Operators:</strong> Unary (Select <code>σ</code>, Project <code>π</code>, Rename <code>ρ</code>) and Binary (Union <code>∪</code>, Difference <code>−</code>, Intersection <code>∩</code>, Cartesian Product <code>×</code>, Join <code>⋈</code>, Division <code>÷</code>).</p>
+      <p><strong>2024 Schema:</strong> <code>employee(name, empID, bdate, gender, address, salary, dno)</code>, <code>department(dname, dnumber, managerID)</code>, <code>project(pname, pnumber, plocation, dnum)</code>, <code>works_on(empID, pno, hours)</code>.</p>
+<pre>(i)   π bdate, address (σ name='John Smith' (employee))
+(ii)  π name, salary (σ dname='Research' (employee ⋈ dno=dnumber department))
+(iii) SMITH ← π pno (σ name='John Smith' (employee) ⋈ works_on)
+      ALL ← π empID, pno (works_on)
+      Result ← π name ((ALL ÷ SMITH) ⋈ employee)
+(iv)  dno ℱ COUNT(empID), AVG(salary) (employee)
+(v)   π pnumber, dnum, name, bdate, address
+        (σ plocation='Stafford'(project) ⋈ dnum=dnumber department ⋈ managerID=empID employee)</pre>
+
+      <p><strong>SQL for (v):</strong></p>
+<pre>SELECT P.pnumber, P.dnum, E.name, E.bdate, E.address
+FROM project P, department D, employee E
+WHERE P.dnum = D.dnumber AND D.managerID = E.empID AND P.plocation = 'Stafford';</pre>
+
+      <p><strong>Query Processing &amp; Heuristic Rules:</strong> Parse &amp; translate SQL → optimize into cheapest plan → evaluate. Heuristic rules: (1) split conjunctive <code>σ</code>; (2) push <code>σ</code> down to leaves; (3) replace <code>×</code> followed by <code>σ</code> with <code>⋈</code>; (4) run most restrictive filters first; (5) push <code>π</code> down to drop unused columns early.</p>
+
+      <figure>
+        <div class="fig-title">Pushing selection down shrinks intermediate rows before joining</div>
+        <svg viewBox="0 0 680 300" width="100%" role="img" aria-label="Canonical query tree versus optimized query tree">
+          <text x="150" y="24" text-anchor="middle" fill="#9CA3AF" font-size="14" font-weight="600">Canonical Tree (Slow)</text>
+          <text x="150" y="56" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="600">π</text>
+          <line x1="150" y1="64" x2="150" y2="86" stroke="#38BDF8" stroke-width="1.8"/>
+          <text x="150" y="104" text-anchor="middle" fill="#7DD3FC" font-size="14">σ (all conditions)</text>
+          <line x1="150" y1="112" x2="150" y2="134" stroke="#38BDF8" stroke-width="1.8"/>
+          <text x="150" y="152" text-anchor="middle" fill="#FFFFFF" font-size="15">×</text>
+          <line x1="138" y1="160" x2="95" y2="192" stroke="#38BDF8" stroke-width="1.8"/>
+          <line x1="162" y1="160" x2="215" y2="192" stroke="#38BDF8" stroke-width="1.8"/>
+          <text x="95" y="210" text-anchor="middle" fill="#FFFFFF" font-size="15">×</text>
+          <text x="215" y="210" text-anchor="middle" fill="#6EE7B7" font-size="14">Employee (E)</text>
+          <line x1="83" y1="218" x2="50" y2="254" stroke="#38BDF8" stroke-width="1.8"/>
+          <line x1="107" y1="218" x2="145" y2="254" stroke="#38BDF8" stroke-width="1.8"/>
+          <text x="50" y="274" text-anchor="middle" fill="#6EE7B7" font-size="14">Project (P)</text>
+          <text x="145" y="274" text-anchor="middle" fill="#6EE7B7" font-size="14">Dept (D)</text>
+
+          <line x1="330" y1="20" x2="330" y2="285" stroke="#22262E" stroke-width="1.5"/>
+
+          <text x="510" y="24" text-anchor="middle" fill="#7DD3FC" font-size="14" font-weight="600">Optimized Tree (Fast)</text>
+          <text x="510" y="56" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="600">π</text>
+          <line x1="510" y1="64" x2="510" y2="86" stroke="#38BDF8" stroke-width="1.8"/>
+          <text x="510" y="104" text-anchor="middle" fill="#FFFFFF" font-size="14">⋈ managerID=empID</text>
+          <line x1="490" y1="114" x2="435" y2="146" stroke="#38BDF8" stroke-width="1.8"/>
+          <line x1="530" y1="114" x2="595" y2="146" stroke="#38BDF8" stroke-width="1.8"/>
+          <text x="435" y="164" text-anchor="middle" fill="#FFFFFF" font-size="14">⋈ dnum=dnumber</text>
+          <text x="595" y="164" text-anchor="middle" fill="#6EE7B7" font-size="14">Employee (E)</text>
+          <line x1="420" y1="174" x2="385" y2="208" stroke="#38BDF8" stroke-width="1.8"/>
+          <line x1="450" y1="174" x2="495" y2="208" stroke="#38BDF8" stroke-width="1.8"/>
+          <text x="385" y="226" text-anchor="middle" fill="#7DD3FC" font-size="14">σ loc='Stafford'</text>
+          <text x="495" y="226" text-anchor="middle" fill="#6EE7B7" font-size="14">Dept (D)</text>
+          <line x1="385" y1="236" x2="385" y2="258" stroke="#38BDF8" stroke-width="1.8"/>
+          <text x="385" y="276" text-anchor="middle" fill="#6EE7B7" font-size="14">Project (P)</text>
+        </svg>
+        <figcaption>Canonical versus heuristic-optimized query execution plan for query (v).</figcaption>
+      </figure>
+
+      <p><strong>2023 Banking Schema:</strong> <code>Branch(branch_name, branch_city)</code>, <code>Account(branch_name, acc_no, balance)</code>, <code>Depositor(customer_name, acc_no)</code>.</p>
+<pre>(i)   π customer_name (σ branch_name='abc' (Account ⋈ Depositor))
+(ii)  π customer_name (σ branch_city='Ahmedabad' ∧ balance&gt;10000 (Branch ⋈ Account ⋈ Depositor))
+(iii) branch_name ℱ MAX(balance) (Account)</pre>
+
+      <h3>B4. Normalization Numericals</h3>
+      <p><strong>Exam Shortcut:</strong> Attributes that never appear on any right-hand side (RHS) must be in every candidate key. For <strong>3NF</strong>, every FD <code>X → Y</code> has <code>X</code> as a superkey or <code>Y</code> as a prime attribute. For <strong>BCNF</strong>, every <code>X</code> must be a superkey.</p>
+      <p><strong>(a) Candidate Keys, 3NF &amp; BCNF ('25):</strong> <code>R(A,B,C,D,E)</code>, <code>A→B, BC→E, ED→A</code>.</p>
+<pre>C, D never appear on RHS → CD is in every key. CD⁺ = CD.
+ACD⁺: A→B, BC→E → ABCDE (Key)
+BCD⁺: BC→E, ED→A, A→B → ABCDE (Key)
+CDE⁺: ED→A, A→B → ABCDE (Key)
+Keys = {ACD, BCD, CDE}. All attributes are prime.
+3NF: Yes (all RHS attributes B, E, A are prime).
+BCNF: No (in A→B, A is not a superkey).</pre>
+
+      <p><strong>(b) Minimal Cover ('24):</strong> <code>F = {ABCD→E, E→D, A→B, AC→D}</code>.</p>
+<pre>1. RHS is already single attributes.
+2. Remove extra LHS attributes:
+   A→B makes B redundant in ABCD→E → ACD→E.
+   AC→D makes D redundant in ACD→E → AC→E.
+   Set becomes {AC→E, E→D, A→B, AC→D}.
+3. Remove redundant FD: AC→E and E→D imply AC→D → delete AC→D.
+Minimal Cover = {AC→E, E→D, A→B}.</pre>
+
+      <p><strong>(c) 2NF Decomposition ('23):</strong> <code>R(A,B,C,D)</code>, <code>AB→CD, B→C</code>. Key is <code>AB</code>. <code>B→C</code> is a partial dependency, so <code>R</code> is not in 2NF. Decompose into <code>R1(B,C)</code> and <code>R2(A,B,D)</code> (both are in 2NF and 3NF).</p>
+      <p><strong>(d) BOOK Normalization ('24):</strong> <code>BOOK(book_title, author, type, listprice, author_affil, publisher)</code> with <code>book_title→publisher,type</code>, <code>type→listprice</code>, <code>author→author_affil</code>. Key is <code>{book_title, author}</code>. Currently in <strong>1NF</strong> only (partial dependencies exist). Decompose into 4 lossless 3NF/BCNF tables: <code>(book_title, author)</code>, <code>(author, author_affil)</code>, <code>(book_title, publisher, type)</code>, and <code>(type, listprice)</code>.</p>
+      <p><strong>(e) 4NF vs. 5NF:</strong> <strong>4NF</strong> removes non-trivial multivalued dependencies (<code>X ↠ Y</code> where <code>X</code> is not a superkey), e.g., splitting independent courses and hobbies into <code>(name, course)</code> and <code>(name, hobby)</code>. <strong>5NF (PJNF)</strong> removes non-trivial join dependencies so a table cannot be losslessly split into 3 or more projections.</p>
+
+      <h3>B5. ER Diagram: Car Insurance Company</h3>
+      <p>Customers own cars (<code>1:N</code>); each car has zero or more accidents (<code>1:N</code>, partial participation); each policy covers one or more cars (<code>1:N</code>) and has payments (<code>1:N</code>, <strong>weak entity</strong> with <strong>total participation</strong>).</p>
+
+      <figure>
+        <div class="fig-title">Weak entity Payment depends on Policy via total participation</div>
+        <svg viewBox="0 0 700 260" width="100%" role="img" aria-label="ER diagram for car insurance company">
+          <rect x="20" y="30" width="150" height="58" fill="#000000" stroke="#34D399" stroke-width="2"/>
+          <text x="95" y="54" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">CUSTOMER</text>
+          <text x="95" y="74" text-anchor="middle" fill="#9CA3AF" font-size="12">cust_id*, name, addr</text>
+
+          <line x1="170" y1="59" x2="270" y2="59" stroke="#38BDF8" stroke-width="2"/>
+          <text x="184" y="50" fill="#7DD3FC" font-size="13">1</text>
+          <text x="252" y="50" fill="#7DD3FC" font-size="13">N</text>
+          <text x="220" y="50" text-anchor="middle" fill="#D4D8DF" font-size="12">owns</text>
+
+          <rect x="270" y="30" width="150" height="58" fill="#000000" stroke="#34D399" stroke-width="2"/>
+          <text x="345" y="54" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">CAR</text>
+          <text x="345" y="74" text-anchor="middle" fill="#9CA3AF" font-size="12">reg_no*, model, year</text>
+
+          <line x1="420" y1="59" x2="520" y2="59" stroke="#38BDF8" stroke-width="2"/>
+          <text x="432" y="50" fill="#7DD3FC" font-size="13">1</text>
+          <text x="502" y="50" fill="#7DD3FC" font-size="13">N</text>
+          <text x="470" y="50" text-anchor="middle" fill="#D4D8DF" font-size="12">has</text>
+
+          <rect x="520" y="30" width="160" height="58" fill="#000000" stroke="#34D399" stroke-width="2"/>
+          <text x="600" y="54" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">ACCIDENT</text>
+          <text x="600" y="74" text-anchor="middle" fill="#9CA3AF" font-size="12">report_no*, date, dmg</text>
+
+          <line x1="345" y1="88" x2="345" y2="170" stroke="#38BDF8" stroke-width="2"/>
+          <text x="356" y="106" fill="#7DD3FC" font-size="13">N</text>
+          <text x="356" y="160" fill="#7DD3FC" font-size="13">1</text>
+          <text x="394" y="132" text-anchor="middle" fill="#D4D8DF" font-size="12">covered by</text>
+
+          <rect x="270" y="170" width="150" height="58" fill="#000000" stroke="#34D399" stroke-width="2"/>
+          <text x="345" y="194" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">POLICY</text>
+          <text x="345" y="214" text-anchor="middle" fill="#9CA3AF" font-size="12">policy_no*, start, end</text>
+
+          <line x1="420" y1="196" x2="516" y2="196" stroke="#38BDF8" stroke-width="2"/>
+          <line x1="420" y1="202" x2="516" y2="202" stroke="#38BDF8" stroke-width="2"/>
+          <text x="432" y="186" fill="#7DD3FC" font-size="13">1</text>
+          <text x="500" y="186" fill="#7DD3FC" font-size="13">N</text>
+          <text x="468" y="186" text-anchor="middle" fill="#D4D8DF" font-size="12">has</text>
+
+          <rect x="516" y="166" width="168" height="66" fill="#000000" stroke="#34D399" stroke-width="2"/>
+          <rect x="522" y="172" width="156" height="54" fill="#000000" stroke="#34D399" stroke-width="1.5"/>
+          <text x="600" y="194" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">PAYMENT</text>
+          <text x="600" y="214" text-anchor="middle" fill="#9CA3AF" font-size="12">pay_no*, due, amt, recd</text>
+        </svg>
+        <figcaption>Asterisk (*) marks primary/partial keys; double border and double line denote weak entity and total participation.</figcaption>
+      </figure>
+
+      <p><strong>Converted Relational Schemas (foreign keys sit on the "many" side):</strong></p>
+<pre>Customer(cust_id, name, address)
+Policy(policy_no, start, end)
+Car(reg_no, model, year, cust_id → Customer, policy_no → Policy)
+Accident(report_no, date, damage, reg_no → Car)
+Payment(policy_no → Policy, pay_no, due_date, amount, recd_date)   PK = (policy_no, pay_no)</pre>
+
+      <h3>B6. Components of a DBMS</h3>
+      <p>A DBMS consists of the <strong>Query Processor</strong> (parses and executes user requests) and the <strong>Storage Manager</strong> (interfaces with disk files and memory).</p>
+
+      <figure>
+        <div class="fig-title">DBMS separates query optimization from physical disk management</div>
+        <svg viewBox="0 0 660 280" width="100%" role="img" aria-label="Layered DBMS architecture diagram">
+          <rect x="40" y="16" width="580" height="40" fill="#000000" stroke="#22262E" stroke-width="1.5"/>
+          <text x="330" y="41" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="600">USERS: Naive · App Programmers · Sophisticated · DBA</text>
+          <line x1="330" y1="56" x2="330" y2="74" stroke="#38BDF8" stroke-width="2"/>
+
+          <rect x="40" y="74" width="580" height="54" fill="#000000" stroke="#38BDF8" stroke-width="2"/>
+          <text x="330" y="96" text-anchor="middle" fill="#7DD3FC" font-size="13" font-weight="700">QUERY PROCESSOR</text>
+          <text x="330" y="116" text-anchor="middle" fill="#D4D8DF" font-size="13">DDL Interpreter · DML Compiler &amp; Optimizer · Evaluation Engine</text>
+          <line x1="330" y1="128" x2="330" y2="148" stroke="#38BDF8" stroke-width="2"/>
+
+          <rect x="40" y="148" width="580" height="54" fill="#000000" stroke="#34D399" stroke-width="2"/>
+          <text x="330" y="170" text-anchor="middle" fill="#6EE7B7" font-size="13" font-weight="700">STORAGE MANAGER</text>
+          <text x="330" y="190" text-anchor="middle" fill="#D4D8DF" font-size="13">Authorization &amp; Integrity · Transaction Mgr · File Mgr · Buffer Mgr</text>
+          <line x1="330" y1="202" x2="330" y2="222" stroke="#38BDF8" stroke-width="2"/>
+
+          <rect x="40" y="222" width="580" height="44" fill="#000000" stroke="#22262E" stroke-width="1.5"/>
+          <text x="330" y="249" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="600">DISK STORAGE: Data Files · Data Dictionary (Catalog) · Indices</text>
+        </svg>
+        <figcaption>Four-layer DBMS architecture showing Query Processor and Storage Manager modules.</figcaption>
+      </figure>
+
+      <ul>
+        <li><strong>Query Processor:</strong> The <em>DDL Interpreter</em> saves schema definitions in the data dictionary; the <em>DML Compiler &amp; Optimizer</em> translates SQL into an efficient execution plan; the <em>Evaluation Engine</em> executes the plan.</li>
+        <li><strong>Storage Manager:</strong> <em>Authorization &amp; Integrity Manager</em> checks permissions and constraints; <em>Transaction Manager</em> ensures ACID properties and concurrency; <em>File Manager</em> allocates disk blocks; <em>Buffer Manager</em> moves pages between disk and RAM.</li>
+      </ul>
+
+      <h3>B7. Distributed Databases</h3>
+      <p>A <strong>Distributed DBMS (DDBMS)</strong> stores data across multiple networked sites while presenting it as a single logical database.</p>
+      <ul>
+        <li><strong>Features:</strong> Location, fragmentation, and replication <em>transparency</em>; local autonomy; higher reliability/availability; parallel query execution; and distributed commit (2PC).</li>
+        <li><strong>Fragmentation:</strong> <em>Horizontal</em> splits rows using <code>σ</code> (e.g., employees by city, rebuilt with <code>∪</code>). <em>Vertical</em> splits columns using <code>π</code> while keeping the primary key in every fragment (rebuilt with <code>⋈</code>). <em>Mixed</em> combines both.</li>
+        <li><strong>Architectures:</strong> (1) <em>Client-Server</em> (clients query server sites); (2) <em>Peer-to-Peer</em> (every site acts as both using global, fragmentation, allocation, and local schemas); (3) <em>Federated/Multidatabase</em> (autonomous heterogeneous DBMSs joined by a mediator).</li>
+      </ul>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Catalog Strategy</th>
+              <th>Description &amp; Trade-off</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Centralized</strong></td>
+              <td>One site holds the catalog. Simple, but creates a bottleneck and single point of failure.</td>
+            </tr>
+            <tr>
+              <td><strong>Fully Replicated</strong></td>
+              <td>Every site keeps a full copy. Fast local reads, but updates are expensive across sites.</td>
+            </tr>
+            <tr>
+              <td><strong>Partitioned</strong></td>
+              <td>Each site catalogs only its own data. Finding remote data requires broadcasting.</td>
+            </tr>
+            <tr>
+              <td><strong>Hybrid</strong></td>
+              <td>Local catalog at each site plus a central copy/cache. Balances speed and lookup cost.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>B8. B-Tree (Structure, Operations &amp; vs. ISAM)</h3>
+      <p>A B-Tree of order <code>m</code> is a self-balancing multiway search tree where every node has at most <code>m</code> children and <code>m − 1</code> sorted keys, non-root nodes have at least <code>⌈m/2⌉</code> children, and <strong>all leaves lie at the same level</strong>.</p>
+      <ul>
+        <li><strong>Search (<code>O(log n)</code>):</strong> Compare the target key at each node and follow the matching child pointer down to the leaf.</li>
+        <li><strong>Insert:</strong> Insert into the sorted leaf. If it overflows (<code>m</code> keys), split at the median and push the median key up to the parent (can grow tree height). <em>Example (Order 3, max 2 keys):</em> inserting <code>10, 20, 30</code> overflows <code>[10, 20, 30]</code>; splitting promotes <code>20</code> as root with children <code>[10]</code> and <code>[30]</code>.</li>
+        <li><strong>Delete:</strong> Replace internal keys with inorder predecessor/successor before removing from leaf. If underflow occurs, borrow from a sibling through the parent, or merge with the sibling and pull the separator down.</li>
+        <li><strong>vs. ISAM &amp; Hashing:</strong> ISAM is static—inserts create overflow chains that degrade search and require manual reorganization. A B-Tree stays <code>O(log n)</code> dynamically. (Hashing gives <code>O(1)</code> exact lookup via <code>h(k) = k mod N</code> with chaining/overflow buckets, but cannot handle range queries.)</li>
+      </ul>
+
+      <h3>B9. SQL Injection &amp; Database Security</h3>
+      <p><strong>SQL Injection (SQLi):</strong> Occurs when untrusted user input is concatenated directly into an SQL string. In <code>SELECT * FROM users WHERE name='" + u + "' AND pass='" + p + "'</code>, entering <code>' OR '1'='1' --</code> makes the condition always true and bypasses login. Types include Tautology, UNION-based, Piggy-backed (<code>; DROP TABLE</code>), and Blind SQLi.</p>
+      <ul>
+        <li><strong>Prevention:</strong> Use <strong>parameterized queries / prepared statements</strong> (best defense), input whitelisting, least-privilege DB accounts, hidden error details, and a Web Application Firewall (WAF).</li>
+        <li><strong>Security Models:</strong> <strong>DAC</strong> (owner grants/revokes privileges via <code>GRANT</code>/<code>REVOKE</code>), <strong>MAC</strong> (clearance labels like Top Secret &gt; Confidential), and <strong>RBAC</strong> (privileges assigned to roles, roles to users), alongside encryption and auditing.</li>
+      </ul>
+
+      <h3>B10. Hierarchical vs. Network vs. Relational Model</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Hierarchical</th>
+              <th>Network</th>
+              <th>Relational</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Structure</strong></td>
+              <td>Tree (1 parent per child)</td>
+              <td>Graph (many parents allowed)</td>
+              <td>Tables of rows and columns</td>
+            </tr>
+            <tr>
+              <td><strong>Relationships</strong></td>
+              <td><code>1:N</code> only (<code>M:N</code> duplicates data)</td>
+              <td><code>M:N</code> via pointer link records</td>
+              <td>Any (<code>1:1, 1:N, M:N</code>) via PK/FK</td>
+            </tr>
+            <tr>
+              <td><strong>Access</strong></td>
+              <td>Navigational from root</td>
+              <td>Navigational via pointers</td>
+              <td>Declarative (SQL)</td>
+            </tr>
+            <tr>
+              <td><strong>Data Independence</strong></td>
+              <td>Low</td>
+              <td>Low</td>
+              <td>High</td>
+            </tr>
+            <tr>
+              <td><strong>Example</strong></td>
+              <td>IBM IMS</td>
+              <td>IDMS</td>
+              <td>MySQL, Oracle, PostgreSQL</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Example (Student taking 2 courses):</strong> Hierarchical stores the student record twice (once under each course); Network links one student record to both courses via pointers; Relational uses three tables: <code>Student(roll, name)</code>, <code>Course(cid, cname)</code>, and <code>Enroll(roll, cid)</code>.</p>
+
+      <h3>B11. Three-Schema Architecture &amp; Data Independence</h3>
+      <figure>
+        <div class="fig-title">Three-schema separation isolates user views from physical storage</div>
+        <svg viewBox="0 0 640 220" width="100%" role="img" aria-label="Three-schema architecture diagram">
+          <rect x="60" y="14" width="520" height="44" fill="#000000" stroke="#38BDF8" stroke-width="2"/>
+          <text x="320" y="41" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="600">External (View) Level: View 1 · View 2 · View 3</text>
+          <line x1="320" y1="58" x2="320" y2="88" stroke="#38BDF8" stroke-width="1.8"/>
+          <text x="332" y="77" fill="#9CA3AF" font-size="12">External / Conceptual Mapping</text>
+
+          <rect x="60" y="88" width="520" height="44" fill="#000000" stroke="#34D399" stroke-width="2"/>
+          <text x="320" y="115" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="600">Conceptual (Logical) Level: Tables, Keys &amp; Constraints</text>
+          <line x1="320" y1="132" x2="320" y2="162" stroke="#38BDF8" stroke-width="1.8"/>
+          <text x="332" y="151" fill="#9CA3AF" font-size="12">Conceptual / Internal Mapping</text>
+
+          <rect x="60" y="162" width="520" height="44" fill="#000000" stroke="#22262E" stroke-width="1.5"/>
+          <text x="320" y="189" text-anchor="middle" fill="#D4D8DF" font-size="14" font-weight="600">Internal (Physical) Level: Disk Files &amp; Indexes</text>
+        </svg>
+        <figcaption>Three-level ANSI/SPARC architecture and schema mappings.</figcaption>
+      </figure>
+      <ul>
+        <li><strong>Physical Data Independence:</strong> Changing the internal schema (e.g., adding an index or changing storage) without affecting the conceptual schema. (Easier to achieve.)</li>
+        <li><strong>Logical Data Independence:</strong> Changing the conceptual schema (e.g., adding a column or table) without breaking external views or applications. (Harder, because view mappings must be updated.)</li>
+      </ul>
+
+      <h3>B12. Log-Based Recovery (Immediate Modification) &amp; Checkpoint</h3>
+      <p>Under <strong>Immediate Modification</strong>, transactions may write to the database before committing, so the log stores both old and new values: <code>&lt;Ti, X, old_val, new_val&gt;</code>, plus <code>&lt;Ti start&gt;</code> and <code>&lt;Ti commit&gt;</code>. By the <strong>Write-Ahead Logging (WAL)</strong> rule, the log record must reach stable storage <em>before</em> the data item is modified.</p>
+      <ul>
+        <li><strong>REDO <code>Ti</code>:</strong> If the log has both <code>&lt;Ti start&gt;</code> and <code>&lt;Ti commit&gt;</code> → reapply <code>new_val</code> (scan forward).</li>
+        <li><strong>UNDO <code>Ti</code>:</strong> If the log has <code>&lt;Ti start&gt;</code> but no commit → restore <code>old_val</code> (scan backward) and write <code>&lt;Ti abort&gt;</code>.</li>
+      </ul>
+      <div class="note">
+        <p><strong>Worked Crash Trace:</strong> Log: <code>&lt;T0 start&gt;</code>, <code>&lt;T0, A, 1000, 950&gt;</code>, <code>&lt;T0 commit&gt;</code>, <code>&lt;checkpoint {T1}&gt;</code>, <code>&lt;T1 start&gt;</code>, <code>&lt;T1, B, 2000, 2050&gt;</code>, <em>CRASH</em>. Recovery scans back only to <code>&lt;checkpoint {T1}&gt;</code>. <code>T0</code> committed before the checkpoint, so it is skipped (already on disk). <code>T1</code> has no commit, so recovery performs <strong>UNDO <code>T1</code></strong>, restoring <code>B</code> to <code>2000</code> and writing <code>&lt;T1 abort&gt;</code>.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
