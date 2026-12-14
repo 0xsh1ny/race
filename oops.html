@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OOP (PCC-CS-503) Model Paper</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:880px;padding:14px;background:#000;color:#e4e4e4;font:15px/1.65 Georgia,'Times New Roman',serif}
+h1{font-size:24px;margin:.3em 0;color:#fff}
+h2{font-size:19px;color:#8ab4ff;border-bottom:1px solid #222;padding-bottom:4px;margin:30px 0 8px}
+h3{font-size:15.5px;margin:0 0 6px;color:#fff}
+p{margin:6px 0}.m{color:#9a9a9a;font-size:13.5px}
+.q{border:1px solid #242424;border-radius:8px;padding:12px;margin:12px 0}
+.tag{display:inline-block;font:600 11.5px system-ui,sans-serif;padding:1px 9px;border-radius:99px;margin:0 5px 5px 0;border:1px solid}
+.H{color:#ff6b81;border-color:#ff6b81}.M{color:#ffb703;border-color:#ffb703}.L{color:#4cc9f0;border-color:#4cc9f0}.n{color:#aaa;border-color:#333}
+.rem{border-left:3px solid #8ab4ff;padding:5px 10px;margin-top:8px;font-size:14px;color:#cfd8ee}
+pre{background:#000;border:1px solid #2a2a2a;padding:10px;overflow-x:auto;font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace;border-radius:6px;color:#b9d3ff;margin:8px 0}
+.w{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font:13px/1.45 system-ui,sans-serif}
+th,td{border:1px solid #242424;padding:5px 7px;text-align:left;vertical-align:top}
+th{color:#8ab4ff;font-weight:600}
+svg.d{width:100%;max-width:340px;display:block;margin:8px auto}
+svg text{fill:#e4e4e4;font:11px system-ui,sans-serif}
+ul{margin:4px 0;padding-left:20px}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8ab4ff"/></marker></defs></svg>
+
+<h1>Object Oriented Programming (PCC-CS-503)</h1>
+<p class="m">Model paper for B.Tech 5th Sem. Time 3 hrs, max marks 75. Built from the syllabus (6 modules) and the Dec 2024 and Dec 2025 papers. Language used for code: C++ (the course uses templates, catch(...), operator overloading) and Java for Swing and collections.</p>
+
+<h2>1. Syllabus to PYQ frequency and weightage matrix</h2>
+<p class="m"><span class="tag H">High</span>asked in both papers. <span class="tag M">Medium</span>asked once. <span class="tag L">Low</span>syllabus only, never asked. D24 = Dec 2024, D25 = Dec 2025.</p>
+<div class="w"><table>
+<tr><th>Topic (module)</th><th>D24</th><th>D25</th><th>Times</th><th>Marks seen</th><th>Priority</th></tr>
+<tr><td>Templates, generics, wildcards (M2, M4)</td><td>1c, 2a, 2b, 6a</td><td>5a, 6a, 7(iii)</td><td>2</td><td>41.5</td><td><span class="tag H">High</span></td></tr>
+<tr><td>Design patterns incl. MVC (M3)</td><td>7</td><td>5b, 7(ii)</td><td>2</td><td>30</td><td><span class="tag H">High</span></td></tr>
+<tr><td>Swing, GUI, event-driven (M5)</td><td>1g, 5b</td><td>1e, 3a, 7(iv)</td><td>2</td><td>23</td><td><span class="tag H">High</span></td></tr>
+<tr><td>Constructors, destructors (M2)</td><td>1e, 4b</td><td>4b</td><td>2</td><td>16.5</td><td><span class="tag H">High</span></td></tr>
+<tr><td>Inheritance, hybrid (M2)</td><td>1b, 5a</td><td>2b</td><td>2</td><td>16.5</td><td><span class="tag H">High</span></td></tr>
+<tr><td>Operator overloading, Complex class (M2)</td><td>3b</td><td>4a</td><td>2</td><td>15</td><td><span class="tag H">High</span></td></tr>
+<tr><td>SDLC, requirements, testing (M6)</td><td>1h, 1j</td><td>1j, 6b</td><td>2</td><td>14.5</td><td><span class="tag H">High</span></td></tr>
+<tr><td>Polymorphism, overloading vs overriding, binding (M2)</td><td>1i, 4a, 4c</td><td>1f</td><td>2</td><td>13</td><td><span class="tag H">High</span></td></tr>
+<tr><td>Exceptions, catch (M2)</td><td>1f</td><td>3b</td><td>2</td><td>11.5</td><td><span class="tag H">High</span></td></tr>
+<tr><td>Collections: Set, List, Map, Queue (M4)</td><td>6a (part)</td><td>1i, 7(i)</td><td>2</td><td>about 11</td><td><span class="tag H">High</span></td></tr>
+<tr><td>Abstraction and ADT (M1)</td><td>3a</td><td>2a</td><td>2</td><td>10</td><td><span class="tag H">High</span></td></tr>
+<tr><td>static keyword (M2)</td><td>6b</td><td>1g</td><td>2</td><td>6.5</td><td><span class="tag H">High</span></td></tr>
+<tr><td>Decomposition (M1)</td><td>1a</td><td>1a</td><td>2</td><td>3</td><td><span class="tag H">High</span></td></tr>
+<tr><td>Access specifiers (M2)</td><td>1d</td><td>1d</td><td>2</td><td>3</td><td><span class="tag H">High</span></td></tr>
+<tr><td>Abstract class (M2)</td><td>-</td><td>1h</td><td>1</td><td>1.5</td><td><span class="tag M">Medium</span></td></tr>
+<tr><td>Class syntax, procedural vs OOP (M1)</td><td>-</td><td>1b, 1c</td><td>1</td><td>3</td><td><span class="tag M">Medium</span></td></tr>
+<tr><td>Memory management, Scala</td><td>-</td><td>-</td><td>0</td><td>0</td><td><span class="tag L">Low</span></td></tr>
+</table></div>
+<p class="m">Pattern: Part A repeats the same themes (decomposition, access specifiers, polymorphism, static, event-driven, requirements). Part B always carries one Complex class or constructor program, one exception or inheritance program, one template question, Swing, design patterns and SDLC.</p>
+
+<h2>2. Part A: answer all (10 x 1.5 = 15)</h2>
+
+<div class="q"><h3>1(a) What is decomposition in OOP? [1.5]</h3>
+<span class="tag H">Repeated 2/2</span><span class="tag n">D24 1a, D25 1a</span>
+<p>Decomposition is breaking a large problem into smaller, independent, manageable parts (classes, modules, methods). Each part is built and tested on its own, then combined to form the full system.</p>
+<div class="rem"><b>Remember:</b> divide and conquer. A pizza is eaten slice by slice, never in one bite.</div></div>
+
+<div class="q"><h3>1(b) Explain access specifiers, especially protected. [1.5]</h3>
+<span class="tag H">Repeated 2/2</span><span class="tag n">D24 1d, D25 1d</span>
+<p>Access specifiers control who can use a class member. <b>public</b>: everywhere. <b>private</b>: only inside the class. <b>protected</b>: inside the class and its derived classes, not from outside objects.</p>
+<div class="rem"><b>Remember:</b> notice board (public), family (protected), diary (private).</div></div>
+
+<div class="q"><h3>1(c) What is polymorphism? State its advantages. [1.5]</h3>
+<span class="tag H">Repeated 2/2</span><span class="tag n">D24 1i, D25 1f</span>
+<p>Polymorphism means one name, many forms. Compile-time: function and operator overloading, templates. Run-time: virtual functions and overriding. Advantages: code reuse, extensibility, cleaner and more readable code.</p>
+<div class="rem"><b>Remember:</b> the word "play" works for a guitarist, an actor and a footballer. Same name, different behaviour.</div></div>
+
+<div class="q"><h3>1(d) Explain the static keyword. [1.5]</h3>
+<span class="tag H">Repeated 2/2</span><span class="tag n">D24 6b, D25 1g</span>
+<p>A static member belongs to the class, not to any object, so all objects share one copy (for example an object counter). A static function can touch only static members, has no <code>this</code> pointer and is called as <code>ClassName::fn()</code>.</p>
+<div class="rem"><b>Remember:</b> static is the class notice board that everyone reads and shares.</div></div>
+
+<div class="q"><h3>1(e) What is event-driven programming? [1.5]</h3>
+<span class="tag H">Repeated 2/2</span><span class="tag n">D24 1g, D25 1e</span>
+<p>The program flow is decided by events such as a click or key press. An event source generates an event object, and a registered listener (handler) responds to it. The program waits in an event loop. This is the core of every GUI.</p>
+<div class="rem"><b>Remember:</b> source, event, listener. A doorbell (source) rings (event) and you open the door (listener).</div></div>
+
+<div class="q"><h3>1(f) What is catch(...)? [1.5]</h3>
+<span class="tag H">Repeated 2/2</span><span class="tag n">D24 1f, D25 3b</span>
+<p>In C++, <code>catch(...)</code> is the catch-all handler. It catches an exception of any type. Keep it as the last handler.</p>
+<pre>try{ throw 5.5; } catch(int e){ } catch(...){ cout&lt;&lt;"any other"; }</pre></div>
+
+<div class="q"><h3>1(g) What is an abstract class? [1.5]</h3>
+<span class="tag M">Repeated 1/2</span><span class="tag n">D25 1h</span>
+<p>A class with at least one pure virtual function (<code>virtual void f()=0;</code>). It cannot be instantiated and acts as a base. Derived classes must implement the pure function.</p></div>
+
+<div class="q"><h3>1(h) List three methods of the Set interface. [1.5]</h3>
+<span class="tag M">Repeated 1/2</span><span class="tag n">D25 1i; Collections topic 2/2</span>
+<p>Set stores unique elements only. Methods: <code>add(E e)</code>, <code>remove(Object o)</code>, <code>contains(Object o)</code> (also size(), isEmpty(), clear()). Implementations: HashSet, LinkedHashSet, TreeSet.</p></div>
+
+<div class="q"><h3>1(i) Role of requirement specification in software development. [1.5]</h3>
+<span class="tag H">Repeated 2/2</span><span class="tag n">D24 1h, 1j; D25 6b</span>
+<p>The SRS records exactly what the system must do (functional and non-functional needs). It is the agreement between client and developer and the base for design, coding and testing. Fixing a requirement mistake late costs far more than fixing it early.</p></div>
+
+<div class="q"><h3>1(j) What is software testing? [1.5]</h3>
+<span class="tag M">Repeated 1/2</span><span class="tag n">D25 1j</span>
+<p>Testing means running software to find defects and to check that it meets its requirements. Levels: unit, integration, system, acceptance.</p></div>
+
+<h2>3. Part B: attempt any four (15 marks each; six given)</h2>
+
+<div class="q"><h3>Q2(a) What is abstraction? Explain its types. [5]</h3>
+<span class="tag H">Repeated 2/2</span><span class="tag n">D25 2a, D24 3a (ADT)</span>
+<p>Abstraction shows only the essential features and hides the implementation details. Syllabus types:</p>
+<ul><li><b>Procedural:</b> a function hides how it works (<code>sqrt(x)</code>).</li>
+<li><b>Data:</b> an ADT or class hides its representation and shows operations (Stack: push, pop).</li>
+<li><b>Iteration:</b> an iterator hides how elements are traversed.</li>
+<li><b>Type hierarchy:</b> base and derived types group related types.</li></ul>
+<div class="rem"><b>Remember:</b> P-D-I-T. You drive a car with the steering wheel and never need to know the engine.</div></div>
+
+<div class="q"><h3>Q2(b) Program to demonstrate hybrid inheritance. [10]</h3>
+<span class="tag H">Repeated 2/2</span><span class="tag n">D25 2b, D24 5a (types of inheritance)</span>
+<p>Hybrid inheritance combines two or more types (here multilevel and multiple, forming a diamond). A <b>virtual base class</b> keeps only one copy of the base and avoids ambiguity.</p>
+<svg class="d" viewBox="0 0 300 170"><g fill="none" stroke="#8ab4ff"><rect x="110" y="8" width="80" height="28" rx="5"/><rect x="20" y="70" width="80" height="28" rx="5"/><rect x="200" y="70" width="80" height="28" rx="5"/><rect x="110" y="132" width="80" height="28" rx="5"/>
+<path d="M60 70L130 36M240 70L170 36M130 132L60 98M170 132L240 98" marker-end="url(#ar)"/></g>
+<text x="150" y="26" text-anchor="middle">Person</text><text x="60" y="88" text-anchor="middle">Student</text><text x="240" y="88" text-anchor="middle">Employee</text><text x="150" y="150" text-anchor="middle">Intern</text></svg>
+<pre>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+class Person{ public: string name="Ravi"; };
+class Student : virtual public Person{ public: int roll=7; };
+class Employee: virtual public Person{ public: int sal=500; };
+class Intern : public Student, public Employee{
+ public: void show(){ cout&lt;&lt;name&lt;&lt;" "&lt;&lt;roll&lt;&lt;" "&lt;&lt;sal; } // one copy of name
+};
+int main(){ Intern i; i.show(); return 0; }</pre>
+<div class="rem"><b>Remember:</b> hybrid means a diamond, and the diamond needs the word <b>virtual</b>. Without it, Intern gets two copies of Person and <code>name</code> becomes ambiguous. In multiple inheritance, constructors run in the order of base classes in the declaration, then the derived constructor.</div></div>
+
+<div class="q"><h3>Q3(a) What are Swings? Differentiate between AWT and Swing. [5]</h3>
+<span class="tag H">Repeated 2/2</span><span class="tag n">D25 3a, D24 5b</span>
+<p>Swing (<code>javax.swing</code>) is Java's GUI toolkit with rich, lightweight components (JButton, JTable, JTree) and a pluggable look and feel.</p>
+<div class="w"><table><tr><th>AWT</th><th>Swing</th></tr>
+<tr><td>java.awt package</td><td>javax.swing package</td></tr>
+<tr><td>Heavyweight, uses native OS components</td><td>Lightweight, pure Java</td></tr>
+<tr><td>Look depends on platform</td><td>Pluggable look and feel</td></tr>
+<tr><td>Fewer components</td><td>Richer components (JTable, JTree, JTabbedPane)</td></tr>
+<tr><td>Not MVC based</td><td>Follows MVC design</td></tr></table></div>
+<div class="rem"><b>Remember:</b> Swing names start with J and Swing is the lighter, newer one.</div></div>
+
+<div class="q"><h3>Q3(b) What is an exception? Program to catch multiple exceptions. [10]</h3>
+<span class="tag H">Repeated 2/2</span><span class="tag n">D25 3b, D24 1f</span>
+<p>An exception is a run-time abnormal condition (divide by zero, bad input) that would stop normal flow. C++ handles it with <b>try</b> (risky code), <b>throw</b> (raise) and <b>catch</b> (handle).</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+void test(int x){
+ try{
+  if(x==1) throw 10;         // int
+  else if(x==2) throw 'E';   // char
+  else if(x==3) throw 2.5;   // double
+  else throw "unknown";      // const char*
+ }
+ catch(int e){ cout&lt;&lt;"int "&lt;&lt;e&lt;&lt;endl; }
+ catch(char e){ cout&lt;&lt;"char "&lt;&lt;e&lt;&lt;endl; }
+ catch(double e){ cout&lt;&lt;"double "&lt;&lt;e&lt;&lt;endl; }
+ catch(...){ cout&lt;&lt;"default handler"&lt;&lt;endl; }
+}
+int main(){ for(int i=1;i&lt;=4;i++) test(i); }</pre>
+<div class="rem"><b>Remember:</b> the thrown type picks the catch block, the first match wins, and <code>catch(...)</code> goes last.</div></div>
+
+<div class="q"><h3>Q4(a) Class Complex with + operator overloaded. [5]</h3>
+<span class="tag H">Repeated 2/2</span><span class="tag n">D25 4a, D24 3b</span>
+<pre>class Complex{ float re, im;
+public:
+ Complex(float r=0, float i=0){ re=r; im=i; }   // default + parametric
+ Complex operator+(Complex c){ return Complex(re+c.re, im+c.im); }
+ Complex operator-(Complex c){ return Complex(re-c.re, im-c.im); }
+ void display(){ cout&lt;&lt;re&lt;&lt;" + "&lt;&lt;im&lt;&lt;"i"; }
+};
+int main(){ Complex a(2,3), b(1,4), c; c=a+b; c.display(); } // 3 + 7i</pre>
+<div class="rem"><b>Remember:</b> <code>a+b</code> is secretly <code>a.operator+(b)</code>. The left operand is the calling object and the right one is the argument. The D24 version asks for Add, Subtract and Display, so the same body works with those names.</div></div>
+
+<div class="q"><h3>Q4(b) What is a constructor? How does it differ from an ordinary function? Copy constructor program. [10]</h3>
+<span class="tag H">Repeated 2/2</span><span class="tag n">D25 4b, D24 1e, 4b</span>
+<p>A constructor is a special member function that runs automatically when an object is created, to initialise it.</p>
+<div class="w"><table><tr><th>Constructor</th><th>Ordinary function</th></tr>
+<tr><td>Same name as class</td><td>Any name</td></tr><tr><td>No return type, not even void</td><td>Has a return type</td></tr>
+<tr><td>Called automatically</td><td>Called explicitly</td></tr><tr><td>Can be overloaded, cannot be virtual</td><td>Can be virtual</td></tr></table></div>
+<pre>class Pt{ int x;
+public:
+ Pt(int a){ x=a; }
+ Pt(const Pt &amp;p){ x=p.x; cout&lt;&lt;"copy ctor\n"; }  // copy constructor
+ void show(){ cout&lt;&lt;x; }
+};
+int main(){ Pt a(5); Pt b=a; b.show(); }  // copy ctor runs for b</pre>
+<div class="rem"><b>Remember:</b> the copy constructor runs when you initialise from an object, pass by value or return by value. The parameter must be a <b>reference</b>, otherwise copying would call itself forever. Types: default, parameterised, copy.</div></div>
+
+<div class="q"><h3>Q5(a) Function template to add two numbers. [5]</h3>
+<span class="tag H">Repeated 2/2</span><span class="tag n">D25 5a, D24 2b</span>
+<p>A template lets one function work for any data type. The compiler generates the right version.</p>
+<pre>template &lt;class T&gt;
+T add(T a, T b){ return a+b; }
+int main(){ cout&lt;&lt;add(2,3)&lt;&lt;" "&lt;&lt;add(2.5,1.5); }  // 5 4</pre>
+<div class="rem"><b>Remember:</b> write once, works for every type. It is compile-time polymorphism. For D24's "sort array by count of occurrences", wrap the same idea in <code>template&lt;class T&gt;</code> with a count loop and a sort.</div></div>
+
+<div class="q"><h3>Q5(b) Why are design patterns needed? Explain their types. [10]</h3>
+<span class="tag H">Repeated 2/2</span><span class="tag n">D25 5b, D24 7</span>
+<p><b>Need:</b> proven reusable solutions to common design problems, a shared vocabulary for teams, faster design, easier maintenance.</p>
+<svg class="d" viewBox="0 0 330 150"><g fill="none" stroke="#8ab4ff"><rect x="105" y="4" width="120" height="26" rx="5"/><rect x="2" y="60" width="100" height="26" rx="5"/><rect x="115" y="60" width="100" height="26" rx="5"/><rect x="228" y="60" width="100" height="26" rx="5"/><path d="M130 30L52 60M165 30V60M200 30L278 60" marker-end="url(#ar)"/></g>
+<text x="165" y="21" text-anchor="middle">Design patterns</text><text x="52" y="77" text-anchor="middle">Creational</text><text x="165" y="77" text-anchor="middle">Structural</text><text x="278" y="77" text-anchor="middle">Behavioural</text>
+<text x="52" y="105" text-anchor="middle">Abstract Factory</text><text x="52" y="119" text-anchor="middle">Factory Method</text><text x="52" y="133" text-anchor="middle">Singleton</text>
+<text x="165" y="105" text-anchor="middle">Bridge</text><text x="165" y="119" text-anchor="middle">Flyweight</text>
+<text x="278" y="105" text-anchor="middle">Iterator</text><text x="278" y="119" text-anchor="middle">Observer</text><text x="278" y="133" text-anchor="middle">MVC</text></svg>
+<ul><li><b>Creational:</b> how objects are created. Singleton gives one instance only; Factory Method lets subclasses choose the class to create.</li>
+<li><b>Structural:</b> how classes and objects are composed. Bridge separates abstraction from implementation; Flyweight shares objects to save memory.</li>
+<li><b>Behavioural:</b> how objects communicate. Iterator traverses a collection; Observer notifies dependents when state changes.</li></ul>
+<div class="rem"><b>Remember:</b> Creational = create, Structural = structure, Behavioural = behave and talk. Learn the 3 + 2 + 3 pattern names from the syllabus and you can answer D24's 15-mark version too.</div></div>
+
+<div class="q"><h3>Q6(a) What are generics used for? Explain wildcards. [5]</h3>
+<span class="tag H">Repeated 2/2</span><span class="tag n">D25 6a, D24 1c, 6a; D25 7(iii)</span>
+<p>Generics let classes and methods work on a type given as a parameter (<code>List&lt;String&gt;</code>). Benefits: compile-time type safety, no casting, code reuse.</p>
+<p><b>Wildcards</b> (<code>?</code>) stand for an unknown type: <code>List&lt;?&gt;</code> unbounded; <code>List&lt;? extends Number&gt;</code> upper bound (read items); <code>List&lt;? super Integer&gt;</code> lower bound (write items).</p>
+<pre>double sum(List&lt;? extends Number&gt; l){ double s=0; for(Number n:l) s+=n.doubleValue(); return s; }</pre>
+<p><b>Map</b> stores key-value pairs with unique keys (put, get, remove, containsKey, keySet). <b>Queue</b> is FIFO (offer, poll, peek).</p>
+<div class="rem"><b>Remember:</b> extends = producer (you read from it), super = consumer (you write to it).</div></div>
+
+<div class="q"><h3>Q6(b) Explain the Software Development Life Cycle. [10]</h3>
+<span class="tag H">Repeated 2/2</span><span class="tag n">D25 6b, D24 1h, 1j</span>
+<p>SDLC is the ordered set of phases used to build quality software. Syllabus phases:</p>
+<svg class="d" viewBox="0 0 320 140"><g fill="none" stroke="#8ab4ff"><rect x="0" y="0" width="120" height="24" rx="4"/><rect x="50" y="28" width="120" height="24" rx="4"/><rect x="100" y="56" width="120" height="24" rx="4"/><rect x="150" y="84" width="120" height="24" rx="4"/><rect x="200" y="112" width="120" height="24" rx="4"/></g>
+<text x="60" y="16" text-anchor="middle">Requirements</text><text x="110" y="44" text-anchor="middle">Design</text><text x="160" y="72" text-anchor="middle">Implementation</text><text x="210" y="100" text-anchor="middle">Testing</text><text x="260" y="128" text-anchor="middle">Maintenance</text></svg>
+<ul><li><b>Requirement specification and analysis:</b> gather and document what the user needs (SRS).</li>
+<li><b>Design:</b> data model, architecture, class design.</li>
+<li><b>Implementation:</b> write the code.</li>
+<li><b>Testing:</b> unit, integration, system, acceptance.</li>
+<li><b>Maintenance:</b> fix bugs and add changes after delivery.</li></ul>
+<div class="rem"><b>Remember:</b> R-D-I-T-M, "Real Developers Improve Things Mostly". Mention the waterfall model for extra marks.</div></div>
+
+<div class="q"><h3>Q7. Short notes, any three [3 x 5]</h3>
+<span class="tag H">Repeated 2/2</span><span class="tag n">D25 7(i) to (iv)</span>
+<p><b>(i) List interface:</b> an ordered collection that allows duplicates and index access. Methods: <code>add(int,E)</code>, <code>get(i)</code>, <code>set(i,E)</code>, <code>remove(i)</code>, <code>indexOf(o)</code>. Classes: ArrayList (fast access), LinkedList (fast insert), Vector.</p>
+<p><b>(ii) MVC pattern:</b> splits an application into three parts. <b>Model</b> holds data and logic, <b>View</b> shows it, <b>Controller</b> takes user input and updates the model.</p>
+<svg class="d" viewBox="0 0 300 100"><g fill="none" stroke="#8ab4ff"><rect x="8" y="35" width="80" height="28" rx="5"/><rect x="110" y="35" width="80" height="28" rx="5"/><rect x="212" y="35" width="80" height="28" rx="5"/><path d="M88 49H110M190 49H212M48 5V35M252 35V5" marker-end="url(#ar)"/></g>
+<text x="48" y="53" text-anchor="middle">Controller</text><text x="150" y="53" text-anchor="middle">Model</text><text x="252" y="53" text-anchor="middle">View</text>
+<text x="48" y="80" text-anchor="middle">user input</text><text x="252" y="80" text-anchor="middle">user sees output</text><text x="99" y="30" text-anchor="middle">update</text><text x="201" y="30" text-anchor="middle">notify</text></svg>
+<p><b>(iii) Wildcards in generics:</b> see Q6(a): <code>?</code>, <code>? extends T</code>, <code>? super T</code>.</p>
+<p><b>(iv) Swing components:</b> JFrame (window), JPanel (container), JLabel (text), JButton (click action), JTextField (input), JCheckBox / JRadioButton (choices), JComboBox (drop-down), JTable (grid data). Events are handled through listeners such as ActionListener.</p>
+<div class="rem"><b>Remember:</b> MVC is "input, brain, screen". Pick the three notes you know best.</div></div>
+
+<h2>4. Bonus: D24 "differentiate between" (15 marks, likely again)</h2>
+<span class="tag M">Repeated 1/2</span><span class="tag n">D24 Q4</span>
+<div class="w"><table>
+<tr><th>Pair</th><th>First</th><th>Second</th></tr>
+<tr><td>Overloading vs overriding</td><td>Same name, different parameters, same class, compile-time</td><td>Same name and signature, base vs derived class, needs virtual, run-time</td></tr>
+<tr><td>Constructor vs destructor</td><td>Initialises the object, can take arguments and be overloaded, same name as class</td><td>Cleans up when the object dies, name is ~ClassName, no arguments, only one</td></tr>
+<tr><td>Static vs dynamic binding</td><td>Call resolved at compile time (normal and overloaded functions), faster</td><td>Call resolved at run time through a base pointer and virtual function, flexible</td></tr>
+</table></div>
+<div class="rem"><b>Remember:</b> the word "virtual" decides it. No virtual means static binding, virtual means dynamic.</div>
+
+<h2>5. Revision order</h2>
+<p>Day 1: Complex class, constructor and copy constructor, function template. Day 2: hybrid inheritance, exceptions, static, access specifiers. Day 3: design patterns, MVC, Swing vs AWT. Day 4: SDLC, collections, wildcards, then the bonus table. Rewrite each code program once from memory.</p>
+</body></html>
