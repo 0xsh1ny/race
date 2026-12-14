@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BSC101D Semiconductor Physics — 8-Hour Just-Pass Model Paper</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Utilitarian · Exam Model Paper & Study Guide · Compact answer-first hero · Triage -> Priority Table -> Part A -> Part B (High/Med/Low) -> Formula Sheet · Space Grotesk + Inter + JetBrains Mono · Pure AMOLED Black (#000000) · 0px radius · Triage split emphasis · Color-coded priority & key terms · Inline SVG band/DOS/probe diagrams */
+
+:root {
+  --paper: #000000;
+  --ink: #FFFFFF;
+  --ink2: #D4D4D8;
+  --mute: #A1A1AA;
+  --hair: #27272A;
+  --accent: #34D399;
+  --accent-text: #34D399;
+  --high: #FF7B72;
+  --med: #FBBF24;
+  --low: #38BDF8;
+  --term: #34D399;
+  --pad-x: clamp(18px, 6vw, 96px);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 48px var(--pad-x) 84px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.65;
+}
+
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.measure {
+  max-width: 68ch;
+}
+
+h1, h2, h3 {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  color: var(--ink);
+  margin: 0;
+  text-wrap: pretty;
+}
+
+h1 {
+  font-size: clamp(32px, 5vw, 48px);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+}
+
+h2 {
+  font-size: clamp(22px, 3vw, 28px);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  margin-bottom: 16px;
+}
+
+h3 {
+  font-size: 19px;
+  line-height: 1.35;
+  margin-bottom: 10px;
+}
+
+p {
+  margin: 0 0 14px;
+  color: var(--ink2);
+  font-size: 16px;
+}
+
+.deck {
+  margin-top: 12px;
+  font-size: 17px;
+  color: var(--ink2);
+  max-width: 66ch;
+}
+
+.sec {
+  margin-top: 56px;
+  padding-top: 28px;
+  border-top: 1px solid var(--hair);
+}
+
+.triage-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 28px;
+  padding: 20px 0;
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+}
+
+.triage-col {
+  padding-left: 14px;
+}
+
+.triage-col.high { border-left: 3px solid var(--high); }
+.triage-col.med  { border-left: 3px solid var(--med); }
+.triage-col.low  { border-left: 3px solid var(--low); }
+
+.triage-num {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 4px;
+}
+
+.triage-col.high .triage-num { color: var(--high); }
+.triage-col.med  .triage-num { color: var(--med); }
+.triage-col.low  .triage-num { color: var(--low); }
+
+.triage-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.triage-desc {
+  font-size: 13px;
+  color: var(--mute);
+  margin: 0;
+}
+
+.tag {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 1px 7px;
+  vertical-align: middle;
+  margin-right: 8px;
+  border: 1px solid currentColor;
+}
+
+.tag-high { color: var(--high); }
+.tag-med  { color: var(--med); }
+.tag-low  { color: var(--low); }
+
+.term {
+  color: var(--term);
+  font-weight: 600;
+}
+
+.marks {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  color: var(--mute);
+  white-space: nowrap;
+}
+
+.eq {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 15px;
+  color: var(--ink);
+  padding: 10px 0 10px 16px;
+  margin: 12px 0 16px;
+  border-left: 2px solid var(--term);
+  overflow-x: auto;
+}
+
+.table-wrap {
+  overflow: visible;
+  margin-top: 16px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th, td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--hair);
+  vertical-align: top;
+}
+
+th {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mute);
+  border-bottom: 1px solid var(--ink2);
+}
+
+td {
+  color: var(--ink2);
+}
+
+.num {
+  text-align: right;
+  font-family: 'JetBrains Mono', monospace;
+  white-space: nowrap;
+}
+
+.q-item {
+  margin-top: 28px;
+  padding-left: 16px;
+}
+
+.q-item.high { border-left: 3px solid var(--high); }
+.q-item.med  { border-left: 3px solid var(--med); }
+.q-item.low  { border-left: 3px solid var(--low); }
+
+.q-head {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.ans-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--term);
+  margin-bottom: 6px;
+  display: block;
+}
+
+ul, ol {
+  margin: 8px 0 14px;
+  padding-left: 20px;
+  color: var(--ink2);
+}
+
+li {
+  margin-bottom: 6px;
+}
+
+figure {
+  margin: 24px 0;
+  padding: 0;
+}
+
+.fig-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+figcaption {
+  font-size: 13px;
+  color: var(--mute);
+  margin-top: 8px;
+}
+
+svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+  margin-top: 16px;
+}
+
+@media screen and (max-width: 720px) {
+  .triage-strip, .two-col {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .table-wrap {
+    overflow-x: auto;
+  }
+}
+
+@media print {
+  @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
+  :root { --pad-x: 4mm; }
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+  *:not(.img-wrap) { overflow: visible !important; }
+  * { white-space: normal !important; }
+  section, .sec, .sec-s { margin-top: 32px !important; }
+  table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 12px; }
+  thead { display: table-header-group; }
+  tfoot { display: table-row-group; }
+  th, td { overflow-wrap: break-word; padding: 6px 8px !important; }
+  img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
+  pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
+  tr, li, dt, dd, img, svg, figure, blockquote, pre, article, section > div > div, section > div:has(> h2:last-child, > h3:last-child) { break-inside: avoid; }
+  h1, h2, h3, h4, h5, h6, dt, :first-child:has(+ h2, + h3, + h4) { break-after: avoid; break-inside: avoid; }
+  p { orphans: 3; widows: 3; }
+  main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+
+  <header>
+    <h1>BSC101D Semiconductor Physics: 8-Hour Just-Pass Model Paper</h1>
+    <p class="deck">J.C. Bose UST (YMCA) pattern — 75 Marks, 3 Hours (Part A: 10 × 1.5M compulsory = 15M; Part B: any 4 × 15M = 60M). You need 30/75 to pass. Master the High Priority questions below first to lock in 45+ marks in 4 hours.</p>
+
+    <div class="triage-strip">
+      <div class="triage-col high">
+        <div class="triage-num">~48 Marks</div>
+        <div class="triage-label">High Priority · Hours 0–4</div>
+        <p class="triage-desc">Units 1, 2 &amp; Four-Point Probe. Guarantees pass even if you skip everything else.</p>
+      </div>
+      <div class="triage-col med">
+        <div class="triage-num">~18 Marks</div>
+        <div class="triage-label">Medium Priority · Hours 4–6.5</div>
+        <p class="triage-desc">Optical transitions, solar cell, 2D/1D/0D DOS &amp; UV-Vis. Safe buffer to 50+.</p>
+      </div>
+      <div class="triage-col low">
+        <div class="triage-num">~9 Marks</div>
+        <div class="triage-label">Low Priority · Hours 6.5–8</div>
+        <p class="triage-desc">Drude model, Fermi's Golden Rule, DLTS &amp; Heterojunctions. Skim definitions only.</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="sec">
+    <h2>8-Hour Study Plan by Syllabus Weightage</h2>
+    <p class="measure">Units 1 and 2 carry 18 of 36 lecture hours (50% of the syllabus) and form the bulk of Part B. Color-coded <span class="term">green terms</span> are exact keywords examiners look for when grading.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Priority</th>
+            <th>Unit</th>
+            <th>Exact Topics to Study</th>
+            <th class="num">Hrs</th>
+            <th class="num">Expected</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="tag tag-high">HIGH</span></td>
+            <td>Unit 1 (8L)</td>
+            <td>Kronig-Penney model, E-k diagram, Direct vs Indirect band gap, Fermi level &amp; occupation probability, Effective mass</td>
+            <td class="num">1.5 h</td>
+            <td class="num">15–18 M</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-high">HIGH</span></td>
+            <td>Unit 2 (10L)</td>
+            <td>Intrinsic &amp; extrinsic carrier concentration, Drift &amp; diffusion + Einstein relation, p-n junction, Ohmic vs Schottky</td>
+            <td class="num">1.5 h</td>
+            <td class="num">15–20 M</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-high">HIGH</span></td>
+            <td>Unit 4 (6L)</td>
+            <td>Four-point probe &amp; Van der Pauw method (resistivity, Hall mobility, carrier density)</td>
+            <td class="num">1.0 h</td>
+            <td class="num">10–15 M</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-med">MEDIUM</span></td>
+            <td>Unit 3 &amp; 5</td>
+            <td>Absorption, spontaneous &amp; stimulated emission, Photovoltaic effect, 2D/1D/0D Density of States, UV-Vis &amp; Hot-point probe</td>
+            <td class="num">2.5 h</td>
+            <td class="num">15–18 M</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-low">LOW</span></td>
+            <td>Unit 3, 4, 5</td>
+            <td>Fermi's Golden Rule, JDOS, Exciton, Drude model, DLTS, Heterojunction band diagrams</td>
+            <td class="num">1.5 h</td>
+            <td class="num">6–9 M</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Part A: Compulsory Short Questions (10 × 1.5 = 15 Marks)</h2>
+    <p class="measure">Attempt all 10 questions in 3–5 crisp lines with one formula or sketch. Never leave any sub-part blank.</p>
+
+    <div class="q-item high">
+      <div class="q-head"><span class="tag tag-high">HIGH</span> Q1(a) Distinguish between direct and indirect band gap semiconductors with examples. <span class="marks">[1.5 M]</span></div>
+      <span class="ans-label">EXAM ANSWER</span>
+      <p>In a <span class="term">direct band gap</span> semiconductor (e.g., <span class="term">GaAs, InP</span>), the conduction band minimum (CBM) and valence band maximum (VBM) occur at the <span class="term">same wave vector k</span> (usually k = 0), so electrons recombine radiatively by emitting a photon. In an <span class="term">indirect band gap</span> semiconductor (e.g., <span class="term">Si, Ge</span>), CBM and VBM occur at <span class="term">different k values</span>, requiring a <span class="term">phonon</span> (lattice vibration) to conserve momentum, making radiative emission inefficient.</p>
+    </div>
+
+    <div class="q-item high">
+      <div class="q-head"><span class="tag tag-high">HIGH</span> Q1(b) Define Fermi level and find the probability that a state 3k<sub>B</sub>T above E<sub>F</sub> is occupied at 300 K. <span class="marks">[1.5 M]</span></div>
+      <span class="ans-label">EXAM ANSWER</span>
+      <p>The <span class="term">Fermi level (E<sub>F</sub>)</span> is the highest occupied energy state at absolute zero (T = 0 K), or the energy level where the <span class="term">occupation probability is 50% (0.5)</span> for T &gt; 0 K.</p>
+      <div class="eq">f(E) = 1 / [1 + exp((E − E<sub>F</sub>) / k<sub>B</sub>T)] = 1 / [1 + exp(3)] = 1 / (1 + 20.085) = 0.0474 (4.74%)</div>
+    </div>
+
+    <div class="q-item high">
+      <div class="q-head"><span class="tag tag-high">HIGH</span> Q1(c) What is effective mass (m*) of an electron? When can it be negative? <span class="marks">[1.5 M]</span></div>
+      <span class="ans-label">EXAM ANSWER</span>
+      <p><span class="term">Effective mass (m*)</span> is the apparent mass an electron exhibits inside a periodic crystal lattice under an external force, accounting for internal crystal forces: <span class="term">m* = ℏ² / (d²E / dk²)</span>. Near the top of a valence band, the E-k curve bends downward (<span class="term">d²E/dk² &lt; 0</span>), giving a <span class="term">negative effective mass</span> (which behaves as a positively charged hole).</p>
+    </div>
+
+    <div class="q-item high">
+      <div class="q-head"><span class="tag tag-high">HIGH</span> Q1(d) Differentiate between drift current and diffusion current. <span class="marks">[1.5 M]</span></div>
+      <span class="ans-label">EXAM ANSWER</span>
+      <p><span class="term">Drift current</span> is caused by the motion of charge carriers under an applied <span class="term">electric field (E)</span>, given by J<sub>drift</sub> = q(nμ<sub>n</sub> + pμ<sub>p</sub>)E. <span class="term">Diffusion current</span> arises from a <span class="term">concentration gradient (dn/dx)</span> as carriers move from high to low concentration, given by J<sub>diff,n</sub> = qD<sub>n</sub>(dn/dx).</p>
+    </div>
+
+    <div class="q-item high">
+      <div class="q-head"><span class="tag tag-high">HIGH</span> Q1(e) Define Ohmic contact and Schottky contact. <span class="marks">[1.5 M]</span></div>
+      <span class="ans-label">EXAM ANSWER</span>
+      <p>An <span class="term">Ohmic contact</span> is a metal-semiconductor junction with a <span class="term">linear, symmetric I-V curve</span> and negligible contact resistance (for n-type, metal work function φ<sub>m</sub> &lt; φ<sub>s</sub>). A <span class="term">Schottky contact</span> is a <span class="term">rectifying junction</span> with a potential barrier φ<sub>B</sub> that conducts strongly in one direction only (for n-type, φ<sub>m</sub> &gt; φ<sub>s</sub>).</p>
+    </div>
+
+    <div class="q-item med">
+      <div class="q-head"><span class="tag tag-med">MEDIUM</span> Q1(f) Define spontaneous emission and stimulated emission. <span class="marks">[1.5 M]</span></div>
+      <span class="ans-label">EXAM ANSWER</span>
+      <p>In <span class="term">spontaneous emission</span>, an excited electron drops from conduction band to valence band on its own, emitting an <span class="term">incoherent photon</span> in a random direction (basis of LEDs). In <span class="term">stimulated emission</span>, an incident photon of energy hν = E<sub>g</sub> triggers an excited electron to drop and emit a <span class="term">second photon with identical phase, frequency, and direction</span> (basis of Lasers).</p>
+    </div>
+
+    <div class="q-item high">
+      <div class="q-head"><span class="tag tag-high">HIGH</span> Q1(g) Define Hall coefficient (R<sub>H</sub>) and Hall mobility (μ<sub>H</sub>). <span class="marks">[1.5 M]</span></div>
+      <span class="ans-label">EXAM ANSWER</span>
+      <p>The <span class="term">Hall coefficient</span> is the transverse electric field developed per unit current density and magnetic field: <span class="term">R<sub>H</sub> = E<sub>y</sub> / (J<sub>x</sub>B<sub>z</sub>) = −1/(nq)</span> for electrons (or +1/(pq) for holes). <span class="term">Hall mobility</span> is the carrier mobility measured via Hall effect: <span class="term">μ<sub>H</sub> = |R<sub>H</sub>| · σ = |R<sub>H</sub>| / ρ</span>.</p>
+    </div>
+
+    <div class="q-item med">
+      <div class="q-head"><span class="tag tag-med">MEDIUM</span> Q1(h) How does a hot-point probe distinguish between n-type and p-type semiconductors? <span class="marks">[1.5 M]</span></div>
+      <span class="ans-label">EXAM ANSWER</span>
+      <p>A heated probe and a cold probe are connected to a voltmeter on the semiconductor surface. Majority carriers diffuse away from the hot probe: if <span class="term">n-type</span>, electrons leave the hot region, making the <span class="term">hot probe positive</span>; if <span class="term">p-type</span>, holes leave the hot region, making the <span class="term">hot probe negative</span>.</p>
+    </div>
+
+    <div class="q-item med">
+      <div class="q-head"><span class="tag tag-med">MEDIUM</span> Q1(i) What are quantum wells, quantum wires, and quantum dots? <span class="marks">[1.5 M]</span></div>
+      <span class="ans-label">EXAM ANSWER</span>
+      <p>A <span class="term">quantum well (2D)</span> confines carriers in 1 dimension (free in 2D). A <span class="term">quantum wire (1D)</span> confines carriers in 2 dimensions (free in 1D). A <span class="term">quantum dot (0D)</span> confines carriers in all 3 dimensions, producing discrete atom-like energy levels.</p>
+    </div>
+
+    <div class="q-item low">
+      <div class="q-head"><span class="tag tag-low">LOW</span> Q1(j) What is an exciton? Distinguish between Frenkel and Wannier-Mott excitons. <span class="marks">[1.5 M]</span></div>
+      <span class="ans-label">EXAM ANSWER</span>
+      <p>An <span class="term">exciton</span> is a bound, electrically neutral <span class="term">electron-hole pair</span> held together by Coulomb attraction. <span class="term">Wannier-Mott excitons</span> have a large radius spanning many lattice constants (common in semiconductors like GaAs, Si), while <span class="term">Frenkel excitons</span> are tightly bound to a single atom or molecule (organic/ionic crystals).</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Part B: High-Priority Model Questions (Study First · 45 Marks)</h2>
+    <p class="measure">In the exam, you only need to answer 4 questions out of 6 in Part B (4 × 15 = 60 marks). Mastering Q2, Q3, and Q4 alone covers 3 full 15-mark questions (45 marks).</p>
+
+    <div class="q-item high">
+      <div class="q-head"><span class="tag tag-high">HIGH</span> Q2(a) Explain the Kronig-Penney model for the motion of an electron in a periodic potential and show how it explains the origin of energy band gaps. <span class="marks">[10 Marks]</span></div>
+      <span class="ans-label">MODEL SOLUTION</span>
+      <p>Real crystals have a <span class="term">periodic potential V(x)</span> due to regularly spaced positive ions. Kronig and Penney simplified this into a periodic array of <span class="term">rectangular potential wells of width a</span> and <span class="term">barriers of width b</span> and height V<sub>0</sub>, with period (a + b).</p>
+      <ol>
+        <li>By <span class="term">Bloch's Theorem</span>, the wave function in a periodic potential is ψ(x) = u<sub>k</sub>(x) e<sup>ikx</sup>, where u<sub>k</sub>(x) has the periodicity of the lattice.</li>
+        <li>Solving the 1D Schrödinger equation in the well (0 &lt; x &lt; a) and barrier (−b &lt; x &lt; 0), and applying continuity of ψ and dψ/dx at boundaries in the limit b → 0, V<sub>0</sub> → ∞ while V<sub>0</sub>b remains finite, yields the <span class="term">Kronig-Penney condition</span>:</li>
+      </ol>
+      <div class="eq">P · (sin αa / αa) + cos αa = cos ka &nbsp;&nbsp;where P = (m V<sub>0</sub> b a) / ℏ² &nbsp;and&nbsp; α = √(2mE) / ℏ</div>
+      <ol start="3">
+        <li>Since <span class="term">−1 ≤ cos ka ≤ +1</span>, only those values of α (and hence energy E) for which the left-hand side lies between −1 and +1 are <span class="term">allowed energy bands</span>. Values outside [−1, +1] form <span class="term">forbidden energy band gaps</span>.</li>
+        <li>At <span class="term">k = ±nπ/a</span> (Brillouin zone boundaries), energy discontinuities (band gaps) open up. As P → 0 (free electron), gaps vanish; as P → ∞ (tightly bound), bands shrink into sharp atomic levels.</li>
+      </ol>
+
+      <div class="q-head" style="margin-top:20px;"><span class="tag tag-high">HIGH</span> Q2(b) Draw E-k diagrams for direct and indirect band gap semiconductors and classify metals, semiconductors, and insulators. <span class="marks">[5 Marks]</span></div>
+      <p><span class="term">Metals</span> have a partially filled conduction band or overlapping valence and conduction bands (E<sub>g</sub> = 0). <span class="term">Semiconductors</span> have a small band gap (E<sub>g</sub> ≈ 0.5–3 eV, e.g. Si = 1.12 eV, GaAs = 1.42 eV). <span class="term">Insulators</span> have a wide band gap (E<sub>g</sub> &gt; 4 eV, e.g. Diamond = 5.5 eV).</p>
+
+      <figure>
+        <div class="fig-title">Direct band gaps align CBM and VBM at k = 0; indirect gaps require a phonon shift</div>
+        <svg viewBox="0 0 680 260" width="100%" role="img" aria-label="E-k diagrams for direct and indirect band gap semiconductors">
+          <line x1="60" y1="220" x2="290" y2="220" stroke="#A1A1AA" stroke-width="1.5"/>
+          <line x1="175" y1="30" x2="175" y2="235" stroke="#A1A1AA" stroke-width="1.5"/>
+          <path d="M 110 45 Q 175 135 240 45" fill="none" stroke="#34D399" stroke-width="2.5"/>
+          <path d="M 110 210 Q 175 130 240 210" fill="none" stroke="#38BDF8" stroke-width="2.5"/>
+          <circle cx="175" cy="90" r="4.5" fill="#34D399"/>
+          <circle cx="175" cy="170" r="4.5" fill="#38BDF8"/>
+          <line x1="175" y1="95" x2="175" y2="165" stroke="#FF7B72" stroke-width="2" stroke-dasharray="4 3"/>
+          <text x="184" y="135" fill="#FF7B72" font-family="JetBrains Mono, monospace" font-size="13">Photon (hν = Eg)</text>
+          <text x="175" y="22" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="14" font-weight="600">Direct (GaAs)</text>
+          <text x="275" y="238" fill="#A1A1AA" font-family="JetBrains Mono, monospace" font-size="13">k</text>
+          <text x="150" y="38" fill="#A1A1AA" font-family="JetBrains Mono, monospace" font-size="13">E</text>
+
+          <line x1="380" y1="220" x2="620" y2="220" stroke="#A1A1AA" stroke-width="1.5"/>
+          <line x1="480" y1="30" x2="480" y2="235" stroke="#A1A1AA" stroke-width="1.5"/>
+          <path d="M 480 65 Q 545 145 610 55" fill="none" stroke="#34D399" stroke-width="2.5"/>
+          <path d="M 415 210 Q 480 130 545 210" fill="none" stroke="#38BDF8" stroke-width="2.5"/>
+          <circle cx="545" cy="103" r="4.5" fill="#34D399"/>
+          <circle cx="480" cy="170" r="4.5" fill="#38BDF8"/>
+          <line x1="545" y1="108" x2="545" y2="170" stroke="#FBBF24" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <line x1="545" y1="170" x2="486" y2="170" stroke="#FF7B72" stroke-width="2"/>
+          <text x="552" y="142" fill="#FBBF24" font-family="JetBrains Mono, monospace" font-size="13">ΔE</text>
+          <text x="515" y="190" text-anchor="middle" fill="#FF7B72" font-family="JetBrains Mono, monospace" font-size="13">Phonon (Δk)</text>
+          <text x="500" y="22" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="14" font-weight="600">Indirect (Si, Ge)</text>
+          <text x="610" y="238" fill="#A1A1AA" font-family="JetBrains Mono, monospace" font-size="13">k</text>
+          <text x="456" y="38" fill="#A1A1AA" font-family="JetBrains Mono, monospace" font-size="13">E</text>
+        </svg>
+        <figcaption>Sketch both curves in Q2(b) and label CBM, VBM, and phonon momentum shift Δk.</figcaption>
+      </figure>
+    </div>
+
+    <div class="q-item high">
+      <div class="q-head"><span class="tag tag-high">HIGH</span> Q3(a) Derive the expression for electron and hole carrier concentration in an intrinsic semiconductor and show that Fermi level lies near the middle of the band gap. <span class="marks">[10 Marks]</span></div>
+      <span class="ans-label">MODEL SOLUTION</span>
+      <p>The number of electrons per unit volume in the conduction band is found by integrating the product of <span class="term">Density of States g<sub>c</sub>(E)</span> and <span class="term">Fermi-Dirac probability f(E)</span> from E<sub>c</sub> to ∞:</p>
+      <div class="eq">n = ∫<sub>Ec</sub><sup>∞</sup> g<sub>c</sub>(E) f(E) dE &nbsp;&nbsp;where g<sub>c</sub>(E) = (4π / h³)(2m<sub>e</sub>*)<sup>3/2</sup> (E − E<sub>c</sub>)<sup>1/2</sup></div>
+      <p>Using the <span class="term">Boltzmann approximation</span> (for E − E<sub>F</sub> ≫ k<sub>B</sub>T), f(E) ≈ exp[−(E − E<sub>F</sub>)/k<sub>B</sub>T]. Substituting x = (E − E<sub>c</sub>)/k<sub>B</sub>T and using ∫<sub>0</sub><sup>∞</sup> x<sup>1/2</sup> e<sup>−x</sup> dx = √π/2:</p>
+      <div class="eq">n = N<sub>c</sub> exp[−(E<sub>c</sub> − E<sub>F</sub>) / k<sub>B</sub>T] &nbsp;&nbsp;where N<sub>c</sub> = 2 (2π m<sub>e</sub>* k<sub>B</sub>T / h²)<sup>3/2</sup></div>
+      <p>Similarly, for holes in the valence band (probability 1 − f(E)):</p>
+      <div class="eq">p = N<sub>v</sub> exp[−(E<sub>F</sub> − E<sub>v</sub>) / k<sub>B</sub>T] &nbsp;&nbsp;where N<sub>v</sub> = 2 (2π m<sub>h</sub>* k<sub>B</sub>T / h²)<sup>3/2</sup></div>
+      <p>In an <span class="term">intrinsic semiconductor</span>, n = p = n<sub>i</sub>. Multiplying n and p gives the <span class="term">Mass Action Law</span>:</p>
+      <div class="eq">n · p = n<sub>i</sub>² = N<sub>c</sub> N<sub>v</sub> exp(−E<sub>g</sub> / k<sub>B</sub>T) &nbsp;⇒&nbsp; n<sub>i</sub> = √(N<sub>c</sub> N<sub>v</sub>) exp(−E<sub>g</sub> / 2k<sub>B</sub>T)</div>
+      <p>Equating n = p to find the <span class="term">intrinsic Fermi level E<sub>Fi</sub></span>:</p>
+      <div class="eq">E<sub>Fi</sub> = (E<sub>c</sub> + E<sub>v</sub>)/2 + (3/4) k<sub>B</sub>T ln(m<sub>h</sub>* / m<sub>e</sub>*)</div>
+      <p>At T = 0 K or when m<sub>h</sub>* ≈ m<sub>e</sub>*, <span class="term">E<sub>Fi</sub> lies exactly at the mid-gap</span> (E<sub>c</sub> + E<sub>v</sub>)/2.</p>
+
+      <div class="q-head" style="margin-top:20px;"><span class="tag tag-high">HIGH</span> Q3(b) Explain Drift and Diffusion of carriers and derive the Einstein relation. <span class="marks">[5 Marks]</span></div>
+      <p>Total electron current density is the sum of drift and diffusion: <span class="term">J<sub>n</sub> = q n μ<sub>n</sub> E + q D<sub>n</sub> (dn/dx)</span>. At thermal equilibrium with no external bias, net current J<sub>n</sub> = 0. Substituting the Boltzmann carrier profile n(x) = n<sub>0</sub> exp(qV(x)/k<sub>B</sub>T) and E = −dV/dx:</p>
+      <div class="eq">q n μ<sub>n</sub> E + q D<sub>n</sub> (dn/dx) = 0 &nbsp;⇒&nbsp; D<sub>n</sub> / μ<sub>n</sub> = k<sub>B</sub>T / q &nbsp;&nbsp;(Einstein Relation)</div>
+    </div>
+
+    <div class="q-item high">
+      <div class="q-head"><span class="tag tag-high">HIGH</span> Q4(a) Explain the Four-Point Probe and Van der Pauw methods for measuring resistivity, carrier density, and Hall mobility. <span class="marks">[10 Marks]</span></div>
+      <span class="ans-label">MODEL SOLUTION</span>
+      <p><span class="term">Why Four-Point Probe?</span> A two-point probe includes contact resistance and spreading resistance. Using four collinear, equally spaced probes (spacing s) separates <span class="term">current injection (outer probes 1 &amp; 4)</span> from <span class="term">voltage sensing (inner probes 2 &amp; 3)</span>, so zero current flows through the voltmeter and contact resistance is eliminated.</p>
+      <div class="eq">Bulk sample (t ≫ s): ρ = 2πs (V / I) &nbsp;&nbsp;|&nbsp;&nbsp; Thin sheet (t ≪ s): ρ = (π t / ln 2) (V / I) = 4.532 t (V / I)</div>
+      <p><span class="term">Van der Pauw Method</span> extends this to an <span class="term">arbitrarily shaped flat sample</span> of uniform thickness t with four small contacts (1, 2, 3, 4) placed along the perimeter:</p>
+      <ol>
+        <li><span class="term">Sheet Resistivity:</span> Pass current I<sub>12</sub> and measure V<sub>43</sub> to get R<sub>A</sub> = V<sub>43</sub>/I<sub>12</sub>; similarly R<sub>B</sub> = V<sub>14</sub>/I<sub>23</sub>. Solve the Van der Pauw equation: <span class="term">exp(−π t R<sub>A</sub> / ρ) + exp(−π t R<sub>B</sub> / ρ) = 1</span>.</li>
+        <li><span class="term">Carrier Density &amp; Hall Mobility:</span> Apply a perpendicular magnetic field B and pass current across opposite contacts (I<sub>13</sub>) while measuring transverse Hall voltage V<sub>H</sub> = V<sub>24</sub>:</li>
+      </ol>
+      <div class="eq">R<sub>H</sub> = (V<sub>H</sub> · t) / (I · B) &nbsp;&nbsp;|&nbsp;&nbsp; n = 1 / (q |R<sub>H</sub>|) &nbsp;&nbsp;|&nbsp;&nbsp; μ<sub>H</sub> = |R<sub>H</sub>| / ρ</div>
+
+      <figure>
+        <div class="fig-title">Four-point probe isolates voltage sensing (2, 3) from current injection (1, 4)</div>
+        <svg viewBox="0 0 680 210" width="100%" role="img" aria-label="Four-point probe and Van der Pauw geometry">
+          <rect x="40" y="135" width="270" height="45" fill="none" stroke="#38BDF8" stroke-width="2"/>
+          <text x="175" y="163" text-anchor="middle" fill="#A1A1AA" font-family="Inter, sans-serif" font-size="13">Semiconductor Wafer (thickness t)</text>
+          <line x1="80" y1="65" x2="80" y2="135" stroke="#FF7B72" stroke-width="2.5"/>
+          <line x1="143" y1="65" x2="143" y2="135" stroke="#34D399" stroke-width="2.5"/>
+          <line x1="206" y1="65" x2="206" y2="135" stroke="#34D399" stroke-width="2.5"/>
+          <line x1="269" y1="65" x2="269" y2="135" stroke="#FF7B72" stroke-width="2.5"/>
+          <polyline points="80,65 80,30 269,30 269,65" fill="none" stroke="#FF7B72" stroke-width="1.5"/>
+          <rect x="155" y="18" width="40" height="22" fill="#000000" stroke="#FF7B72" stroke-width="1.5"/>
+          <text x="175" y="34" text-anchor="middle" fill="#FF7B72" font-family="JetBrains Mono, monospace" font-size="13">I</text>
+          <polyline points="143,65 143,92 206,92 206,65" fill="none" stroke="#34D399" stroke-width="1.5"/>
+          <rect x="157" y="80" width="36" height="22" fill="#000000" stroke="#34D399" stroke-width="1.5"/>
+          <text x="175" y="96" text-anchor="middle" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="13">V</text>
+          <text x="80" y="128" text-anchor="end" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="12">1</text>
+          <text x="137" y="128" text-anchor="end" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="12">2</text>
+          <text x="214" y="128" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="12">3</text>
+          <text x="276" y="128" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="12">4</text>
+
+          <path d="M 450 55 Q 530 35 585 75 Q 615 130 565 170 Q 490 190 440 145 Q 415 95 450 55 Z" fill="none" stroke="#FBBF24" stroke-width="2"/>
+          <circle cx="450" cy="60" r="5" fill="#FF7B72"/>
+          <circle cx="585" cy="75" r="5" fill="#FF7B72"/>
+          <circle cx="565" cy="170" r="5" fill="#34D399"/>
+          <circle cx="440" cy="145" r="5" fill="#34D399"/>
+          <text x="436" y="52" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="13">1</text>
+          <text x="594" y="72" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="13">2</text>
+          <text x="574" y="182" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="13">3</text>
+          <text x="424" y="156" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="13">4</text>
+          <text x="512" y="118" text-anchor="middle" fill="#A1A1AA" font-family="Inter, sans-serif" font-size="13">Van der Pauw</text>
+          <text x="512" y="136" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono, monospace" font-size="12">(B ⊥ sample)</text>
+        </svg>
+        <figcaption>Left: Linear four-point probe (spacing s). Right: Arbitrary Van der Pauw geometry with perimeter contacts 1–4.</figcaption>
+      </figure>
+
+      <div class="q-head" style="margin-top:20px;"><span class="tag tag-high">HIGH</span> Q4(b) Explain the working of a p-n junction under forward and reverse bias with energy band diagrams. <span class="marks">[5 Marks]</span></div>
+      <p>At equilibrium, Fermi level E<sub>F</sub> aligns across p and n sides, creating a <span class="term">depletion region</span> and built-in potential V<sub>0</sub>. Under <span class="term">forward bias</span> (p to +, n to −), the barrier reduces to <span class="term">q(V<sub>0</sub> − V)</span>, narrowing the depletion width and allowing large diffusion current. Under <span class="term">reverse bias</span>, the barrier increases to <span class="term">q(V<sub>0</sub> + V)</span>, widening the depletion region and blocking majority carriers (leaving only tiny reverse saturation current I<sub>0</sub>).</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Part B: Medium-Priority Model Questions (Safe Buffer · 15–18 Marks)</h2>
+    <p class="measure">Study these after Q2–Q4 are solid. Q5 and Q6 are straightforward, diagram-heavy questions that are easy to write in the exam.</p>
+
+    <div class="q-item med">
+      <div class="q-head"><span class="tag tag-med">MEDIUM</span> Q5(a) Explain optical transitions in bulk semiconductors: absorption, spontaneous emission, and stimulated emission. Derive the relation between Einstein coefficients. <span class="marks">[8 Marks]</span></div>
+      <span class="ans-label">MODEL SOLUTION</span>
+      <ul>
+        <li><span class="term">Absorption:</span> A photon with hν ≥ E<sub>g</sub> excites an electron from valence band to conduction band, creating an electron-hole pair. Rate R<sub>12</sub> = B<sub>12</sub> N<sub>1</sub> ρ(ν).</li>
+        <li><span class="term">Spontaneous Emission:</span> Excited electron decays naturally after lifetime τ, emitting a random-phase photon. Rate R<sub>21,sp</sub> = A<sub>21</sub> N<sub>2</sub>.</li>
+        <li><span class="term">Stimulated Emission:</span> Incident photon hν triggers downward transition, emitting an identical coherent photon. Rate R<sub>21,st</sub> = B<sub>21</sub> N<sub>2</sub> ρ(ν).</li>
+      </ul>
+      <p>At thermal equilibrium, upward rate = downward rate: B<sub>12</sub> N<sub>1</sub> ρ(ν) = A<sub>21</sub> N<sub>2</sub> + B<sub>21</sub> N<sub>2</sub> ρ(ν). Comparing with Planck's radiation law gives <span class="term">B<sub>12</sub> = B<sub>21</sub></span> and <span class="term">A<sub>21</sub> / B<sub>21</sub> = 8πhν³ / c³</span>. For <span class="term">optical gain (laser)</span>, population inversion (N<sub>2</sub> &gt; N<sub>1</sub>) is required.</p>
+
+      <div class="q-head" style="margin-top:20px;"><span class="tag tag-med">MEDIUM</span> Q5(b) Explain the Photovoltaic Effect and solar cell I-V characteristics. <span class="marks">[7 Marks]</span></div>
+      <p>The <span class="term">photovoltaic effect</span> converts incident light directly into electrical power in an illuminated p-n junction. Photons with hν ≥ E<sub>g</sub> generate electron-hole pairs; the built-in electric field sweeps electrons to the n-side and holes to the p-side, creating open-circuit voltage V<sub>oc</sub> and short-circuit current I<sub>sc</sub>.</p>
+      <div class="eq">I = I<sub>0</sub> [exp(qV / k<sub>B</sub>T) − 1] − I<sub>L</sub> &nbsp;&nbsp;|&nbsp;&nbsp; Fill Factor FF = (V<sub>mp</sub> · I<sub>mp</sub>) / (V<sub>oc</sub> · I<sub>sc</sub>) &nbsp;&nbsp;|&nbsp;&nbsp; η = P<sub>max</sub> / P<sub>in</sub></div>
+    </div>
+
+    <div class="q-item med">
+      <div class="q-head"><span class="tag tag-med">MEDIUM</span> Q6(a) Compare the Density of States (DOS) in 3D, 2D (Quantum Well), 1D (Quantum Wire), and 0D (Quantum Dot) systems qualitatively with diagrams. <span class="marks">[8 Marks]</span></div>
+      <span class="ans-label">MODEL SOLUTION</span>
+      <p>Reducing dimensionality restricts carrier motion via quantum confinement, dramatically reshaping the <span class="term">Density of States g(E)</span>:</p>
+      <ul>
+        <li><span class="term">3D Bulk:</span> Free in all 3 directions → <span class="term">g(E) ∝ E<sup>1/2</sup></span> (smooth parabolic curve).</li>
+        <li><span class="term">2D Quantum Well:</span> Confined in 1 direction (z) → <span class="term">g(E) = constant step function</span> (jumps at each sub-band E<sub>n</sub>).</li>
+        <li><span class="term">1D Quantum Wire:</span> Confined in 2 directions → <span class="term">g(E) ∝ (E − E<sub>n</sub>)<sup>−1/2</sup></span> (sharp 1/√E sawtooth peaks).</li>
+        <li><span class="term">0D Quantum Dot:</span> Confined in all 3 directions → <span class="term">g(E) ∝ δ(E − E<sub>n</sub>)</span> (discrete Dirac delta spikes, like an artificial atom).</li>
+      </ul>
+
+      <figure>
+        <div class="fig-title">Quantum confinement sharpens Density of States from parabolic (3D) to discrete spikes (0D)</div>
+        <svg viewBox="0 0 680 200" width="100%" role="img" aria-label="Density of States for 3D, 2D, 1D, and 0D systems">
+          <line x1="25" y1="155" x2="150" y2="155" stroke="#A1A1AA" stroke-width="1.5"/>
+          <line x1="25" y1="35" x2="25" y2="155" stroke="#A1A1AA" stroke-width="1.5"/>
+          <path d="M 35 155 Q 55 85 140 48" fill="none" stroke="#38BDF8" stroke-width="2.5"/>
+          <text x="85" y="182" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="13" font-weight="600">3D Bulk (√E)</text>
+
+          <line x1="185" y1="155" x2="310" y2="155" stroke="#A1A1AA" stroke-width="1.5"/>
+          <line x1="185" y1="35" x2="185" y2="155" stroke="#A1A1AA" stroke-width="1.5"/>
+          <polyline points="195,155 195,122 235,122 235,88 275,88 275,55 305,55" fill="none" stroke="#34D399" stroke-width="2.5"/>
+          <text x="247" y="182" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="13" font-weight="600">2D Well (Steps)</text>
+
+          <line x1="345" y1="155" x2="470" y2="155" stroke="#A1A1AA" stroke-width="1.5"/>
+          <line x1="345" y1="35" x2="345" y2="155" stroke="#A1A1AA" stroke-width="1.5"/>
+          <path d="M 365 45 Q 372 125 405 135 M 405 135 L 405 45 Q 412 115 445 125 M 445 125 L 445 45 Q 452 105 468 112" fill="none" stroke="#FBBF24" stroke-width="2.5"/>
+          <text x="407" y="182" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="13" font-weight="600">1D Wire (1/√E)</text>
+
+          <line x1="505" y1="155" x2="645" y2="155" stroke="#A1A1AA" stroke-width="1.5"/>
+          <line x1="505" y1="35" x2="505" y2="155" stroke="#A1A1AA" stroke-width="1.5"/>
+          <line x1="535" y1="155" x2="535" y2="55" stroke="#FF7B72" stroke-width="3"/>
+          <line x1="575" y1="155" x2="575" y2="55" stroke="#FF7B72" stroke-width="3"/>
+          <line x1="615" y1="155" x2="615" y2="55" stroke="#FF7B72" stroke-width="3"/>
+          <text x="575" y="182" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="13" font-weight="600">0D Dot (Delta)</text>
+        </svg>
+        <figcaption>Vertical axis: Density of States g(E); horizontal axis: Energy E. Memorize these four shapes for guaranteed marks.</figcaption>
+      </figure>
+
+      <div class="q-head" style="margin-top:20px;"><span class="tag tag-med">MEDIUM</span> Q6(b) How is the optical band gap determined using UV-Vis spectroscopy? <span class="marks">[7 Marks]</span></div>
+      <p>In <span class="term">UV-Vis absorption spectroscopy</span>, light of varying wavelength λ is passed through a thin semiconductor film, and absorbance A (or transmittance T) is recorded. The absorption coefficient is α = (2.303 · A) / t, where t is film thickness.</p>
+      <p>Using the <span class="term">Tauc relation</span>: <span class="term">(αhν)<sup>1/n</sup> = B (hν − E<sub>g</sub>)</span>, where n = 1/2 for direct band gap and n = 2 for indirect band gap. Plotting (αhν)² vs. photon energy hν and extrapolating the linear region to the x-axis ((αhν)² = 0) gives the <span class="term">optical band gap E<sub>g</sub></span>.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Part B: Low-Priority Model Question (Skim If Time Remains)</h2>
+    <p class="measure">Only review Q7 after you have memorized Q2–Q6. Knowing the 3-line definitions below is enough to score partial credit if this appears.</p>
+
+    <div class="q-item low">
+      <div class="q-head"><span class="tag tag-low">LOW</span> Q7 Write short notes on: (a) Drude Model, (b) DLTS, and (c) Heterojunction Band Diagrams. <span class="marks">[5 + 5 + 5 = 15 Marks]</span></div>
+      <span class="ans-label">QUICK-RECALL NOTES</span>
+      <ul>
+        <li><span class="term">Drude Model:</span> Treats conduction electrons as a classical gas colliding with fixed ions with mean relaxation time τ. Electrical conductivity σ = (n q² τ) / m*, and AC optical conductivity σ(ω) = σ<sub>0</sub> / (1 − iωτ). Explains Ohm's law and free-carrier reflection (plasma frequency ω<sub>p</sub>).</li>
+        <li><span class="term">DLTS (Deep Level Transient Spectroscopy):</span> Sensitive capacitance-transient technique used to detect <span class="term">deep-level trap impurities/defects</span> in a p-n or Schottky junction. A reverse-bias voltage pulse fills traps, and capacitance recovery ΔC(t) is measured while sweeping temperature T to extract <span class="term">trap energy E<sub>T</sub></span> and <span class="term">trap concentration N<sub>T</sub></span>.</li>
+        <li><span class="term">Heterojunctions:</span> Junction formed between two different semiconductors with unequal band gaps (e.g., GaAs / AlGaAs). Classified by band alignment into <span class="term">Type I (Straddling)</span>, <span class="term">Type II (Staggered)</span>, and <span class="term">Type III (Broken-gap)</span>. Used in HEMTs and double-heterostructure lasers.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Last-30-Minute Formula &amp; Constant Sheet</h2>
+    <div class="two-col">
+      <div>
+        <h3>Core Equations</h3>
+        <ul>
+          <li>Band gap vs wavelength: <span class="term">E<sub>g</sub> (eV) = 1240 / λ (nm)</span></li>
+          <li>Fermi-Dirac: <span class="term">f(E) = 1 / (1 + e<sup>(E − E<sub>F</sub>)/k<sub>B</sub>T</sup>)</span></li>
+          <li>Effective mass: <span class="term">m* = ℏ² / (d²E / dk²)</span></li>
+          <li>Mass action law: <span class="term">n · p = n<sub>i</sub>²</span></li>
+          <li>Einstein relation: <span class="term">D / μ = k<sub>B</sub>T / q ≈ 0.0259 V</span> (at 300 K)</li>
+          <li>4-Point Probe (thin): <span class="term">ρ = 4.532 · t · (V / I)</span></li>
+          <li>Hall coefficient: <span class="term">R<sub>H</sub> = −1 / (nq) = (V<sub>H</sub> · t) / (I · B)</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Exam Constants (300 K)</h3>
+        <ul>
+          <li>k<sub>B</sub>T at 300 K = <span class="term">0.0259 eV</span> (≈ 26 meV)</li>
+          <li>q (electron charge) = <span class="term">1.6 × 10<sup>−19</sup> C</span></li>
+          <li>h (Planck) = <span class="term">6.626 × 10<sup>−34</sup> J·s</span></li>
+          <li>m<sub>0</sub> (free electron) = <span class="term">9.11 × 10<sup>−31</sup> kg</span></li>
+          <li>Si band gap = <span class="term">1.12 eV</span> (Indirect)</li>
+          <li>GaAs band gap = <span class="term">1.42 eV</span> (Direct)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>
