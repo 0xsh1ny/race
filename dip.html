@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PCC-AI-502 Digital Image Processing — PYQ Analysis &amp; Model Paper</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Utilitarian · Technical Exam Brief · Answer-first hero · Weightage Matrix -> Priority Tiers -> Part A -> Part B -> Sources · Plus Jakarta Sans + IBM Plex Mono · AMOLED Black (#000000) · 0px/4px sharp technical radius · 75-Mark Blueprint · Bar Chart + 6 Technical SVG Diagrams */
+
+:root {
+  --paper: #000000;
+  --surface: #0A0C10;
+  --ink: #F8FAFC;
+  --ink2: #CBD5E1;
+  --mute: #94A3B8;
+  --hair: #22262E;
+  --accent: #38BDF8;
+  --accent-text: #7DD3FC;
+  --accent-2: #A78BFA;
+  --accent-2-text: #C4B5FD;
+  --high: #F87171;
+  --high-bg: rgba(248, 113, 113, 0.14);
+  --med: #FBBF24;
+  --med-bg: rgba(251, 191, 36, 0.14);
+  --low: #34D399;
+  --low-bg: rgba(52, 211, 153, 0.14);
+  --pad-x: clamp(20px, 8vw, 96px);
+}
+
+* { box-sizing: border-box; }
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  padding: 56px var(--pad-x) 84px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+main {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+h1, h2, h3, h4 {
+  color: var(--ink);
+  margin: 0;
+  font-weight: 700;
+  text-wrap: pretty;
+}
+
+h1 {
+  font-size: clamp(34px, 5vw, 52px);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  margin-bottom: 14px;
+}
+
+h2 {
+  font-size: clamp(24px, 3vw, 32px);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  margin-bottom: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--hair);
+}
+
+h3 {
+  font-size: 19px;
+  line-height: 1.35;
+  color: var(--accent-text);
+  margin-bottom: 8px;
+}
+
+p {
+  margin: 0 0 14px;
+  color: var(--ink2);
+  max-width: 72ch;
+}
+
+.deck {
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--ink2);
+  max-width: 68ch;
+  margin-bottom: 28px;
+}
+
+.sec {
+  margin-top: 64px;
+}
+
+.hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  padding: 20px 0;
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+  margin-bottom: 40px;
+}
+
+.metric-val {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 600;
+  color: var(--accent-text);
+  line-height: 1.15;
+}
+
+.metric-lbl {
+  font-size: 13px;
+  color: var(--mute);
+  margin-top: 4px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  margin: 20px 0 28px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  text-align: left;
+}
+
+th {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-text);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 12px 14px;
+  border-bottom: 2px solid var(--hair);
+}
+
+td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--hair);
+  color: var(--ink2);
+  vertical-align: top;
+}
+
+td.num, th.num {
+  text-align: right;
+  font-family: 'IBM Plex Mono', monospace;
+  white-space: nowrap;
+}
+
+.badge {
+  display: inline-block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 4px;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.badge-high { color: var(--high); background: var(--high-bg); border: 1px solid rgba(248, 113, 113, 0.4); }
+.badge-med  { color: var(--med);  background: var(--med-bg);  border: 1px solid rgba(251, 191, 36, 0.4); }
+.badge-low  { color: var(--low);  background: var(--low-bg);  border: 1px solid rgba(52, 211, 153, 0.4); }
+
+.rep-tag {
+  display: inline-block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: var(--mute);
+  margin-left: 8px;
+}
+
+.q-block {
+  padding: 22px 0;
+  border-bottom: 1px solid var(--hair);
+}
+
+.q-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.q-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent-text);
+}
+
+.q-marks {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: var(--mute);
+  margin-left: auto;
+}
+
+.q-prompt {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 14px;
+}
+
+.ans-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--low);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 12px 0 6px;
+}
+
+.hook-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-2-text);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 14px 0 6px;
+}
+
+.hook-text {
+  color: var(--ink2);
+  border-left: 2px solid var(--accent-2);
+  padding-left: 14px;
+  margin: 0 0 10px;
+}
+
+.eq-block {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 14px;
+  color: var(--accent-text);
+  border-left: 2px solid var(--accent);
+  padding: 8px 14px;
+  margin: 10px 0 14px;
+  overflow-x: auto;
+}
+
+.kw {
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+ul, ol {
+  margin: 6px 0 14px;
+  padding-left: 22px;
+  color: var(--ink2);
+  max-width: 72ch;
+}
+
+li {
+  margin-bottom: 6px;
+}
+
+figure {
+  margin: 24px 0 28px;
+}
+
+.fig-title {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+figcaption {
+  font-size: 13px;
+  color: var(--mute);
+  margin-top: 8px;
+}
+
+svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.bar-row:hover rect.bar-fill { opacity: 0.85; }
+
+.priority-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 18px;
+}
+
+.priority-col {
+  border-top: 2px solid var(--hair);
+  padding-top: 14px;
+}
+
+.priority-col.p-high { border-top-color: var(--high); }
+.priority-col.p-med  { border-top-color: var(--med); }
+.priority-col.p-low  { border-top-color: var(--low); }
+
+a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media screen and (max-width: 768px) {
+  .hero-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .priority-grid { grid-template-columns: 1fr; }
+}
+
+@media print {
+  @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
+  :root { --pad-x: 4mm; }
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+  *:not(.img-wrap) { overflow: visible !important; }
+  * { white-space: normal !important; }
+  section, .sec, .sec-s { margin-top: 32px !important; }
+  table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 12px; }
+  thead { display: table-header-group; }
+  tfoot { display: table-row-group; }
+  th, td { overflow-wrap: break-word; padding: 6px 8px !important; }
+  img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
+  pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
+  tr, li, dt, dd, img, svg, figure, blockquote, pre, article, section > div > div, section > div:has(> h2:last-child, > h3:last-child) { break-inside: avoid; }
+  h1, h2, h3, h4, h5, h6, dt, :first-child:has(+ h2, + h3, + h4) { break-after: avoid; break-inside: avoid; }
+  p { orphans: 3; widows: 3; }
+  main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
+}
+</style>
+</head>
+<body>
+<main>
+
+  <header>
+    <h1>PCC-AI-502 Digital Image Processing: PYQ Analysis &amp; Solved Model Paper</h1>
+    <p class="deck">Syllabus-to-PYQ frequency mapping across 4 J.C. Bose University (YMCA) papers (2019–2025), paired with a 75-mark exam-ready model paper, memory hooks, and technical diagrams.</p>
+
+    <div class="hero-metrics">
+      <div>
+        <div class="metric-val">75 Marks</div>
+        <div class="metric-lbl">End-Sem Pattern (3 Hours)</div>
+      </div>
+      <div>
+        <div class="metric-val">4 Papers</div>
+        <div class="metric-lbl">YMCA PYQs Analysed (2019–25)</div>
+      </div>
+      <div>
+        <div class="metric-val">71%</div>
+        <div class="metric-lbl">Combined Weight: Mod 2, 4 &amp; 5</div>
+      </div>
+      <div>
+        <div class="metric-val">5 Modules</div>
+        <div class="metric-lbl">Official B.Tech AIML Syllabus</div>
+      </div>
+    </div>
+  </header>
+
+  <section class="sec">
+    <h2>Modules 2, 4, and 5 Drive Over 70% of Exam Marks</h2>
+    <p>Mapping J.C. Bose University's official <span class="kw">PCC-AI-502</span> syllabus against the 4 available Digital Image Processing PYQs (<span class="kw">Dec 2025</span>, <span class="kw">Dec 2024</span>, <span class="kw">Dec 2023</span> under <code>ECPEL-707</code>, and <span class="kw">May 2019</span> under <code>MECE-204</code>) reveals a consistent blueprint. Image Enhancement (Module 2) leads at 28% normalized weightage, followed closely by Segmentation (Module 4) at 22% and Compression (Module 5) at 21%.</p>
+
+    <figure>
+      <div class="fig-title">Module 2 (Image Enhancement) accounts for 28% of syllabus-mapped marks across 2019–2025</div>
+      <svg viewBox="0 0 720 340" width="100%" aria-label="Module Weightage Bar Chart">
+        <line x1="210" y1="30" x2="210" y2="290" stroke="#22262E" stroke-width="1"/>
+        <line x1="330" y1="30" x2="330" y2="290" stroke="#22262E" stroke-width="1" stroke-dasharray="3 3"/>
+        <line x1="450" y1="30" x2="450" y2="290" stroke="#22262E" stroke-width="1" stroke-dasharray="3 3"/>
+        <line x1="570" y1="30" x2="570" y2="290" stroke="#22262E" stroke-width="1" stroke-dasharray="3 3"/>
+        <line x1="690" y1="30" x2="690" y2="290" stroke="#22262E" stroke-width="1" stroke-dasharray="3 3"/>
+
+        <text x="210" y="315" fill="#94A3B8" font-family="IBM Plex Mono" font-size="13" text-anchor="middle">0%</text>
+        <text x="330" y="315" fill="#94A3B8" font-family="IBM Plex Mono" font-size="13" text-anchor="middle">10%</text>
+        <text x="450" y="315" fill="#94A3B8" font-family="IBM Plex Mono" font-size="13" text-anchor="middle">20%</text>
+        <text x="570" y="315" fill="#94A3B8" font-family="IBM Plex Mono" font-size="13" text-anchor="middle">30%</text>
+
+        <g class="bar-row">
+          <title>Module 2: Image Enhancement — 91.5 marks (28%)</title>
+          <text x="198" y="64" fill="#F8FAFC" font-family="Plus Jakarta Sans" font-size="14" font-weight="600" text-anchor="end">Mod 2: Enhancement</text>
+          <rect class="bar-fill" x="210" y="44" width="336" height="30" rx="3" fill="#38BDF8"/>
+          <text x="556" y="64" fill="#7DD3FC" font-family="IBM Plex Mono" font-size="14" font-weight="600">28% (91.5m)</text>
+        </g>
+
+        <g class="bar-row">
+          <title>Module 4: Feature Extraction &amp; Segmentation — 72.5 marks (22%)</title>
+          <text x="198" y="116" fill="#F8FAFC" font-family="Plus Jakarta Sans" font-size="14" font-weight="600" text-anchor="end">Mod 4: Segmentation</text>
+          <rect class="bar-fill" x="210" y="96" width="264" height="30" rx="3" fill="#38BDF8"/>
+          <text x="484" y="116" fill="#7DD3FC" font-family="IBM Plex Mono" font-size="14" font-weight="600">22% (72.5m)</text>
+        </g>
+
+        <g class="bar-row">
+          <title>Module 5: Image Compression — 69 marks (21%)</title>
+          <text x="198" y="168" fill="#F8FAFC" font-family="Plus Jakarta Sans" font-size="14" font-weight="600" text-anchor="end">Mod 5: Compression</text>
+          <rect class="bar-fill" x="210" y="148" width="252" height="30" rx="3" fill="#A78BFA"/>
+          <text x="472" y="168" fill="#C4B5FD" font-family="IBM Plex Mono" font-size="14" font-weight="600">21% (69.0m)</text>
+        </g>
+
+        <g class="bar-row">
+          <title>Module 1: Introduction &amp; Pixels — 56.5 marks (17%)</title>
+          <text x="198" y="220" fill="#F8FAFC" font-family="Plus Jakarta Sans" font-size="14" font-weight="600" text-anchor="end">Mod 1: Intro &amp; Pixels</text>
+          <rect class="bar-fill" x="210" y="200" width="204" height="30" rx="3" fill="#94A3B8"/>
+          <text x="424" y="220" fill="#CBD5E1" font-family="IBM Plex Mono" font-size="14" font-weight="600">17% (56.5m)</text>
+        </g>
+
+        <g class="bar-row">
+          <title>Module 3: Color Image Processing — 41 marks (12%)</title>
+          <text x="198" y="272" fill="#F8FAFC" font-family="Plus Jakarta Sans" font-size="14" font-weight="600" text-anchor="end">Mod 3: Color Image</text>
+          <rect class="bar-fill" x="210" y="252" width="144" height="30" rx="3" fill="#94A3B8"/>
+          <text x="364" y="272" fill="#CBD5E1" font-family="IBM Plex Mono" font-size="14" font-weight="600">12% (41.0m)</text>
+        </g>
+      </svg>
+      <figcaption>Normalized share of 330.5 syllabus-mapped marks across 4 J.C. Bose University PYQs (2019, 2023, 2024, 2025).</figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Module</th>
+            <th>Core Syllabus Topics</th>
+            <th class="num">Repeated</th>
+            <th class="num">Total Marks</th>
+            <th class="num">Share</th>
+            <th>Priority</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Mod 1</strong><br>Intro to DIP</td>
+            <td>Fundamental steps, visual perception, sampling &amp; quantization, pixel neighbors &amp; adjacency, distances</td>
+            <td class="num">4 / 4</td>
+            <td class="num">56.5</td>
+            <td class="num">17%</td>
+            <td><span class="badge badge-high">HIGH</span></td>
+          </tr>
+          <tr>
+            <td><strong>Mod 2</strong><br>Enhancement</td>
+            <td>Histogram equalization/specification, spatial filters (average, median, Laplacian), 2D DFT/FFT, Ideal/Butterworth/Gaussian frequency filters</td>
+            <td class="num">4 / 4</td>
+            <td class="num">91.5</td>
+            <td class="num">28%</td>
+            <td><span class="badge badge-high">HIGH</span></td>
+          </tr>
+          <tr>
+            <td><strong>Mod 3</strong><br>Color DIP</td>
+            <td>RGB, YUV, HSI models, RGB-to-HSI conversion, color complements/slicing, color smoothing &amp; sharpening</td>
+            <td class="num">3 / 4</td>
+            <td class="num">41.0</td>
+            <td class="num">12%</td>
+            <td><span class="badge badge-med">MEDIUM</span></td>
+          </tr>
+          <tr>
+            <td><strong>Mod 4</strong><br>Segmentation</td>
+            <td>Point/line/edge detection (Sobel, Prewitt, Laplacian), Otsu &amp; adaptive thresholding, Hough transform, erosion &amp; dilation, texture/shape features</td>
+            <td class="num">4 / 4</td>
+            <td class="num">72.5</td>
+            <td class="num">22%</td>
+            <td><span class="badge badge-high">HIGH</span></td>
+          </tr>
+          <tr>
+            <td><strong>Mod 5</strong><br>Compression</td>
+            <td>Redundancies, Huffman coding, Arithmetic coding, LZW, RLE, JPEG standard, DPCM &amp; vector quantization</td>
+            <td class="num">4 / 4</td>
+            <td class="num">69.0</td>
+            <td class="num">21%</td>
+            <td><span class="badge badge-high">HIGH</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Priority Tiers: What to Lock In First</h2>
+    <div class="priority-grid">
+      <div class="priority-col p-high">
+        <h3>High Priority (Must-Master)</h3>
+        <ul>
+          <li><strong>Edge Detection (4x):</strong> 1st-order (Sobel, Prewitt) vs 2nd-order (Laplacian, LoG) + point/line masks.</li>
+          <li><strong>Histogram Equalization (3x):</strong> Mathematical derivation + 8-level numerical table.</li>
+          <li><strong>Otsu &amp; Adaptive Thresholding (3x):</strong> Global variance maximization vs local lighting.</li>
+          <li><strong>JPEG &amp; Huffman / LZW (3x):</strong> Block diagram, DCT/Quantization, Huffman tree numerical.</li>
+          <li><strong>Pixel Relationships (3x):</strong> <var>N</var><sub>4</sub>, <var>N</var><sub>D</sub>, <var>N</var><sub>8</sub>, 4/8/m-adjacency, Euclidean &amp; Chessboard distance.</li>
+          <li><strong>Frequency Filters (3x):</strong> Ideal, Butterworth, Gaussian LPF/HPF &amp; ringing effect.</li>
+          <li><strong>RGB &harr; HSI Model (3x):</strong> Conversion formulas &amp; intuition for color segmentation.</li>
+        </ul>
+      </div>
+      <div class="priority-col p-med">
+        <h3>Medium Priority (Score Boosters)</h3>
+        <ul>
+          <li><strong>Spatial Filters (2x):</strong> Average vs Median (salt-and-pepper noise) + 3&times;3 numerical patch.</li>
+          <li><strong>2D DFT &amp; FFT (2x):</strong> Separability property and <var>O</var>(<var>N</var><sup>2</sup> log <var>N</var>) speedup.</li>
+          <li><strong>Edge Linking &amp; Hough Transform (2x):</strong> Parameter space (&rho;, &theta;) line detection.</li>
+          <li><strong>Sampling &amp; Quantization (2x):</strong> Storage bits formula <var>M</var> &times; <var>N</var> &times; <var>k</var> &amp; aliasing.</li>
+          <li><strong>Lossless vs Lossy &amp; RLE (2x):</strong> Coding, interpixel, psychovisual redundancies.</li>
+        </ul>
+      </div>
+      <div class="priority-col p-low">
+        <h3>Low Priority (Quick Notes)</h3>
+        <ul>
+          <li><strong>Morphological Ops (1x):</strong> Erosion &amp; Dilation definitions + structuring element.</li>
+          <li><strong>Color Transformations (1x):</strong> Color complements, slicing, YUV model, halftoning.</li>
+          <li><strong>Feature Extraction (1x):</strong> Contour/shape descriptors &amp; GLCM textural features.</li>
+          <li><strong>DPCM &amp; Vector Quantization (1x):</strong> Predictive coding error &amp; codebook mapping.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Model Paper — Part A: Compulsory Short Questions (15 Marks)</h2>
+    <p><strong>Exam Instruction:</strong> Attempt all 10 questions in short. Each question carries <strong>1.5 marks</strong> (10 &times; 1.5 = 15 Marks).</p>
+
+    <div class="q-block">
+      <div class="q-header">
+        <span class="q-num">Q1 (a)</span>
+        <span class="badge badge-high">HIGH</span>
+        <span class="rep-tag">Repeated 3x (2019, 2023, 2025) · Module 1</span>
+        <span class="q-marks">1.5 Marks</span>
+      </div>
+      <div class="q-prompt">Define image sampling and quantization. Why is quantization lossy, and how many bits are required to store a 256 &times; 256 image with 32 gray levels?</div>
+      <div class="ans-label">Exam-Ready Answer</div>
+      <ul>
+        <li><span class="kw">Sampling:</span> Digitizing the continuous spatial coordinates (<var>x</var>, <var>y</var>) of an analog image into a discrete <var>M</var> &times; <var>N</var> grid.</li>
+        <li><span class="kw">Quantization:</span> Digitizing the continuous amplitude (intensity) values into <var>L</var> = 2<sup><var>k</var></sup> discrete gray levels.</li>
+        <li><span class="kw">Why Lossy:</span> Quantization maps a continuous range of intensities onto a single discrete level (many-to-one mapping), introducing irreversible rounding/quantization error.</li>
+        <li><span class="kw">Calculation:</span> <var>L</var> = 32 = 2<sup>5</sup> &rArr; <var>k</var> = 5 bits/pixel. Total bits = 256 &times; 256 &times; 5 = <strong>327,680 bits</strong> (40 KB).</li>
+      </ul>
+      <div class="hook-label">Understand &amp; Remember</div>
+      <p class="hook-text"><strong>S</strong>ampling = <strong>S</strong>pace (pixels <var>M</var> &times; <var>N</var>); <strong>Q</strong>uantization = <strong>Q</strong>uality/shades (2<sup><var>k</var></sup>). Once you round 127.4 and 127.8 both to 128, you can never recover the original decimals—that's why quantization is lossy.</p>
+    </div>
+
+    <div class="q-block">
+      <div class="q-header">
+        <span class="q-num">Q1 (b)</span>
+        <span class="badge badge-high">HIGH</span>
+        <span class="rep-tag">Repeated 3x (2019, 2023, 2025) · Module 1</span>
+        <span class="q-marks">1.5 Marks</span>
+      </div>
+      <div class="q-prompt">Calculate the Euclidean (<var>D</var><sub>e</sub>) and Chessboard (<var>D</var><sub>8</sub>) distances between pixels <var>p</var>(3, 4) and <var>q</var>(7, 1).</div>
+      <div class="ans-label">Exam-Ready Answer</div>
+      <div class="eq-block">
+        D_e(p, q) = sqrt((3 - 7)^2 + (4 - 1)^2) = sqrt((-4)^2 + 3^2) = sqrt(16 + 9) = sqrt(25) = 5<br>
+        D_8(p, q) = max(|3 - 7|, |4 - 1|) = max(4, 3) = 4
+      </div>
+      <div class="hook-label">Understand &amp; Remember</div>
+      <p class="hook-text"><strong>Euclidean</strong> is "as the crow flies" (Pythagoras: 3-4-5 triangle). <strong>Chessboard (<var>D</var><sub>8</sub>)</strong> is a King's moves on a chessboard—it can step diagonally, so it only needs max(&Delta;<var>x</var>, &Delta;<var>y</var>) steps.</p>
+    </div>
+
+    <div class="q-block">
+      <div class="q-header">
+        <span class="q-num">Q1 (c)</span>
+        <span class="badge badge-med">MEDIUM</span>
+        <span class="rep-tag">Repeated 2x (2019, 2025) · Module 2</span>
+        <span class="q-marks">1.5 Marks</span>
+      </div>
+      <div class="q-prompt">State the separability property of the 2D Discrete Fourier Transform (DFT) and its computational benefit.</div>
+      <div class="ans-label">Exam-Ready Answer</div>
+      <ul>
+        <li><span class="kw">Separability:</span> A 2D DFT of size <var>M</var> &times; <var>N</var> can be computed as two successive 1D DFTs—first along every row, then along every column of the intermediate result: <var>F</var>(<var>u</var>,<var>v</var>) = &Sigma;<sub><var>x</var></sub> <var>e</var><sup>&minus;j2&pi;<var>ux</var>/<var>M</var></sup> &Sigma;<sub><var>y</var></sub> <var>f</var>(<var>x</var>,<var>y</var>) <var>e</var><sup>&minus;j2&pi;<var>vy</var>/<var>N</var></sup>.</li>
+        <li><span class="kw">Computational Benefit:</span> Reduces complexity from <var>O</var>(<var>N</var><sup>4</sup>) (direct 2D DFT on an <var>N</var> &times; <var>N</var> image) down to <var>O</var>(<var>N</var><sup>3</sup>), or <var>O</var>(<var>N</var><sup>2</sup> log<sub>2</sub> <var>N</var>) when paired with 1D FFT.</li>
+      </ul>
+      <div class="hook-label">Understand &amp; Remember</div>
+      <p class="hook-text">Instead of multiplying every pixel with every other pixel in 2D at once, do <strong>Row-wise 1D</strong> then <strong>Column-wise 1D</strong>—like scanning a spreadsheet horizontally then vertically.</p>
+    </div>
+
+    <div class="q-block">
+      <div class="q-header">
+        <span class="q-num">Q1 (d)</span>
+        <span class="badge badge-high">HIGH</span>
+        <span class="rep-tag">Repeated 3x (2019, 2023, 2025) · Module 2</span>
+        <span class="q-marks">1.5 Marks</span>
+      </div>
+      <div class="q-prompt">Differentiate between Histogram Equalization and Histogram Specification (Matching). Give one use case of specification.</div>
+      <div class="ans-label">Exam-Ready Answer</div>
+      <ul>
+        <li><span class="kw">Histogram Equalization:</span> Automatically flattens the image histogram toward a uniform distribution to maximize global contrast; offers no manual control over output shape.</li>
+        <li><span class="kw">Histogram Specification:</span> Transforms an image so its histogram matches a user-defined target histogram shape (useful when uniform histograms wash out dark/bright regions).</li>
+        <li><span class="kw">Use Case:</span> Matching the brightness/contrast profile of two medical X-rays or satellite images taken under different lighting conditions.</li>
+      </ul>
+      <div class="hook-label">Understand &amp; Remember</div>
+      <p class="hook-text">Equalization = <strong>Auto-Contrast</strong> (forces flat uniform curve); Specification = <strong>Custom Preset</strong> (forces your chosen target curve).</p>
+    </div>
+
+    <div class="q-block">
+      <div class="q-header">
+        <span class="q-num">Q1 (e)</span>
+        <span class="badge badge-med">MEDIUM</span>
+        <span class="rep-tag">Repeated 2x (2023, 2025) · Module 2</span>
+        <span class="q-marks">1.5 Marks</span>
+      </div>
+      <div class="q-prompt">Contrast linear smoothing filters and order-statistics filters. Why is the median filter superior for salt-and-pepper noise?</div>
+      <div class="ans-label">Exam-Ready Answer</div>
+      <ul>
+        <li><span class="kw">Linear Smoothing (Average):</span> Replaces each pixel with the weighted arithmetic mean of its neighborhood; blurs sharp edges and smears impulse noise.</li>
+        <li><span class="kw">Order-Statistics (Median/Max/Min):</span> Non-linear filter that ranks neighborhood intensities and selects a specific rank (e.g., 50th percentile for median).</li>
+        <li><span class="kw">Salt-and-Pepper Advantage:</span> Extreme black (0) or white (255) noise spikes sit at the ends of the sorted list, so picking the middle (median) value completely eliminates the spike while preserving edges.</li>
+      </ul>
+      <div class="hook-label">Understand &amp; Remember</div>
+      <p class="hook-text">An average gets ruined by one billionaire in a room (outlier); the <strong>median</strong> ignores the extreme 0 and 255 outliers at the ends of the sorted list.</p>
+    </div>
+
+    <div class="q-block">
+      <div class="q-header">
+        <span class="q-num">Q1 (f)</span>
+        <span class="badge badge-high">HIGH</span>
+        <span class="rep-tag">Repeated 3x (2019, 2023, 2025) · Module 3</span>
+        <span class="q-marks">1.5 Marks</span>
+      </div>
+      <div class="q-prompt">What do H, S, and I denote in the HSI color model? Why is HSI preferred over RGB for color segmentation?</div>
+      <div class="ans-label">Exam-Ready Answer</div>
+      <ul>
+        <li><span class="kw">H (Hue):</span> Pure dominant color/wavelength (0°–360°, e.g., red, green, blue).</li>
+        <li><span class="kw">S (Saturation):</span> Purity of the color (amount of white light mixed in; 0 = gray, 1 = pure).</li>
+        <li><span class="kw">I (Intensity):</span> Brightness/achromatic luminance decoupled from color.</li>
+        <li><span class="kw">Segmentation Advantage:</span> HSI decouples intensity (<var>I</var>) from chromaticity (<var>H</var>, <var>S</var>), allowing segmentation based solely on Hue even under varying illumination/shadows.</li>
+      </ul>
+      <div class="hook-label">Understand &amp; Remember</div>
+      <p class="hook-text">In RGB, a shadow changes R, G, and B all at once. In HSI, a shadow only drops <strong>I</strong>, while <strong>H</strong> (the actual color) stays constant.</p>
+    </div>
+
+    <div class="q-block">
+      <div class="q-header">
+        <span class="q-num">Q1 (g)</span>
+        <span class="badge badge-low">LOW</span>
+        <span class="rep-tag">Repeated 1x (2019) · Module 4</span>
+        <span class="q-marks">1.5 Marks</span>
+      </div>
+      <div class="q-prompt">Define Morphological Erosion and Dilation. Write the 3 &times; 3 mask used for point detection.</div>
+      <div class="ans-label">Exam-Ready Answer</div>
+      <ul>
+        <li><span class="kw">Erosion (<var>A</var> &ominus; <var>B</var>):</span> Shrinks/thins foreground objects; a pixel remains 1 only if the structuring element <var>B</var> fits completely inside <var>A</var>.</li>
+        <li><span class="kw">Dilation (<var>A</var> &oplus; <var>B</var>):</span> Grows/thickens foreground objects and bridges small gaps; a pixel becomes 1 if <var>B</var> hits at least one foreground pixel of <var>A</var>.</li>
+        <li><span class="kw">3&times;3 Point Detection Mask:</span> Center weight +8, all 8 surrounding weights &minus;1 (sum = 0).</li>
+      </ul>
+      <div class="hook-label">Understand &amp; Remember</div>
+      <p class="hook-text"><strong>E</strong>rosion = <strong>E</strong>ats away boundaries (requires full <em>fit</em>); <strong>D</strong>ilation = <strong>D</strong>oubles/expands boundaries (requires any <em>hit</em>).</p>
+    </div>
+
+    <div class="q-block">
+      <div class="q-header">
+        <span class="q-num">Q1 (h)</span>
+        <span class="badge badge-high">HIGH</span>
+        <span class="rep-tag">Repeated 4x (2019, 2023, 2024, 2025) · Module 4</span>
+        <span class="q-marks">1.5 Marks</span>
+      </div>
+      <div class="q-prompt">Differentiate between Edge Detection and Edge Linking. Name two first-order edge operators.</div>
+      <div class="ans-label">Exam-Ready Answer</div>
+      <ul>
+        <li><span class="kw">Edge Detection:</span> Identifies candidate boundary pixels with high intensity gradients (often producing broken/disconnected edge segments due to noise).</li>
+        <li><span class="kw">Edge Linking:</span> Connects those disjoint edge pixels into meaningful, continuous object boundaries (e.g., via local gradient similarity or Hough Transform).</li>
+        <li><span class="kw">Operators:</span> <span class="kw">Sobel</span> operator and <span class="kw">Prewitt</span> operator (also Roberts cross-gradient).</li>
+      </ul>
+      <div class="hook-label">Understand &amp; Remember</div>
+      <p class="hook-text">Edge <strong>Detection</strong> finds the dots; Edge <strong>Linking</strong> connects the dots into a closed outline.</p>
+    </div>
+
+    <div class="q-block">
+      <div class="q-header">
+        <span class="q-num">Q1 (i)</span>
+        <span class="badge badge-med">MEDIUM</span>
+        <span class="rep-tag">Repeated 2x (2023, 2024) · Module 5</span>
+        <span class="q-marks">1.5 Marks</span>
+      </div>
+      <div class="q-prompt">Distinguish between Lossless and Lossy compression, and list the three basic data redundancies in images.</div>
+      <div class="ans-label">Exam-Ready Answer</div>
+      <ul>
+        <li><span class="kw">Lossless Compression:</span> Exact bit-for-bit reconstruction (<var>f</var>(<var>x</var>,<var>y</var>) = <var>f</var>&#770;(<var>x</var>,<var>y</var>)); moderate compression ratios (e.g., Huffman, LZW, RLE); used in medical/legal imaging.</li>
+        <li><span class="kw">Lossy Compression:</span> Discards imperceptible details for much higher compression ratios (<var>f</var>(<var>x</var>,<var>y</var>) &ne; <var>f</var>&#770;(<var>x</var>,<var>y</var>)); used in JPEG, MPEG.</li>
+        <li><span class="kw">Three Redundancies:</span> (1) <span class="kw">Coding redundancy</span> (suboptimal code lengths), (2) <span class="kw">Spatial/Interpixel redundancy</span> (correlated neighboring pixels), (3) <span class="kw">Psychovisual redundancy</span> (details the human eye cannot perceive).</li>
+      </ul>
+      <div class="hook-label">Understand &amp; Remember</div>
+      <p class="hook-text"><strong>C</strong>oding (bits), <strong>I</strong>nterpixel (neighbors), <strong>P</strong>sychovisual (human eye) — remember <strong>CIP</strong>.</p>
+    </div>
+
+    <div class="q-block">
+      <div class="q-header">
+        <span class="q-num">Q1 (j)</span>
+        <span class="badge badge-high">HIGH</span>
+        <span class="rep-tag">Repeated 3x (2019, 2023, 2025) · Module 5</span>
+        <span class="q-marks">1.5 Marks</span>
+      </div>
+      <div class="q-prompt">Compare Huffman Coding and Run-Length Encoding (RLE) in terms of compression efficiency and applications.</div>
+      <div class="ans-label">Exam-Ready Answer</div>
+      <ul>
+        <li><span class="kw">Huffman Coding:</span> Variable-length prefix coding based on symbol probability; achieves near-entropy efficiency for general gray-level distributions; used in JPEG, ZIP.</li>
+        <li><span class="kw">Run-Length Encoding (RLE):</span> Encodes consecutive identical pixels as <code>(value, count)</code> pairs; highly efficient only on long runs of identical values (e.g., binary/scanned text, fax, BMP, quantized JPEG AC zeros).</li>
+      </ul>
+      <div class="hook-label">Understand &amp; Remember</div>
+      <p class="hook-text">Huffman shrinks <strong>frequent symbols</strong>; RLE shrinks <strong>repeated streaks</strong> (<code>AAAAABBB &rarr; 5A3B</code>).</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Model Paper — Part B: Long Questions (Attempt Any 4 &times; 15 = 60 Marks)</h2>
+
+    <!-- Q2 -->
+    <div class="q-block">
+      <div class="q-header">
+        <span class="q-num">Q2 (a)</span>
+        <span class="badge badge-high">HIGH</span>
+        <span class="rep-tag">Repeated 4x (2019, 2023, 2024, 2025) · Module 1</span>
+        <span class="q-marks">7.5 Marks</span>
+      </div>
+      <div class="q-prompt">Explain the fundamental steps in Digital Image Processing with a neat block diagram.</div>
+      <figure>
+        <div class="fig-title">The 10-stage DIP pipeline moves from raw pixel acquisition to high-level object recognition</div>
+        <svg viewBox="0 0 720 220" width="100%" aria-label="Fundamental Steps in DIP Block Diagram">
+          <rect x="20" y="25" width="120" height="44" rx="4" fill="#0A0C10" stroke="#38BDF8" stroke-width="1.5"/>
+          <text x="80" y="52" fill="#F8FAFC" font-family="Plus Jakarta Sans" font-size="13" font-weight="600" text-anchor="middle">1. Acquisition</text>
+
+          <rect x="165" y="25" width="125" height="44" rx="4" fill="#0A0C10" stroke="#38BDF8" stroke-width="1.5"/>
+          <text x="227" y="52" fill="#F8FAFC" font-family="Plus Jakarta Sans" font-size="13" font-weight="600" text-anchor="middle">2. Enhancement</text>
+
+          <rect x="315" y="25" width="125" height="44" rx="4" fill="#0A0C10" stroke="#38BDF8" stroke-width="1.5"/>
+          <text x="377" y="52" fill="#F8FAFC" font-family="Plus Jakarta Sans" font-size="13" font-weight="600" text-anchor="middle">3. Restoration</text>
+
+          <rect x="465" y="25" width="110" height="44" rx="4" fill="#0A0C10" stroke="#38BDF8" stroke-width="1.5"/>
+          <text x="520" y="52" fill="#F8FAFC" font-family="Plus Jakarta Sans" font-size="13" font-weight="600" text-anchor="middle">4. Color DIP</text>
+
+          <rect x="595" y="25" width="110" height="44" rx="4" fill="#0A0C10" stroke="#A78BFA" stroke-width="1.5"/>
+          <text x="650" y="52" fill="#F8FAFC" font-family="Plus Jakarta Sans" font-size="13" font-weight="600" text-anchor="middle">5. Wavelets</text>
+
+          <rect x="595" y="135" width="110" height="44" rx="4" fill="#0A0C10" stroke="#A78BFA" stroke-width="1.5"/>
+          <text x="650" y="162" fill="#F8FAFC" font-family="Plus Jakarta Sans" font-size="13" font-weight="600" text-anchor="middle">6. Compression</text>
+
+          <rect x="455" y="135" width="120" height="44" rx="4" fill="#0A0C10" stroke="#38BDF8" stroke-width="1.5"/>
+          <text x="515" y="162" fill="#F8FAFC" font-family="Plus Jakarta Sans" font-size="13" font-weight="600" text-anchor="middle">7. Morphology</text>
+
+          <rect x="310" y="135" width="125" height="44" rx="4" fill="#0A0C10" stroke="#38BDF8" stroke-width="1.5"/>
+          <text x="372" y="162" fill="#F8FAFC" font-family="Plus Jakarta Sans" font-size="13" font-weight="600" text-anchor="middle">8. Segmentation</text>
+
+          <rect x="165" y="135" width="125" height="44" rx="4" fill="#0A0C10" stroke="#38BDF8" stroke-width="1.5"/>
+          <text x="227" y="162" fill="#F8FAFC" font-family="Plus Jakarta Sans" font-size="13" font-weight="600" text-anchor="middle">9. Rep &amp; Desc</text>
+
+          <rect x="20" y="135" width="125" height="44" rx="4" fill="#0A0C10" stroke="#34D399" stroke-width="1.5"/>
+          <text x="82" y="162" fill="#F8FAFC" font-family="Plus Jakarta Sans" font-size="13" font-weight="600" text-anchor="middle">10. Recognition</text>
+
+          <!-- Arrows Top -->
+          <line x1="140" y1="47" x2="165" y2="47" stroke="#94A3B8" stroke-width="1.5"/>
+          <line x1="290" y1="47" x2="315" y2="47" stroke="#94A3B8" stroke-width="1.5"/>
+          <line x1="440" y1="47" x2="465" y2="47" stroke="#94A3B8" stroke-width="1.5"/>
+          <line x1="575" y1="47" x2="595" y2="47" stroke="#94A3B8" stroke-width="1.5"/>
+          <!-- Down -->
+          <line x1="650" y1="69" x2="650" y2="135" stroke="#94A3B8" stroke-width="1.5"/>
+          <!-- Bottom -->
+          <line x1="595" y1="157" x2="575" y2="157" stroke="#94A3B8" stroke-width="1.5"/>
+          <line x1="455" y1="157" x2="435" y2="157" stroke="#94A3B8" stroke-width="1.5"/>
+          <line x1="310" y1="157" x2="290" y2="157" stroke="#94A3B8" stroke-width="1.5"/>
+          <line x1="165" y1="157" x2="145" y2="157" stroke="#94A3B8" stroke-width="1.5"/>
+
+          <text x="360" y="108" fill="#94A3B8" font-family="IBM Plex Mono" font-size="13" text-anchor="middle">&lt;--- Knowledge Base (guides all modules) ---&gt;</text>
+        </svg>
+        <figcaption>Gonzalez &amp; Woods 10-stage DIP architecture: stages 1–6 output images; stages 7–10 extract attributes and labels.</figcaption>
+      </figure>
+      <div class="ans-label">Exam-Ready Answer</div>
+      <ol>
+        <li><span class="kw">Image Acquisition:</span> Captures physical scene via sensor and digitizes it (sampling + quantization).</li>
+        <li><span class="kw">Image Enhancement:</span> Subjective improvement of visual quality (contrast stretching, histogram equalization).</li>
+        <li><span class="kw">Image Restoration:</span> Objective recovery of degraded images using mathematical degradation models (deblurring, denoising).</li>
+        <li><span class="kw">Color Image Processing:</span> Uses color models (RGB, HSI) for enhancement and object extraction.</li>
+        <li><span class="kw">Wavelets &amp; Multiresolution:</span> Represents images at multiple resolutions for compression and pyramidal analysis.</li>
+        <li><span class="kw">Compression:</span> Reduces storage/bandwidth by removing redundancies (JPEG, Huffman).</li>
+        <li><span class="kw">Morphological Processing:</span> Extracts shape components (boundaries, skeletons) via erosion/dilation.</li>
+        <li><span class="kw">Segmentation:</span> Partitions an image into constituent objects or regions.</li>
+        <li><span class="kw">Representation &amp; Description:</span> Converts raw segmented pixels into boundary/regional feature vectors.</li>
+        <li><span class="kw">Object Recognition:</span> Assigns semantic labels to objects using extracted descriptors and the <span class="kw">Knowledge Base</span>.</li>
+      </ol>
+      <div class="hook-label">Understand &amp; Remember</div>
+      <p class="hook-text">Split into two halves: <strong>Image-In &rarr; Image-Out</strong> (Steps 1–6: Capture, Clean, Color, Compress) and <strong>Image-In &rarr; Data-Out</strong> (Steps 7–10: Shape, Segment, Describe, Recognize).</p>
+    </div>
+
+    <div class="q-block">
+      <div class="q-header">
+        <span class="q-num">Q2 (b)</span>
+        <span class="badge badge-high">HIGH</span>
+        <span class="rep-tag">Repeated 3x (2019, 2023, 2025) · Module 1</span>
+        <span class="q-marks">7.5 Marks</span>
+      </div>
+      <div class="q-prompt">Define <var>N</var><sub>4</sub>(<var>p</var>), <var>N</var><sub>D</sub>(<var>p</var>), and <var>N</var><sub>8</sub>(<var>p</var>). Given <var>V</var> = {1, 2, 3, ..., 10}, test 4-adjacency and 8-adjacency between pixels in <var>V</var> for the 4&times;4 matrix: <code>[[54,10,100,8],[81,150,2,34],[201,200,3,45],[7,70,147,56]]</code>.</div>
+      <figure>
+        <div class="fig-title">4-neighbors share edges, diagonal neighbors share corners, and 8-neighbors combine both</div>
+        <svg viewBox="0 0 720 170" width="100%" aria-label="Pixel Neighborhoods Diagram">
+          <!-- N4 -->
+          <g transform="translate(40, 15)">
+            <text x="60" y="14" fill="#7DD3FC" font-family="IBM Plex Mono" font-size="14" font-weight="600" text-anchor="middle">N4(p)</text>
+            <rect x="0" y="25" width="40" height="40" fill="#000" stroke="#22262E"/><rect x="40" y="25" width="40" height="40" fill="#1E293B" stroke="#38BDF8"/><rect x="80" y="25" width="40" height="40" fill="#000" stroke="#22262E"/>
+            <rect x="0" y="65" width="40" height="40" fill="#1E293B" stroke="#38BDF8"/><rect x="40" y="65" width="40" height="40" fill="#38BDF8" stroke="#38BDF8"/><rect x="80" y="65" width="40" height="40" fill="#1E293B" stroke="#38BDF8"/>
+            <rect x="0" y="105" width="40" height="40" fill="#000" stroke="#22262E"/><rect x="40" y="105" width="40" height="40" fill="#1E293B" stroke="#38BDF8"/><rect x="80" y="105" width="40" height="40" fill="#000" stroke="#22262E"/>
+            <text x="60" y="90" fill="#000" font-family="IBM Plex Mono" font-size="14" font-weight="700" text-anchor="middle">p</text>
+          </g>
+          <!-- ND -->
+          <g transform="translate(290, 15)">
+            <text x="60" y="14" fill="#C4B5FD" font-family="IBM Plex Mono" font-size="14" font-weight="600" text-anchor="middle">ND(p)</text>
+            <rect x="0" y="25" width="40" height="40" fill="#1E1B4B" stroke="#A78BFA"/><rect x="40" y="25" width="40" height="40" fill="#000" stroke="#22262E"/><rect x="80" y="25" width="40" height="40" fill="#1E1B4B" stroke="#A78BFA"/>
+            <rect x="0" y="65" width="40" height="40" fill="#000" stroke="#22262E"/><rect x="40" y="65" width="40" height="40" fill="#A78BFA" stroke="#A78BFA"/><rect x="80" y="65" width="40" height="40" fill="#000" stroke="#22262E"/>
+            <rect x="0" y="105" width="40" height="40" fill="#1E1B4B" stroke="#A78BFA"/><rect x="40" y="105" width="40" height="40" fill="#000" stroke="#22262E"/><rect x="80" y="105" width="40" height="40" fill="#1E1B4B" stroke="#A78BFA"/>
+            <text x="60" y="90" fill="#000" font-family="IBM Plex Mono" font-size="14" font-weight="700" text-anchor="middle">p</text>
+          </g>
+          <!-- N8 -->
+          <g transform="translate(540, 15)">
+            <text x="60" y="14" fill="#34D399" font-family="IBM Plex Mono" font-size="14" font-weight="600" text-anchor="middle">N8(p)</text>
+            <rect x="0" y="25" width="40" height="40" fill="#064E3B" stroke="#34D399"/><rect x="40" y="25" width="40" height="40" fill="#064E3B" stroke="#34D399"/><rect x="80" y="25" width="40" height="40" fill="#064E3B" stroke="#34D399"/>
+            <rect x="0" y="65" width="40" height="40" fill="#064E3B" stroke="#34D399"/><rect x="40" y="65" width="40" height="40" fill="#34D399" stroke="#34D399"/><rect x="80" y="65" width="40" height="40" fill="#064E3B" stroke="#34D399"/>
+            <rect x="0" y="105" width="40" height="40" fill="#064E3B" stroke="#34D399"/><rect x="40" y="105" width="40" height="40" fill="#064E3B" stroke="#34D399"/><rect x="80" y="105" width="40" height="40" fill="#064E3B" stroke="#34D399"/>
+            <text x="60" y="90" fill="#000" font-family="IBM Plex Mono" font-size="14" font-weight="700" text-anchor="middle">p</text>
+          </g>
+        </svg>
+        <figcaption>Pixel neighborhoods around p(x, y): N4 = 4 horizontal/vertical, ND = 4 diagonal, N8 = N4 &cup; ND.</figcaption>
+      </figure>
+      <div class="ans-label">Exam-Ready Answer</div>
+      <ul>
+        <li><span class="kw"><var>N</var><sub>4</sub>(<var>p</var>):</span> (<var>x</var>+1,<var>y</var>), (<var>x</var>&minus;1,<var>y</var>), (<var>x</var>,<var>y</var>+1), (<var>x</var>,<var>y</var>&minus;1).</li>
+        <li><span class="kw"><var>N</var><sub>D</sub>(<var>p</var>):</span> (<var>x</var>+1,<var>y</var>+1), (<var>x</var>+1,<var>y</var>&minus;1), (<var>x</var>&minus;1,<var>y</var>+1), (<var>x</var>&minus;1,<var>y</var>&minus;1).</li>
+        <li><span class="kw"><var>N</var><sub>8</sub>(<var>p</var>):</span> <var>N</var><sub>4</sub>(<var>p</var>) &cup; <var>N</var><sub>D</sub>(<var>p</var>) (all 8 surrounding pixels).</li>
+        <li><span class="kw">Matrix Solution (1-based indexing):</span> Pixels in <var>V</var> are <code>10</code> at (1,2), <code>8</code> at (1,4), <code>2</code> at (2,3), <code>3</code> at (3,3), and <code>7</code> at (4,1).
+          <ul>
+            <li><strong>4-Adjacency:</strong> Only <code>2</code> at (2,3) and <code>3</code> at (3,3) are 4-adjacent. <code>10</code> at (1,2) and <code>2</code> at (2,3) are diagonal, so they are <strong>not 4-adjacent</strong>.</li>
+            <li><strong>8-Adjacency:</strong> Since <code>2</code> &isin; <var>N</var><sub>8</sub>(<code>10</code>) and <code>2</code> &isin; <var>N</var><sub>8</sub>(<code>8</code>), the chain <code>10 &harr; 2 &harr; 3</code> and <code>8 &harr; 2</code> are <strong>8-adjacent</strong>.</li>
+          </ul>
+        </li>
+      </ul>
+      <div class="hook-label">Understand &amp; Remember</div>
+      <p class="hook-text"><strong>4-adjacency</strong> = Rook moves (up/down/left/right only). <strong>8-adjacency</strong> = King moves (diagonals allowed). Both pixels must also belong to the allowed intensity set <var>V</var>.</p>
+    </div>
+
+    <!-- Q3 -->
+    <div class="q-block">
+      <div class="q-header">
+        <span class="q-num">Q3 (a)</span>
+        <span class="badge badge-high">HIGH</span>
+        <span class="rep-tag">Repeated 3x (2019, 2023, 2025) · Module 2</span>
+        <span class="q-marks">10 Marks</span>
+      </div>
+      <div class="q-prompt">Derive the Histogram Equalization transformation, and apply it to a 64 &times; 64, 8-level gray image with <var>r</var><sub><var>k</var></sub> = 0 to 7 and <var>n</var><sub><var>k</var></sub> = [790, 1023, 850, 656, 329, 245, 122, 81].</div>
+      <div class="ans-label">Exam-Ready Answer</div>
+      <p><strong>Mathematical Basis:</strong> For discrete gray levels <var>r</var><sub><var>k</var></sub> &isin; [0, <var>L</var>&minus;1] in an <var>M</var> &times; <var>N</var> image, the PDF is <var>p</var><sub><var>r</var></sub>(<var>r</var><sub><var>k</var></sub>) = <var>n</var><sub><var>k</var></sub> / (<var>MN</var>), and the CDF mapping is:</p>
+      <div class="eq-block">s_k = T(r_k) = (L - 1) * sum_{j=0}^{k} (n_j / MN),  where L - 1 = 7 and MN = 4096</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="num">r_k</th>
+              <th class="num">n_k</th>
+              <th class="num">PDF (n_k / 4096)</th>
+              <th class="num">CDF (sum)</th>
+              <th class="num">7 &times; CDF</th>
+              <th class="num">Rounded s_k</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="num">0</td><td class="num">790</td><td class="num">0.193</td><td class="num">0.193</td><td class="num">1.35</td><td class="num">1</td></tr>
+            <tr><td class="num">1</td><td class="num">1023</td><td class="num">0.250</td><td class="num">0.443</td><td class="num">3.10</td><td class="num">3</td></tr>
+            <tr><td class="num">2</td><td class="num">850</td><td class="num">0.208</td><td class="num">0.650</td><td class="num">4.55</td><td class="num">5</td></tr>
+            <tr><td class="num">3</td><td class="num">656</td><td class="num">0.160</td><td class="num">0.810</td><td class="num">5.67</td><td class="num">6</td></tr>
+            <tr><td class="num">4</td><td class="num">329</td><td class="num">0.080</td><td class="num">0.891</td><td class="num">6.23</td><td class="num">6</td></tr>
+            <tr><td class="num">5</td><td class="num">245</td><td class="num">0.060</td><td class="num">0.950</td><td class="num">6.65</td><td class="num">7</td></tr>
+            <tr><td class="num">6</td><td class="num">122</td><td class="num">0.030</td><td class="num">0.980</td><td class="num">6.86</td><td class="num">7</td></tr>
+            <tr><td class="num">7</td><td class="num">81</td><td class="num">0.020</td><td class="num">1.000</td><td class="num">7.00</td><td class="num">7</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Equalized Counts:</strong> <var>s</var>=1 &rarr; 790, <var>s</var>=3 &rarr; 1023, <var>s</var>=5 &rarr; 850, <var>s</var>=6 &rarr; (656+329) = 985, <var>s</var>=7 &rarr; (245+122+81) = 448.</p>
+      <div class="hook-label">Understand &amp; Remember</div>
+      <p class="hook-text">4-step table every time: <strong>PDF</strong> (<var>n</var><sub><var>k</var></sub> / <var>MN</var>) &rarr; <strong>CDF</strong> (running sum) &rarr; <strong>Scale</strong> (&times; (<var>L</var>&minus;1)) &rarr; <strong>Round</strong> to nearest integer.</p>
+    </div>
+
+    <div class="q-block">
+      <div class="q-header">
+        <span class="q-num">Q3 (b)</span>
+        <span class="badge badge-med">MEDIUM</span>
+        <span class="rep-tag">Repeated 2x (2023, 2025) · Module 2</span>
+        <span class="q-marks">5 Marks</span>
+      </div>
+      <div class="q-prompt">Apply a 3 &times; 3 average filter and a 3 &times; 3 median filter to the center pixel of the patch: <code>[[10, 12, 11], [14, 255, 13], [12, 15, 14]]</code>. Compare their outputs.</div>
+      <div class="ans-label">Exam-Ready Answer</div>
+      <ul>
+        <li><span class="kw">Average Filter:</span> (10+12+11+14+255+13+12+15+14) / 9 = 356 / 9 &approx; <strong>39.6 &rarr; 40</strong>. (The impulse spike <code>255</code> pulls the neighbor average way up, leaving a smudge.)</li>
+        <li><span class="kw">Median Filter:</span> Sort all 9 values: <code>[10, 11, 12, 12, 13, 14, 14, 15, 255]</code>. The 5th (middle) value is <strong>13</strong>. (The salt-noise spike <code>255</code> is completely removed without blurring.)</li>
+      </ul>
+      <div class="hook-label">Understand &amp; Remember</div>
+      <p class="hook-text">Sort &rarr; Pick index 5 (for 3&times;3). Median wins on impulse noise because <code>255</code> is pushed to the far right of the sorted list.</p>
+    </div>
+
+    <!-- Q4 -->
+    <div class="q-block">
+      <div class="q-header">
+        <span class="q-num">Q4 (a)</span>
+        <span class="badge badge-med">MEDIUM</span>
+        <span class="rep-tag">Repeated 2x (2019, 2025) · Module 2</span>
+        <span class="q-marks">7.5 Marks</span>
+      </div>
+      <div class="q-prompt">Explain the Fast Fourier Transform (FFT) and its computational advantage over the direct 2D DFT. State the steps of frequency-domain filtering.</div>
+      <div class="ans-label">Exam-Ready Answer</div>
+      <ul>
+        <li><span class="kw">FFT Advantage:</span> Direct 1D DFT of size <var>N</var> requires <var>N</var><sup>2</sup> complex multiplications; FFT uses a divide-and-conquer butterfly decomposition (exploiting periodicity &amp; symmetry) to reduce 1D complexity to <var>O</var>(<var>N</var> log<sub>2</sub> <var>N</var>) and 2D complexity from <var>O</var>(<var>N</var><sup>4</sup>) to <var>O</var>(<var>N</var><sup>2</sup> log<sub>2</sub> <var>N</var>).</li>
+        <li><span class="kw">Frequency-Domain Filtering Steps:</span> (1) Pad image to <var>P</var> &times; <var>Q</var>, (2) Multiply by (&minus;1)<sup><var>x</var>+<var>y</var></sup> to center the spectrum, (3) Compute 2D DFT <var>F</var>(<var>u</var>,<var>v</var>), (4) Multiply by filter transfer function <var>G</var>(<var>u</var>,<var>v</var>) = <var>H</var>(<var>u</var>,<var>v</var>)<var>F</var>(<var>u</var>,<var>v</var>), (5) Compute Inverse DFT and take real part, (6) Multiply by (&minus;1)<sup><var>x</var>+<var>y</var></sup> and crop.</li>
+      </ul>
+      <div class="hook-label">Understand &amp; Remember</div>
+      <p class="hook-text">Spatial convolution becomes simple <strong>element-wise multiplication</strong> in frequency (<var>G</var> = <var>H</var> &middot; <var>F</var>). Remember <strong>Pad &rarr; Center &rarr; DFT &rarr; Multiply &rarr; IDFT &rarr; Uncenter</strong>.</p>
+    </div>
+
+    <div class="q-block">
+      <div class="q-header">
+        <span class="q-num">Q4 (b)</span>
+        <span class="badge badge-high">HIGH</span>
+        <span class="rep-tag">Repeated 3x (2019, 2023, 2024) · Module 2</span>
+        <span class="q-marks">7.5 Marks</span>
+      </div>
+      <div class="q-prompt">Compare Ideal, Butterworth, and Gaussian Low-Pass Filters (LPF) in the frequency domain with transfer functions and response curves.</div>
+      <figure>
+        <div class="fig-title">Butterworth and Gaussian LPFs eliminate the sharp ringing artifacts caused by the Ideal LPF</div>
+        <svg viewBox="0 0 720 230" width="100%" aria-label="LPF Transfer Curves">
+          <line x1="80" y1="190" x2="660" y2="190" stroke="#94A3B8" stroke-width="1.5"/>
+          <line x1="80" y1="25" x2="80" y2="190" stroke="#94A3B8" stroke-width="1.5"/>
+          <text x="65" y="38" fill="#94A3B8" font-family="IBM Plex Mono" font-size="13" text-anchor="end">1.0</text>
+          <text x="65" y="112" fill="#94A3B8" font-family="IBM Plex Mono" font-size="13" text-anchor="end">0.5</text>
+          <text x="65" y="194" fill="#94A3B8" font-family="IBM Plex Mono" font-size="13" text-anchor="end">0.0</text>
+          <text x="320" y="212" fill="#94A3B8" font-family="IBM Plex Mono" font-size="13" text-anchor="middle">Cutoff D0</text>
+          <text x="620" y="212" fill="#94A3B8" font-family="IBM Plex Mono" font-size="13" text-anchor="middle">D(u,v)</text>
+          <line x1="320" y1="30" x2="320" y2="190" stroke="#22262E" stroke-dasharray="4 4"/>
+
+          <!-- Ideal -->
+          <polyline points="80,35 320,35 320,190 620,190" fill="none" stroke="#F87171" stroke-width="2.5"/>
+          <text x="200" y="25" fill="#F87171" font-family="Plus Jakarta Sans" font-size="13" font-weight="600" text-anchor="middle">Ideal LPF (sharp step &rarr; ringing)</text>
+
+          <!-- Butterworth -->
+          <path d="M 80 35 C 220 35, 280 50, 320 112 C 360 170, 420 185, 620 188" fill="none" stroke="#38BDF8" stroke-width="2.5"/>
+          <text x="450" y="75" fill="#7DD3FC" font-family="Plus Jakarta Sans" font-size="13" font-weight="600">Butterworth (order n controls slope)</text>
+
+          <!-- Gaussian -->
+          <path d="M 80 35 C 180 40, 250 75, 320 92 C 400 115, 480 175, 620 189" fill="none" stroke="#34D399" stroke-width="2.5"/>
+          <text x="450" y="135" fill="#34D399" font-family="Plus Jakarta Sans" font-size="13" font-weight="600">Gaussian (smooth, zero ringing)</text>
+        </svg>
+        <figcaption>Transfer function H(u,v) vs. radial distance D(u,v) from the centered spectrum origin.</figcaption>
+      </figure>
+      <div class="ans-label">Exam-Ready Answer</div>
+      <ul>
+        <li><span class="kw">Ideal LPF:</span> <var>H</var>(<var>u</var>,<var>v</var>) = 1 if <var>D</var>(<var>u</var>,<var>v</var>) &le; <var>D</var><sub>0</sub>, else 0. Sharp cutoff causes severe <span class="kw">ringing</span> (sinc ripples in spatial domain).</li>
+        <li><span class="kw">Butterworth LPF (order <var>n</var>):</span> <var>H</var>(<var>u</var>,<var>v</var>) = 1 / (1 + [<var>D</var>(<var>u</var>,<var>v</var>) / <var>D</var><sub>0</sub>]<sup>2<var>n</var></sup>). Smooth transition; <var>n</var>=1 has no ringing, higher <var>n</var> approaches Ideal.</li>
+        <li><span class="kw">Gaussian LPF:</span> <var>H</var>(<var>u</var>,<var>v</var>) = exp(&minus;<var>D</var><sup>2</sup>(<var>u</var>,<var>v</var>) / (2<var>D</var><sub>0</sub><sup>2</sup>)). Smooth bell curve; inverse Fourier transform of a Gaussian is also Gaussian &rarr; <strong>zero ringing</strong>.</li>
+        <li><span class="kw">High-Pass Versions:</span> Simply <var>H</var><sub>HP</sub>(<var>u</var>,<var>v</var>) = 1 &minus; <var>H</var><sub>LP</sub>(<var>u</var>,<var>v</var>) for sharpening edges.</li>
+      </ul>
+      <div class="hook-label">Understand &amp; Remember</div>
+      <p class="hook-text"><strong>I</strong>deal = <strong>I</strong>nstant cliff (rings); <strong>B</strong>utterworth = <strong>B</strong>ridge with knob <var>n</var>; <strong>G</strong>aussian = <strong>G</strong>entle bell (never rings).</p>
+    </div>
+
+    <!-- Q5 -->
+    <div class="q-block">
+      <div class="q-header">
+        <span class="q-num">Q5 (a)</span>
+        <span class="badge badge-high">HIGH</span>
+        <span class="rep-tag">Repeated 3x (2019, 2023, 2025) · Module 3</span>
+        <span class="q-marks">10 Marks</span>
+      </div>
+      <div class="q-prompt">Explain the RGB, YUV, and HSI color models. Derive the conversion formulas from RGB to HSI.</div>
+      <div class="ans-label">Exam-Ready Answer</div>
+      <ul>
+        <li><span class="kw">RGB Model:</span> Additive hardware-oriented model (Red, Green, Blue) forming a unit cube [0,1]<sup>3</sup>; used in monitors/cameras.</li>
+        <li><span class="kw">YUV Model:</span> Separates luminance (<var>Y</var> = 0.299<var>R</var> + 0.587<var>G</var> + 0.114<var>B</var>) from chrominance (<var>U</var>, <var>V</var>); used in video broadcast/JPEG compression.</li>
+        <li><span class="kw">HSI Model:</span> Human-perception model decoupling Intensity (<var>I</var>) from Hue (<var>H</var>) and Saturation (<var>S</var>).</li>
+      </ul>
+      <div class="eq-block">
+        I = (R + G + B) / 3<br>
+        S = 1 - [ 3 / (R + G + B) ] * min(R, G, B)<br>
+        theta = arccos( [ 0.5 * ((R - G) + (R - B)) ] / sqrt((R - G)^2 + (R - B)(G - B)) )<br>
+        H = theta if B &lt;= G, else (360 - theta)
+      </div>
+      <div class="hook-label">Understand &amp; Remember</div>
+      <p class="hook-text"><strong>I</strong> is the simple average of R, G, B. <strong>S</strong> drops toward 0 when min(<var>R</var>,<var>G</var>,<var>B</var>) is close to the average (gray). <strong>H</strong> is the angle &theta; around the color wheel (flipped if <var>B</var> &gt; <var>G</var>).</p>
+    </div>
+
+    <div class="q-block">
+      <div class="q-header">
+        <span class="q-num">Q5 (b)</span>
+        <span class="badge badge-low">LOW</span>
+        <span class="rep-tag">Syllabus Core · Module 3</span>
+        <span class="q-marks">5 Marks</span>
+      </div>
+      <div class="q-prompt">Explain color complements, color slicing, and how color image smoothing &amp; sharpening are performed.</div>
+      <div class="ans-label">Exam-Ready Answer</div>
+      <ul>
+        <li><span class="kw">Color Complements:</span> Opposite colors on the color wheel; in RGB, <var>s</var><sub><var>i</var></sub> = 1 &minus; <var>r</var><sub><var>i</var></sub> (e.g., Red &harr; Cyan) to enhance dark regions.</li>
+        <li><span class="kw">Color Slicing:</span> Highlights a specific range of colors (e.g., inside a sphere of radius <var>R</var><sub>0</sub> around prototype color <var>a</var>) while setting background to neutral gray.</li>
+        <li><span class="kw">Color Smoothing &amp; Sharpening:</span> Can be applied per-channel on (<var>R</var>, <var>G</var>, <var>B</var>) independently, or more cleanly by filtering <strong>only the Intensity (<var>I</var>) channel</strong> in HSI so hue/color is never distorted.</li>
+      </ul>
+      <div class="hook-label">Understand &amp; Remember</div>
+      <p class="hook-text">For smoothing/sharpening without weird color shifts, convert <strong>RGB &rarr; filter <var>I</var> only in HSI &rarr; RGB</strong>.</p>
+    </div>
+
+    <!-- Q6 -->
+    <div class="q-block">
+      <div class="q-header">
+        <span class="q-num">Q6 (a)</span>
+        <span class="badge badge-high">HIGH</span>
+        <span class="rep-tag">Repeated 4x (2019, 2023, 2024, 2025) · Module 4</span>
+        <span class="q-marks">7.5 Marks</span>
+      </div>
+      <div class="q-prompt">Compare first-order (Sobel, Prewitt) and second-order (Laplacian, LoG) edge detectors, and explain the Hough Transform for edge linking.</div>
+      <figure>
+        <div class="fig-title">First-order derivatives peak at edges; second-order derivatives cross zero at the exact edge center</div>
+        <svg viewBox="0 0 720 180" width="100%" aria-label="1st vs 2nd Order Edge Derivatives">
+          <!-- Step Edge -->
+          <text x="115" y="22" fill="#F8FAFC" font-family="Plus Jakarta Sans" font-size="13" font-weight="600" text-anchor="middle">Intensity Ramp</text>
+          <polyline points="30,130 85,130 145,50 200,50" fill="none" stroke="#94A3B8" stroke-width="2.5"/>
+
+          <!-- 1st Deriv -->
+          <text x="360" y="22" fill="#7DD3FC" font-family="Plus Jakarta Sans" font-size="13" font-weight="600" text-anchor="middle">1st Derivative (Sobel/Prewitt)</text>
+          <line x1="250" y1="130" x2="470" y2="130" stroke="#22262E" stroke-width="1"/>
+          <polyline points="260,130 320,130 360,55 400,130 460,130" fill="none" stroke="#38BDF8" stroke-width="2.5"/>
+          <text x="360" y="152" fill="#94A3B8" font-family="IBM Plex Mono" font-size="12" text-anchor="middle">Thick peak (max gradient)</text>
+
+          <!-- 2nd Deriv -->
+          <text x="600" y="22" fill="#C4B5FD" font-family="Plus Jakarta Sans" font-size="13" font-weight="600" text-anchor="middle">2nd Derivative (Laplacian)</text>
+          <line x1="495" y1="95" x2="705" y2="95" stroke="#22262E" stroke-width="1"/>
+          <polyline points="505,95 555,95 575,50 600,95 625,140 645,95 695,95" fill="none" stroke="#A78BFA" stroke-width="2.5"/>
+          <circle cx="600" cy="95" r="4" fill="#34D399"/>
+          <text x="600" y="160" fill="#34D399" font-family="IBM Plex Mono" font-size="12" text-anchor="middle">Zero-crossing = exact edge</text>
+        </svg>
+        <figcaption>Comparison of 1st-order gradient magnitude vs. 2nd-order Laplacian zero-crossing across a ramp edge.</figcaption>
+      </figure>
+      <div class="ans-label">Exam-Ready Answer</div>
+      <ul>
+        <li><span class="kw">1st-Order (Prewitt/Sobel):</span> Uses gradient &nabla;<var>f</var> = [<var>G</var><sub>x</sub>, <var>G</var><sub>y</sub>]<sup>T</sup>; produces thick edges; Sobel gives center weight 2 (better noise smoothing).</li>
+        <li><span class="kw">2nd-Order (Laplacian / LoG):</span> Uses &nabla;<sup>2</sup><var>f</var> = &part;<sup>2</sup><var>f</var>/&part;<var>x</var><sup>2</sup> + &part;<sup>2</sup><var>f</var>/&part;<var>y</var><sup>2</sup>; detects fine detail via zero-crossings but is highly noise-sensitive—hence smoothed first with a Gaussian (<span class="kw">LoG</span>).</li>
+        <li><span class="kw">Hough Transform:</span> Maps collinear edge points (<var>x</var><sub><var>i</var></sub>, <var>y</var><sub><var>i</var></sub>) into polar parameter space &rho; = <var>x</var><sub><var>i</var></sub> cos&theta; + <var>y</var><sub><var>i</var></sub> sin&theta;. Peaks in accumulator cells (&rho;, &theta;) link broken edge segments into global lines.</li>
+      </ul>
+      <div class="hook-label">Understand &amp; Remember</div>
+      <p class="hook-text"><strong>1st-order</strong> = thick peak; <strong>2nd-order</strong> = zero-crossing (like a heartbeat spike). <strong>Hough</strong> turns points into intersecting sine waves—where waves cross, a line exists.</p>
+    </div>
+
+    <div class="q-block">
+      <div class="q-header">
+        <span class="q-num">Q6 (b)</span>
+        <span class="badge badge-high">HIGH</span>
+        <span class="rep-tag">Repeated 3x (2019, 2023, 2025) · Module 4</span>
+        <span class="q-marks">7.5 Marks</span>
+      </div>
+      <div class="q-prompt">Explain Otsu's Global Thresholding algorithm and state when Adaptive Thresholding is required.</div>
+      <div class="ans-label">Exam-Ready Answer</div>
+      <ul>
+        <li><span class="kw">Otsu's Method:</span> Automatically selects an optimal global threshold <var>k</var>* that maximizes the <span class="kw">between-class variance</span> &sigma;<sub>B</sub><sup>2</sup>(<var>k</var>) = <var>P</var><sub>1</sub>(<var>k</var>)<var>P</var><sub>2</sub>(<var>k</var>)[<var>m</var><sub>1</sub>(<var>k</var>) &minus; <var>m</var><sub>2</sub>(<var>k</var>)]<sup>2</sup> (equivalently minimizing within-class variance) using only the image histogram.</li>
+        <li><span class="kw">When Adaptive Thresholding is Needed:</span> Global Otsu fails under <span class="kw">non-uniform illumination</span> (shadows, gradients). Adaptive thresholding computes a local threshold <var>T</var>(<var>x</var>,<var>y</var>) = <var>m</var><sub><var>xy</var></sub> &minus; <var>C</var> over each pixel's local neighborhood.</li>
+      </ul>
+      <div class="hook-label">Understand &amp; Remember</div>
+      <p class="hook-text">Otsu finds the threshold that pushes the two histogram peaks <strong>farthest apart</strong> (max between-class variance). Use <strong>Adaptive</strong> when one side of a page is in shadow.</p>
+    </div>
+
+    <!-- Q7 -->
+    <div class="q-block">
+      <div class="q-header">
+        <span class="q-num">Q7 (a)</span>
+        <span class="badge badge-high">HIGH</span>
+        <span class="rep-tag">Repeated 3x (2019, 2023, 2025) · Module 5</span>
+        <span class="q-marks">7.5 Marks</span>
+      </div>
+      <div class="q-prompt">Compute the Huffman codes, Entropy <var>H</var>, Average Length <var>L</var><sub>avg</sub>, and Efficiency for the symbol probabilities: <var>A</var>=0.4, <var>B</var>=0.25, <var>C</var>=0.2, <var>D</var>=0.1, <var>E</var>=0.05.</div>
+      <figure>
+        <div class="fig-title">Merging the two lowest-probability nodes bottom-up yields a prefix-free Huffman tree</div>
+        <svg viewBox="0 0 720 190" width="100%" aria-label="Huffman Tree Diagram">
+          <!-- Root -->
+          <circle cx="360" cy="24" r="16" fill="#0A0C10" stroke="#38BDF8" stroke-width="1.5"/>
+          <text x="360" y="29" fill="#F8FAFC" font-family="IBM Plex Mono" font-size="12" text-anchor="middle">1.0</text>
+          <!-- Branches -->
+          <line x1="346" y1="34" x2="210" y2="75" stroke="#94A3B8" stroke-width="1.5"/>
+          <text x="265" y="50" fill="#7DD3FC" font-family="IBM Plex Mono" font-size="13">0</text>
+          <line x1="374" y1="34" x2="500" y2="75" stroke="#94A3B8" stroke-width="1.5"/>
+          <text x="450" y="50" fill="#7DD3FC" font-family="IBM Plex Mono" font-size="13">1</text>
+
+          <!-- Left: A(0.4) -->
+          <rect x="170" y="75" width="80" height="30" rx="4" fill="#064E3B" stroke="#34D399"/>
+          <text x="210" y="95" fill="#F8FAFC" font-family="IBM Plex Mono" font-size="13" text-anchor="middle">A (0.4)</text>
+
+          <!-- Right: 0.6 -->
+          <circle cx="500" cy="90" r="16" fill="#0A0C10" stroke="#38BDF8" stroke-width="1.5"/>
+          <text x="500" y="95" fill="#F8FAFC" font-family="IBM Plex Mono" font-size="12" text-anchor="middle">0.6</text>
+
+          <line x1="486" y1="100" x2="390" y2="135" stroke="#94A3B8" stroke-width="1.5"/>
+          <text x="425" y="114" fill="#7DD3FC" font-family="IBM Plex Mono" font-size="13">0</text>
+          <line x1="514" y1="100" x2="590" y2="135" stroke="#94A3B8" stroke-width="1.5"/>
+          <text x="565" y="114" fill="#7DD3FC" font-family="IBM Plex Mono" font-size="13">1</text>
+
+          <!-- B(0.25) -->
+          <rect x="345" y="135" width="90" height="30" rx="4" fill="#064E3B" stroke="#34D399"/>
+          <text x="390" y="155" fill="#F8FAFC" font-family="IBM Plex Mono" font-size="13" text-anchor="middle">B (0.25)</text>
+
+          <!-- 0.35 -> C(0.2) & (D+E=0.15) -->
+          <circle cx="590" cy="148" r="15" fill="#0A0C10" stroke="#A78BFA" stroke-width="1.5"/>
+          <text x="590" y="153" fill="#F8FAFC" font-family="IBM Plex Mono" font-size="12" text-anchor="middle">.35</text>
+          <text x="615" y="153" fill="#C4B5FD" font-family="IBM Plex Mono" font-size="12">C:110, D:1110, E:1111</text>
+        </svg>
+        <figcaption>Huffman tree assigning shorter codes to higher-probability symbols (A=0, B=10, C=110, D=1110, E=1111).</figcaption>
+      </figure>
+      <div class="ans-label">Exam-Ready Answer</div>
+      <ul>
+        <li><span class="kw">Codes:</span> <code>A = 0</code> (1 bit), <code>B = 10</code> (2 bits), <code>C = 110</code> (3 bits), <code>D = 1110</code> (4 bits), <code>E = 1111</code> (4 bits).</li>
+        <li><span class="kw">Average Length (<var>L</var><sub>avg</sub>):</span> (0.4&times;1) + (0.25&times;2) + (0.2&times;3) + (0.1&times;4) + (0.05&times;4) = <strong>2.10 bits/symbol</strong>.</li>
+        <li><span class="kw">Entropy (<var>H</var>):</span> &minus;&Sigma; <var>p</var><sub><var>i</var></sub> log<sub>2</sub> <var>p</var><sub><var>i</var></sub> &approx; <strong>2.04 bits/symbol</strong>.</li>
+        <li><span class="kw">Efficiency (&eta;):</span> (<var>H</var> / <var>L</var><sub>avg</sub>) &times; 100 = (2.04 / 2.10) &times; 100 &approx; <strong>97.1%</strong>.</li>
+      </ul>
+      <div class="hook-label">Understand &amp; Remember</div>
+      <p class="hook-text">Always sort descending, <strong>merge the bottom two</strong>, label left <code>0</code> / right <code>1</code>, and check <var>H</var> &le; <var>L</var><sub>avg</sub> (efficiency can never exceed 100%).</p>
+    </div>
+
+    <div class="q-block">
+      <div class="q-header">
+        <span class="q-num">Q7 (b)</span>
+        <span class="badge badge-high">HIGH</span>
+        <span class="rep-tag">Repeated 3x (2019, 2024, 2025) · Module 5</span>
+        <span class="q-marks">7.5 Marks</span>
+      </div>
+      <div class="q-prompt">Explain the JPEG Compression Standard with a neat block diagram, detailing the role of DCT, Quantization, and Entropy Coding.</div>
+      <figure>
+        <div class="fig-title">JPEG compresses 8&times;8 blocks by discarding high-frequency coefficients during quantization</div>
+        <svg viewBox="0 0 720 130" width="100%" aria-label="JPEG Encoder Block Diagram">
+          <rect x="20" y="35" width="110" height="48" rx="4" fill="#0A0C10" stroke="#38BDF8" stroke-width="1.5"/>
+          <text x="75" y="57" fill="#F8FAFC" font-family="Plus Jakarta Sans" font-size="13" font-weight="600" text-anchor="middle">8x8 Blocks</text>
+          <text x="75" y="73" fill="#94A3B8" font-family="IBM Plex Mono" font-size="12" text-anchor="middle">Level Shift -128</text>
+
+          <line x1="130" y1="59" x2="165" y2="59" stroke="#94A3B8" stroke-width="1.5"/>
+
+          <rect x="165" y="35" width="115" height="48" rx="4" fill="#0A0C10" stroke="#38BDF8" stroke-width="1.5"/>
+          <text x="222" y="57" fill="#F8FAFC" font-family="Plus Jakarta Sans" font-size="13" font-weight="600" text-anchor="middle">Forward DCT</text>
+          <text x="222" y="73" fill="#94A3B8" font-family="IBM Plex Mono" font-size="12" text-anchor="middle">Spatial &rarr; Freq</text>
+
+          <line x1="280" y1="59" x2="315" y2="59" stroke="#94A3B8" stroke-width="1.5"/>
+
+          <rect x="315" y="35" width="125" height="48" rx="4" fill="#0A0C10" stroke="#F87171" stroke-width="1.5"/>
+          <text x="377" y="57" fill="#F8FAFC" font-family="Plus Jakarta Sans" font-size="13" font-weight="600" text-anchor="middle">Quantizer</text>
+          <text x="377" y="73" fill="#F87171" font-family="IBM Plex Mono" font-size="12" text-anchor="middle">LOSSY STEP</text>
+
+          <line x1="440" y1="59" x2="475" y2="59" stroke="#94A3B8" stroke-width="1.5"/>
+
+          <rect x="475" y="35" width="100" height="48" rx="4" fill="#0A0C10" stroke="#A78BFA" stroke-width="1.5"/>
+          <text x="525" y="57" fill="#F8FAFC" font-family="Plus Jakarta Sans" font-size="13" font-weight="600" text-anchor="middle">Zig-Zag</text>
+          <text x="525" y="73" fill="#94A3B8" font-family="IBM Plex Mono" font-size="12" text-anchor="middle">Group Zeros</text>
+
+          <line x1="575" y1="59" x2="605" y2="59" stroke="#94A3B8" stroke-width="1.5"/>
+
+          <rect x="605" y="35" width="95" height="48" rx="4" fill="#0A0C10" stroke="#34D399" stroke-width="1.5"/>
+          <text x="652" y="57" fill="#F8FAFC" font-family="Plus Jakarta Sans" font-size="13" font-weight="600" text-anchor="middle">Entropy</text>
+          <text x="652" y="73" fill="#94A3B8" font-family="IBM Plex Mono" font-size="12" text-anchor="middle">RLE + Huffman</text>
+        </svg>
+        <figcaption>JPEG baseline encoder pipeline; the decoder reverses the steps using Inverse DCT.</figcaption>
+      </figure>
+      <div class="ans-label">Exam-Ready Answer</div>
+      <ol>
+        <li><span class="kw">8&times;8 Blocking &amp; Level Shift:</span> Subdivide image into 8 &times; 8 blocks and subtract 128 to center values around zero.</li>
+        <li><span class="kw">2D DCT:</span> Transforms spatial pixels into 1 DC coefficient (top-left, average intensity) and 63 AC frequency coefficients, packing energy into low frequencies.</li>
+        <li><span class="kw">Quantization (Lossy):</span> Divides each DCT coefficient by a perceptual quantization table <var>Q</var>(<var>u</var>,<var>v</var>) and rounds to integers—zeroing out high frequencies (removes psychovisual redundancy).</li>
+        <li><span class="kw">Zig-Zag Scan &amp; Entropy Coding:</span> Scans 2D block into a 1D vector (grouping trailing zeros together), then applies <span class="kw">DPCM</span> to DC, <span class="kw">RLE</span> to AC zeros, and <span class="kw">Huffman coding</span> to symbols.</li>
+      </ol>
+      <div class="hook-label">Understand &amp; Remember</div>
+      <p class="hook-text"><strong>Block &rarr; DCT &rarr; Quantize (Lossy!) &rarr; Zig-Zag &rarr; RLE + Huffman</strong>. Quantization is the <em>only</em> lossy step—everything else is completely reversible.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Sources</h2>
+    <ol>
+      <li><a href="https://jcboseust.ac.in/assets/files/B.Tech_AIML_Scheme_and_Syllabus_-2024.pdf" target="_blank" rel="noopener noreferrer">J.C. Bose University B.Tech CSE (AIML) Scheme &amp; Syllabus (PCC-AI-502)</a></li>
+      <li><a href="https://dspace-jcboseust.refread.com/xmlui/handle/123456789/5550" target="_blank" rel="noopener noreferrer">JCBOSEUST-IR: Digital Image Processing &amp; Analysis (ECPEL-707) — Dec 2025</a></li>
+      <li><a href="https://dspace-jcboseust.refread.com/xmlui/handle/123456789/3845" target="_blank" rel="noopener noreferrer">JCBOSEUST-IR: Digital Image Processing &amp; Analysis (ECPEL-707) — Dec 2024</a></li>
+      <li><a href="https://dspace-jcboseust.refread.com/xmlui/handle/123456789/2514" target="_blank" rel="noopener noreferrer">JCBOSEUST-IR: Digital Image Processing &amp; Analysis (ECPEL-707) — Dec 2023</a></li>
+      <li><a href="https://dspace-jcboseust.refread.com/xmlui/handle/123456789/850" target="_blank" rel="noopener noreferrer">JCBOSEUST-IR: Digital Image Processing (MECE-204) — May 2019</a></li>
+    </ol>
+  </section>
+
+</main>
+</body>
+</html>
