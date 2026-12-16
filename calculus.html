@@ -1,0 +1,1254 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BCA-23-207 Algebra &amp; Calculus — PYQ Analysis &amp; Solved Model Paper (J.C. Bose UST)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Utilitarian + Academic Study Guide · Answer-first compact hero · Matrix -> Diagrams -> Model Paper -> Sources · Space Grotesk / Inter / JetBrains Mono · Pure AMOLED Black (#000000) · 0px sharp editorial radius · 3-metric hero strip · Priority-coded badges & left-rule Q&A blocks · Inline SVG charts & decision trees */
+
+:root {
+  --paper: #000000;
+  --ink: #F5F5F7;
+  --ink2: #D1D5DB;
+  --mute: #9CA3AF;
+  --hair: #262629;
+  --accent: #34D399;
+  --accent-text: #34D399;
+  --accent-2: #A78BFA;
+  --accent-2-text: #C4B5FD;
+  --high: #FF5C77;
+  --med: #FFB020;
+  --low: #38BDF8;
+  --pad-x: clamp(20px, 8vw, 96px);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  padding: 56px var(--pad-x) 88px;
+}
+
+main {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Space Grotesk', sans-serif;
+  color: var(--ink);
+  margin: 0;
+  text-wrap: pretty;
+}
+
+h1 {
+  font-size: clamp(32px, 4.5vw, 52px);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  margin-bottom: 14px;
+}
+
+h2 {
+  font-size: clamp(24px, 3vw, 32px);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  padding-top: 18px;
+  border-top: 2px solid var(--ink);
+  margin-bottom: 18px;
+}
+
+h3 {
+  font-size: 20px;
+  line-height: 1.3;
+  margin-bottom: 10px;
+}
+
+p {
+  margin: 0 0 14px;
+  color: var(--ink2);
+  max-width: 72ch;
+}
+
+a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.deck {
+  font-size: 18px;
+  color: var(--ink2);
+  max-width: 70ch;
+  margin-bottom: 28px;
+}
+
+.sec {
+  margin-top: 64px;
+}
+
+/* Hero metrics strip */
+.hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  padding: 20px 0;
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+  margin-bottom: 12px;
+}
+
+.metric-val {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(28px, 3.6vw, 40px);
+  font-weight: 700;
+  color: var(--accent-text);
+  line-height: 1.1;
+}
+
+.metric-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--mute);
+  margin-top: 6px;
+}
+
+/* Badges & Priority Tags */
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+}
+
+.tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid var(--hair);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.tag-high {
+  color: var(--high);
+  border-color: var(--high);
+}
+
+.tag-med {
+  color: var(--med);
+  border-color: var(--med);
+}
+
+.tag-low {
+  color: var(--low);
+  border-color: var(--low);
+}
+
+.tag-meta {
+  color: var(--mute);
+  border-color: var(--hair);
+}
+
+.key-term {
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.formula-hl {
+  color: var(--accent-2-text);
+  font-weight: 600;
+}
+
+/* Tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 20px 0 28px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  text-align: left;
+}
+
+th {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+  border-bottom: 2px solid var(--ink);
+  padding: 10px 12px;
+  vertical-align: bottom;
+}
+
+td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--hair);
+  color: var(--ink2);
+  vertical-align: top;
+}
+
+td.num, th.num {
+  text-align: right;
+  font-family: 'JetBrains Mono', monospace;
+  white-space: nowrap;
+}
+
+tr.total-row td {
+  font-weight: 700;
+  color: var(--ink);
+  border-top: 1px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+}
+
+/* Figures & SVGs */
+figure {
+  margin: 28px 0 36px;
+}
+
+.fig-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+figcaption {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--mute);
+  margin-top: 8px;
+}
+
+svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+svg .bar-group:hover rect {
+  opacity: 1;
+}
+
+svg:has(.bar-group:hover) .bar-group:not(:hover) rect {
+  opacity: 0.45;
+  transition: opacity 0.15s ease;
+}
+
+/* Question & Answer Blocks (Open-canvas left-rule hierarchy, 0 card boxes) */
+.part-header {
+  margin-top: 40px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--accent);
+  color: var(--accent-text);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.qa-item {
+  padding: 22px 0 22px 18px;
+  border-left: 3px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+}
+
+.qa-item.prio-high {
+  border-left-color: var(--high);
+}
+
+.qa-item.prio-med {
+  border-left-color: var(--med);
+}
+
+.qa-item.prio-low {
+  border-left-color: var(--low);
+}
+
+.q-prompt {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 14px;
+}
+
+.ans-block {
+  margin-bottom: 14px;
+}
+
+.ans-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent-text);
+  display: block;
+  margin-bottom: 6px;
+}
+
+.trick-block {
+  padding-left: 14px;
+  border-left: 2px solid var(--accent-2);
+  color: var(--ink2);
+  font-size: 15px;
+}
+
+.trick-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent-2-text);
+  display: block;
+  margin-bottom: 4px;
+}
+
+/* Clean CSS Math Rendering */
+.eq {
+  display: block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  color: var(--ink);
+  margin: 8px 0;
+  padding: 6px 0 6px 12px;
+  border-left: 1px solid var(--hair);
+  overflow-x: auto;
+}
+
+.frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 3px;
+  font-size: 0.9em;
+  line-height: 1.15;
+}
+
+.frac > span:first-child {
+  border-bottom: 1px solid var(--ink);
+  padding: 0 4px 2px;
+}
+
+.frac > span:last-child {
+  padding: 2px 4px 0;
+}
+
+.mat {
+  display: inline-grid;
+  gap: 4px 12px;
+  padding: 4px 10px;
+  border-left: 2px solid var(--ink);
+  border-right: 2px solid var(--ink);
+  vertical-align: middle;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  text-align: center;
+  margin: 4px 4px;
+}
+
+.mat-2 { grid-template-columns: repeat(2, auto); }
+.mat-3 { grid-template-columns: repeat(3, auto); }
+.mat-4 { grid-template-columns: repeat(4, auto); }
+
+.step-list {
+  margin: 6px 0 10px 18px;
+  padding: 0;
+  color: var(--ink2);
+}
+
+.step-list li {
+  margin-bottom: 6px;
+}
+
+.sources-list {
+  padding-left: 20px;
+  color: var(--ink2);
+}
+
+.sources-list li {
+  margin-bottom: 8px;
+}
+
+@media screen and (max-width: 700px) {
+  .hero-metrics {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .qa-item {
+    padding-left: 12px;
+  }
+}
+
+@media print {
+  @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
+  :root { --pad-x: 4mm; }
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+  *:not(.img-wrap) { overflow: visible !important; }
+  * { white-space: normal !important; }
+  section, .sec, .sec-s { margin-top: 32px !important; }
+  table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 12px; }
+  thead { display: table-header-group; }
+  tfoot { display: table-row-group; }
+  th, td { overflow-wrap: break-word; padding: 6px 8px !important; }
+  img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
+  pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
+  tr, li, dt, dd, img, svg, figure, blockquote, pre, article, section > div > div, section > div:has(> h2:last-child, > h3:last-child) { break-inside: avoid; }
+  h1, h2, h3, h4, h5, h6, dt, :first-child:has(+ h2, + h3, + h4) { break-after: avoid; break-inside: avoid; }
+  p { orphans: 3; widows: 3; }
+  main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
+}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <h1>BCA-23-207 Algebra &amp; Calculus: PYQ Weightage &amp; Solved Model Paper</h1>
+  <p class="deck">Complete syllabus-to-PYQ analysis of J.C. Bose University (YMCA) Dec 2024 and Dec 2025 papers (also coded MTU-209-V), paired with a full 75-mark solved model paper, repeat counts, and fast-recall memory tricks.</p>
+
+  <div class="hero-metrics">
+    <div>
+      <div class="metric-val">25.5% &ndash; 26.4%</div>
+      <div class="metric-label">Weightage Share: Matrices &amp; Series</div>
+    </div>
+    <div>
+      <div class="metric-val">210 Marks</div>
+      <div class="metric-label">Total Offered Across Dec 2024 &amp; Dec 2025</div>
+    </div>
+    <div>
+      <div class="metric-val">16 Solved Qs</div>
+      <div class="metric-label">Part A (10 &times; 1.5M) + Part B (6 &times; 15M)</div>
+    </div>
+  </div>
+</header>
+
+<section class="sec">
+  <h2>Syllabus-to-PYQ Frequency &amp; Weightage Matrix</h2>
+  <p>J.C. Bose University sets <span class="key-term">105 marks</span> per paper (15 marks compulsory in Part A + 90 marks across 6 questions in Part B, attempt any 4 for 60 marks). Across both official papers, every unit averages roughly one-quarter of the paper, with <span class="key-term">Unit IV (Sequences &amp; Series)</span> and <span class="key-term">Unit I (Matrices)</span> carrying the highest repeat predictability.</p>
+
+  <figure>
+    <div class="fig-title">Unit-wise marks stayed balanced at 23% to 26.4%, with Series surging in Dec 2025</div>
+    <svg viewBox="0 0 700 290" width="100%" role="img" aria-label="Unit-wise marks comparison between Dec 2024 and Dec 2025">
+      <g font-family="JetBrains Mono, monospace" font-size="13" fill="#9CA3AF">
+        <line x1="210" y1="20" x2="210" y2="235" stroke="#262629" stroke-width="1"/>
+        <line x1="330" y1="20" x2="330" y2="235" stroke="#262629" stroke-width="1"/>
+        <line x1="450" y1="20" x2="450" y2="235" stroke="#262629" stroke-width="1"/>
+        <line x1="570" y1="20" x2="570" y2="235" stroke="#262629" stroke-width="1"/>
+        <text x="210" y="255" text-anchor="middle">0</text>
+        <text x="330" y="255" text-anchor="middle">20</text>
+        <text x="450" y="255" text-anchor="middle">40</text>
+        <text x="570" y="255" text-anchor="middle">60 Marks</text>
+      </g>
+      <!-- Legend -->
+      <rect x="210" y="2" width="12" height="12" fill="#34D399"/>
+      <text x="228" y="13" font-family="JetBrains Mono, monospace" font-size="13" fill="#D1D5DB">Dec 2024</text>
+      <rect x="330" y="2" width="12" height="12" fill="#A78BFA"/>
+      <text x="348" y="13" font-family="JetBrains Mono, monospace" font-size="13" fill="#D1D5DB">Dec 2025</text>
+
+      <!-- Unit I: 27.5 + 26 = 53.5 (scale: 1 mark = 6px) -->
+      <g class="bar-group">
+        <title>Unit I Matrices: Dec 2024 = 27.5M, Dec 2025 = 26.0M, Total = 53.5M (25.5%)</title>
+        <text x="200" y="55" text-anchor="end" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#F5F5F7">Unit I: Matrices</text>
+        <rect x="210" y="34" width="165" height="30" fill="#34D399"/>
+        <rect x="375" y="34" width="156" height="30" fill="#A78BFA"/>
+        <text x="540" y="54" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#F5F5F7">53.5M (25.5%)</text>
+      </g>
+
+      <!-- Unit II: 23.5 + 25 = 48.5 -->
+      <g class="bar-group">
+        <title>Unit II Differential Calculus: Dec 2024 = 23.5M, Dec 2025 = 25.0M, Total = 48.5M (23.1%)</title>
+        <text x="200" y="109" text-anchor="end" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#F5F5F7">Unit II: Diff. Calculus</text>
+        <rect x="210" y="88" width="141" height="30" fill="#34D399"/>
+        <rect x="351" y="88" width="150" height="30" fill="#A78BFA"/>
+        <text x="510" y="108" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#F5F5F7">48.5M (23.1%)</text>
+      </g>
+
+      <!-- Unit III: 33 + 19.5 = 52.5 -->
+      <g class="bar-group">
+        <title>Unit III Integral Calculus: Dec 2024 = 33.0M, Dec 2025 = 19.5M, Total = 52.5M (25.0%)</title>
+        <text x="200" y="163" text-anchor="end" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#F5F5F7">Unit III: Integral Calc.</text>
+        <rect x="210" y="142" width="198" height="30" fill="#34D399"/>
+        <rect x="408" y="142" width="117" height="30" fill="#A78BFA"/>
+        <text x="534" y="162" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#F5F5F7">52.5M (25.0%)</text>
+      </g>
+
+      <!-- Unit IV: 21 + 34.5 = 55.5 -->
+      <g class="bar-group">
+        <title>Unit IV Sequences &amp; Series: Dec 2024 = 21.0M, Dec 2025 = 34.5M, Total = 55.5M (26.4%)</title>
+        <text x="200" y="217" text-anchor="end" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#F5F5F7">Unit IV: Seq. &amp; Series</text>
+        <rect x="210" y="196" width="126" height="30" fill="#34D399"/>
+        <rect x="336" y="196" width="207" height="30" fill="#A78BFA"/>
+        <text x="552" y="216" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#F5F5F7">55.5M (26.4%)</text>
+      </g>
+    </svg>
+    <figcaption>Source: Official J.C. Bose UST PYQs (Dec 2024 BCA-23-207 &amp; Dec 2025 MTU-209-V/BCA-23-207). Total offered = 210 marks.</figcaption>
+  </figure>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Unit &amp; Topic</th>
+          <th>PYQ Appearances</th>
+          <th class="num">Repeats</th>
+          <th class="num">2-Paper Marks</th>
+          <th>Priority</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>U1:</strong> Eigenvalues &amp; Eigenvectors (3&times;3)</td>
+          <td>Dec 24 Q3(a), Dec 25 Q2(a)</td>
+          <td class="num">2 / 2</td>
+          <td class="num">16.0</td>
+          <td><span class="tag tag-high">HIGH</span></td>
+        </tr>
+        <tr>
+          <td><strong>U1:</strong> Rank &amp; Consistency of Linear System</td>
+          <td>Dec 24 Q1(h), Dec 25 Q1(c), Q2(b)</td>
+          <td class="num">2 / 2</td>
+          <td class="num">10.0</td>
+          <td><span class="tag tag-high">HIGH</span></td>
+        </tr>
+        <tr>
+          <td><strong>U1:</strong> Symmetric, Skew-Sym., Orthogonal, P+iQ</td>
+          <td>Dec 24 Q1(b), Dec 25 Q1(b), Q3(a)</td>
+          <td class="num">2 / 2</td>
+          <td class="num">11.0</td>
+          <td><span class="tag tag-high">HIGH</span></td>
+        </tr>
+        <tr>
+          <td><strong>U1:</strong> Matrix Algebra &amp; Cramer's Rule</td>
+          <td>Dec 24 Q1(a), Q2(a), Q2(b)</td>
+          <td class="num">1 / 2</td>
+          <td class="num">16.5</td>
+          <td><span class="tag tag-med">MEDIUM</span></td>
+        </tr>
+        <tr>
+          <td><strong>U2:</strong> Product, Quotient &amp; Chain Rule</td>
+          <td>Dec 24 Q1(c), Q4(a)(i); Dec 25 Q1(f), Q4(a)</td>
+          <td class="num">2 / 2</td>
+          <td class="num">12.0</td>
+          <td><span class="tag tag-high">HIGH</span></td>
+        </tr>
+        <tr>
+          <td><strong>U2:</strong> Implicit &amp; Logarithmic Differentiation</td>
+          <td>Dec 24 Q4(a)(ii), Q4(b); Dec 25 Q1(g), Q4(b),(c)</td>
+          <td class="num">2 / 2</td>
+          <td class="num">22.5</td>
+          <td><span class="tag tag-high">HIGH</span></td>
+        </tr>
+        <tr>
+          <td><strong>U2:</strong> Inverse Trig &amp; Substitution Proof</td>
+          <td>Dec 24 Q3(b); Dec 25 Q3(b)</td>
+          <td class="num">2 / 2</td>
+          <td class="num">14.0</td>
+          <td><span class="tag tag-med">MEDIUM</span></td>
+        </tr>
+        <tr>
+          <td><strong>U3:</strong> Definite Integral Properties (King's Rule)</td>
+          <td>Dec 24 Q1(d), Q6(a); Dec 25 Q1(e), Q1(j)</td>
+          <td class="num">2 / 2</td>
+          <td class="num">12.5</td>
+          <td><span class="tag tag-high">HIGH</span></td>
+        </tr>
+        <tr>
+          <td><strong>U3:</strong> By Parts &amp; Reduction Formulae</td>
+          <td>Dec 24 Q6(b); Dec 25 Q5(b), Q5(c)</td>
+          <td class="num">2 / 2</td>
+          <td class="num">17.0</td>
+          <td><span class="tag tag-high">HIGH</span></td>
+        </tr>
+        <tr>
+          <td><strong>U3:</strong> Substitution, Partial Fractions &amp; Limit of Sum</td>
+          <td>Dec 24 Q1(e), Q5(a), Q5(b); Dec 25 Q1(i), Q5(a)</td>
+          <td class="num">2 / 2</td>
+          <td class="num">23.0</td>
+          <td><span class="tag tag-med">MEDIUM</span></td>
+        </tr>
+        <tr>
+          <td><strong>U4:</strong> D'Alembert Ratio Test (&Sigma; n! 2<sup>n</sup>/n<sup>n</sup>)</td>
+          <td>Dec 24 Q7(a)(i); Dec 25 Q6(a), Q6(b)</td>
+          <td class="num">2 / 2</td>
+          <td class="num">19.0</td>
+          <td><span class="tag tag-high">HIGH</span></td>
+        </tr>
+        <tr>
+          <td><strong>U4:</strong> Absolute vs Conditional &amp; Alternating Series</td>
+          <td>Dec 24 Q1(g), Q1(j); Dec 25 Q1(a), Q7(a)</td>
+          <td class="num">2 / 2</td>
+          <td class="num">12.5</td>
+          <td><span class="tag tag-high">HIGH</span></td>
+        </tr>
+        <tr>
+          <td><strong>U4:</strong> Taylor Series &amp; Binomial Expansion</td>
+          <td>Dec 24 Q7(b); Dec 25 Q1(h), Q7(b)</td>
+          <td class="num">2 / 2</td>
+          <td class="num">15.5</td>
+          <td><span class="tag tag-med">MEDIUM</span></td>
+        </tr>
+        <tr>
+          <td><strong>U4:</strong> Sequence Convergence &amp; Comparison Test</td>
+          <td>Dec 24 Q1(f), Q1(i), Q7(a)(ii); Dec 25 Q1(d)</td>
+          <td class="num">2 / 2</td>
+          <td class="num">8.5</td>
+          <td><span class="tag tag-med">MEDIUM</span></td>
+        </tr>
+        <tr>
+          <td><strong>U4:</strong> Cauchy's Root Test (Pure Syllabus)</td>
+          <td>Not asked yet in 2024&ndash;2025</td>
+          <td class="num">0 / 2</td>
+          <td class="num">0.0</td>
+          <td><span class="tag tag-low">LOW</span></td>
+        </tr>
+        <tr class="total-row">
+          <td>Total Offered Across Both Papers</td>
+          <td>Dec 2024 (105M) + Dec 2025 (105M)</td>
+          <td class="num">&mdash;</td>
+          <td class="num">210.0</td>
+          <td>&mdash;</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>Visual Concept Maps for Fast Exam Recall</h2>
+  <p>Three decision diagrams distill the highest-scoring workflows across Units I, III, and IV so you can pick the right method in under 10 seconds during the exam.</p>
+
+  <figure>
+    <div class="fig-title">Unit I: Eigenvalue pipeline and Rank-based consistency decision tree</div>
+    <svg viewBox="0 0 700 250" width="100%" role="img" aria-label="Unit I Eigenvalue and Consistency flowchart">
+      <!-- Left Side: Eigenvalues -->
+      <text x="165" y="20" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="700" fill="#34D399">Eigenvalues &amp; Vectors (8M)</text>
+      <rect x="25" y="34" width="280" height="44" fill="none" stroke="#34D399" stroke-width="1.5"/>
+      <text x="165" y="61" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="#F5F5F7">1. Solve |A &minus; &lambda;I| = 0 &rarr; get &lambda;</text>
+      <line x1="165" y1="78" x2="165" y2="104" stroke="#9CA3AF" stroke-width="1.5"/>
+      <polygon points="160,98 170,98 165,106" fill="#9CA3AF"/>
+      <rect x="25" y="106" width="280" height="44" fill="none" stroke="#34D399" stroke-width="1.5"/>
+      <text x="165" y="133" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="#F5F5F7">2. Plug each &lambda; into (A &minus; &lambda;I)X = 0</text>
+      <line x1="165" y1="150" x2="165" y2="176" stroke="#9CA3AF" stroke-width="1.5"/>
+      <polygon points="160,170 170,170 165,178" fill="#9CA3AF"/>
+      <rect x="25" y="178" width="280" height="44" fill="none" stroke="#34D399" stroke-width="1.5"/>
+      <text x="165" y="205" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="#F5F5F7">3. Cross-multiply 2 rows &rarr; Vector X</text>
+
+      <!-- Divider -->
+      <line x1="340" y1="15" x2="340" y2="230" stroke="#262629" stroke-width="1"/>
+
+      <!-- Right Side: Consistency -->
+      <text x="520" y="20" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="700" fill="#A78BFA">Consistency: AX = B (7M)</text>
+      <rect x="375" y="34" width="290" height="40" fill="none" stroke="#A78BFA" stroke-width="1.5"/>
+      <text x="520" y="59" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="#F5F5F7">Echelon form of [A | B] &rarr; &rho;(A), &rho;(A|B)</text>
+
+      <line x1="440" y1="74" x2="420" y2="108" stroke="#FF5C77" stroke-width="1.5"/>
+      <line x1="580" y1="74" x2="600" y2="108" stroke="#34D399" stroke-width="1.5"/>
+
+      <rect x="358" y="108" width="140" height="52" fill="none" stroke="#FF5C77" stroke-width="1.5"/>
+      <text x="428" y="130" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#FF5C77">&rho;(A) &ne; &rho;(A|B)</text>
+      <text x="428" y="148" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#F5F5F7">Inconsistent</text>
+
+      <rect x="520" y="108" width="160" height="52" fill="none" stroke="#34D399" stroke-width="1.5"/>
+      <text x="600" y="130" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#34D399">&rho;(A) = &rho;(A|B) = r</text>
+      <text x="600" y="148" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#F5F5F7">Consistent</text>
+
+      <line x1="560" y1="160" x2="520" y2="188" stroke="#9CA3AF" stroke-width="1.5"/>
+      <line x1="635" y1="160" x2="650" y2="188" stroke="#9CA3AF" stroke-width="1.5"/>
+
+      <text x="515" y="206" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#D1D5DB">r = n: Unique</text>
+      <text x="640" y="206" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#FFB020">r &lt; n: Infinite</text>
+    </svg>
+    <figcaption>Check trace(A) = sum of eigenvalues and det(A) = product of eigenvalues to verify your &lambda; values in the exam.</figcaption>
+  </figure>
+
+  <figure>
+    <div class="fig-title">Unit III: King's Property symmetry and Odd-Function cancellation on [&minus;a, a]</div>
+    <svg viewBox="0 0 700 220" width="100%" role="img" aria-label="Geometric view of King's Property and Odd Function integral">
+      <!-- Left graph: Odd function on [-a, a] -->
+      <text x="165" y="20" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="700" fill="#34D399">Odd Function: &int; f(x)dx = 0</text>
+      <line x1="40" y1="115" x2="290" y2="115" stroke="#9CA3AF" stroke-width="1.2"/>
+      <line x1="165" y1="35" x2="165" y2="195" stroke="#9CA3AF" stroke-width="1.2"/>
+      <path d="M 65 175 Q 115 175 165 115 Q 215 55 265 55" fill="none" stroke="#34D399" stroke-width="2.5"/>
+      <path d="M 65 115 L 65 175 Q 115 175 165 115 Z" fill="#FF5C77" fill-opacity="0.28"/>
+      <path d="M 165 115 Q 215 55 265 55 L 265 115 Z" fill="#34D399" fill-opacity="0.28"/>
+      <text x="65" y="106" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#D1D5DB">&minus;&pi;/2</text>
+      <text x="265" y="133" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#D1D5DB">+&pi;/2</text>
+      <text x="115" y="155" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#FF5C77">&minus;Area</text>
+      <text x="218" y="88" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#34D399">+Area</text>
+
+      <line x1="340" y1="15" x2="340" y2="205" stroke="#262629" stroke-width="1"/>
+
+      <!-- Right graph: King's Property on [0, a] -->
+      <text x="520" y="20" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="700" fill="#A78BFA">King's Rule: I = &int; f(a&minus;x)dx</text>
+      <line x1="380" y1="175" x2="660" y2="175" stroke="#9CA3AF" stroke-width="1.2"/>
+      <line x1="400" y1="35" x2="400" y2="190" stroke="#9CA3AF" stroke-width="1.2"/>
+      <path d="M 400 70 Q 520 75 630 165" fill="none" stroke="#A78BFA" stroke-width="2.5"/>
+      <path d="M 400 165 Q 510 75 630 70" fill="none" stroke="#34D399" stroke-width="2" stroke-dasharray="5,4"/>
+      <line x1="515" y1="50" x2="515" y2="175" stroke="#FFB020" stroke-width="1.2" stroke-dasharray="3,3"/>
+      <text x="400" y="193" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#D1D5DB">0</text>
+      <text x="515" y="193" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#FFB020">a/2</text>
+      <text x="630" y="193" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#D1D5DB">a</text>
+      <text x="455" y="65" font-family="JetBrains Mono, monospace" font-size="12" fill="#A78BFA">f(x)</text>
+      <text x="565" y="65" font-family="JetBrains Mono, monospace" font-size="12" fill="#34D399">f(a&minus;x)</text>
+    </svg>
+    <figcaption>Adding I + I cancels logs/trig terms when f(x) + f(a&minus;x) simplifies to a constant or zero.</figcaption>
+  </figure>
+
+  <figure>
+    <div class="fig-title">Unit IV: Series convergence test selector from nth-term check to Leibnitz test</div>
+    <svg viewBox="0 0 700 230" width="100%" role="img" aria-label="Series Convergence Decision Tree">
+      <rect x="200" y="10" width="300" height="38" fill="none" stroke="#F5F5F7" stroke-width="1.5"/>
+      <text x="350" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="#F5F5F7">Check lim(a&#8345;) &ne; 0? &rarr; Diverges</text>
+
+      <line x1="250" y1="48" x2="115" y2="92" stroke="#9CA3AF" stroke-width="1.5"/>
+      <line x1="350" y1="48" x2="350" y2="92" stroke="#9CA3AF" stroke-width="1.5"/>
+      <line x1="450" y1="48" x2="585" y2="92" stroke="#9CA3AF" stroke-width="1.5"/>
+
+      <rect x="15" y="92" width="200" height="58" fill="none" stroke="#34D399" stroke-width="1.5"/>
+      <text x="115" y="114" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" fill="#34D399">Has n! or x&#8319;</text>
+      <text x="115" y="134" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#D1D5DB">Ratio Test: a&#8345;/a&#8345;&#8330;&#8321;</text>
+
+      <rect x="245" y="92" width="210" height="58" fill="none" stroke="#FFB020" stroke-width="1.5"/>
+      <text x="350" y="114" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" fill="#FFB020">Rational / Roots</text>
+      <text x="350" y="134" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#D1D5DB">Comparison + p-series</text>
+
+      <rect x="485" y="92" width="200" height="58" fill="none" stroke="#FF5C77" stroke-width="1.5"/>
+      <text x="585" y="114" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" fill="#FF5C77">Alternating (&minus;1)&#8319;</text>
+      <text x="585" y="134" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#D1D5DB">Leibnitz + Check &Sigma;|a&#8345;|</text>
+
+      <text x="115" y="178" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#9CA3AF">l &gt; 1: Conv | l &lt; 1: Div</text>
+      <text x="350" y="178" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#9CA3AF">p &gt; 1: Conv | p &le; 1: Div</text>
+      <text x="585" y="178" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#9CA3AF">&Sigma;|a&#8345;| Div &rarr; Conditional</text>
+    </svg>
+    <figcaption>Always state the exact test name and boundary condition (e.g., p &gt; 1) to earn full marks.</figcaption>
+  </figure>
+</section>
+
+<section class="sec">
+  <h2>Model Question Paper (75 Marks &middot; 3 Hours)</h2>
+  <p><strong>Instructions:</strong> Part A is compulsory (10 &times; 1.5 = 15 marks). Attempt any four questions from Part B (4 &times; 15 = 60 marks). All six Part B questions are solved below for complete coverage.</p>
+
+  <div class="part-header">PART A &mdash; Short-Answer Questions (Compulsory &middot; 10 &times; 1.5 = 15 Marks)</div>
+
+  <div class="qa-item prio-high">
+    <div class="badge-row">
+      <span class="tag tag-meta">Q1(a) &middot; 1.5 Marks &middot; Unit IV</span>
+      <span class="tag tag-meta">Repeated: 2 / 2 (Dec 24, Dec 25)</span>
+      <span class="tag tag-high">HIGH PRIORITY</span>
+    </div>
+    <div class="q-prompt">Define Absolute Convergence and Conditional Convergence of an infinite series with an example.</div>
+    <div class="ans-block">
+      <span class="ans-label">EXAM-READY ANSWER</span>
+      <p>A series &Sigma;a<sub>n</sub> is <span class="key-term">absolutely convergent</span> if &Sigma;|a<sub>n</sub>| converges. Example: &Sigma;(&minus;1)<sup>n&minus;1</sup>/n<sup>2</sup> converges and &Sigma;1/n<sup>2</sup> also converges (p = 2 &gt; 1).</p>
+      <p>A series &Sigma;a<sub>n</sub> is <span class="key-term">conditionally convergent</span> if &Sigma;a<sub>n</sub> converges, but &Sigma;|a<sub>n</sub>| diverges. Example: &Sigma;(&minus;1)<sup>n&minus;1</sup>/n converges by Leibnitz test, whereas &Sigma;1/n diverges (p = 1).</p>
+    </div>
+    <div class="trick-block">
+      <span class="trick-label">EXPLANATION &amp; MEMORY TRICK</span>
+      Think <strong>"Absolute = Strong (survives modulus)"</strong> and <strong>"Conditional = Fragile (needs minus signs to converge)"</strong>. Always pair it with the p-series benchmark 1/n (p = 1) vs 1/n<sup>2</sup> (p = 2).
+    </div>
+  </div>
+
+  <div class="qa-item prio-high">
+    <div class="badge-row">
+      <span class="tag tag-meta">Q1(b) &middot; 1.5 Marks &middot; Unit I</span>
+      <span class="tag tag-meta">Repeated: 2 / 2 (Dec 24, Dec 25)</span>
+      <span class="tag tag-high">HIGH PRIORITY</span>
+    </div>
+    <div class="q-prompt">Find the value of k for which the matrix A = <span class="mat mat-3"><span>2k+3</span><span>4</span><span>5</span><span>&minus;4</span><span>0</span><span>&minus;6</span><span>&minus;5</span><span>6</span><span>&minus;2k&minus;3</span></span> is skew-symmetric.</div>
+    <div class="ans-block">
+      <span class="ans-label">EXAM-READY ANSWER</span>
+      <p>For a <span class="key-term">skew-symmetric matrix</span>, A<sup>T</sup> = &minus;A, so every diagonal element must be zero (a<sub>ii</sub> = 0).</p>
+      <span class="eq">2k + 3 = 0 &rArr; 2k = &minus;3 &rArr; k = &minus;3/2</span>
+      <p>Checking a<sub>33</sub>: &minus;2(&minus;3/2) &minus; 3 = 3 &minus; 3 = 0. Hence, <strong>k = &minus;3/2</strong>.</p>
+    </div>
+    <div class="trick-block">
+      <span class="trick-label">EXPLANATION &amp; MEMORY TRICK</span>
+      In a skew-symmetric matrix, a<sub>ii</sub> = &minus;a<sub>ii</sub> forces 2a<sub>ii</sub> = 0 &rArr; <strong>diagonal is always 0</strong>. Just set the top-left diagonal entry to 0.
+    </div>
+  </div>
+
+  <div class="qa-item prio-high">
+    <div class="badge-row">
+      <span class="tag tag-meta">Q1(c) &middot; 1.5 Marks &middot; Unit I</span>
+      <span class="tag tag-meta">Repeated: 2 / 2 (Dec 24, Dec 25)</span>
+      <span class="tag tag-high">HIGH PRIORITY</span>
+    </div>
+    <div class="q-prompt">Find the rank of the matrix A = <span class="mat mat-4"><span>1</span><span>2</span><span>&minus;1</span><span>0</span><span>0</span><span>0</span><span>&minus;2</span><span>1</span><span>0</span><span>0</span><span>4</span><span>&minus;2</span><span>0</span><span>1</span><span>&minus;2</span><span>1</span></span>.</div>
+    <div class="ans-block">
+      <span class="ans-label">EXAM-READY ANSWER</span>
+      <p>Swap R<sub>2</sub> &harr; R<sub>4</sub> to put the pivot in column 2, then apply R<sub>4</sub> &rarr; R<sub>4</sub> + 2R<sub>3</sub>:</p>
+      <span class="eq">A ~ <span class="mat mat-4"><span>1</span><span>2</span><span>&minus;1</span><span>0</span><span>0</span><span>1</span><span>&minus;2</span><span>1</span><span>0</span><span>0</span><span>&minus;2</span><span>1</span><span>0</span><span>0</span><span>4</span><span>&minus;2</span></span> &rarr; <span class="mat mat-4"><span>1</span><span>2</span><span>&minus;1</span><span>0</span><span>0</span><span>1</span><span>&minus;2</span><span>1</span><span>0</span><span>0</span><span>&minus;2</span><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span></span></span>
+      <p>Number of non-zero rows in row-echelon form = 3. Therefore, <strong>Rank &rho;(A) = 3</strong>.</p>
+    </div>
+    <div class="trick-block">
+      <span class="trick-label">EXPLANATION &amp; MEMORY TRICK</span>
+      Spot proportional rows immediately: Row 3 is &minus;2 &times; Row 2! Anytime one row is a scalar multiple of another, it turns into a zero row.
+    </div>
+  </div>
+
+  <div class="qa-item prio-high">
+    <div class="badge-row">
+      <span class="tag tag-meta">Q1(d) &middot; 1.5 Marks &middot; Unit I</span>
+      <span class="tag tag-meta">Repeated: 1 / 2 (Dec 25)</span>
+      <span class="tag tag-high">HIGH PRIORITY</span>
+    </div>
+    <div class="q-prompt">Show that if A is a symmetric matrix and P is an orthogonal matrix, then P<sup>&minus;1</sup>AP is symmetric.</div>
+    <div class="ans-block">
+      <span class="ans-label">EXAM-READY ANSWER</span>
+      <p>Given A<sup>T</sup> = A and P<sup>T</sup> = P<sup>&minus;1</sup> (since P is orthogonal). Let B = P<sup>&minus;1</sup>AP = P<sup>T</sup>AP.</p>
+      <span class="eq">B<sup>T</sup> = (P<sup>T</sup>AP)<sup>T</sup> = P<sup>T</sup> A<sup>T</sup> (P<sup>T</sup>)<sup>T</sup> = P<sup>T</sup> A P = P<sup>&minus;1</sup> A P = B</span>
+      <p>Since B<sup>T</sup> = B, <strong>P<sup>&minus;1</sup>AP is symmetric</strong>.</p>
+    </div>
+    <div class="trick-block">
+      <span class="trick-label">EXPLANATION &amp; MEMORY TRICK</span>
+      Use the <strong>socks-and-shoes rule</strong> for transpose: (XYZ)<sup>T</sup> = Z<sup>T</sup>Y<sup>T</sup>X<sup>T</sup>, then replace P<sup>T</sup> with P<sup>&minus;1</sup>.
+    </div>
+  </div>
+
+  <div class="qa-item prio-high">
+    <div class="badge-row">
+      <span class="tag tag-meta">Q1(e) &middot; 1.5 Marks &middot; Unit II</span>
+      <span class="tag tag-meta">Repeated: 2 / 2 (Dec 24, Dec 25)</span>
+      <span class="tag tag-high">HIGH PRIORITY</span>
+    </div>
+    <div class="q-prompt">Find the derivative of (i) e<sup>ax</sup> sin(bx) and (ii) (3 + 7x) sin(3x) with respect to x.</div>
+    <div class="ans-block">
+      <span class="ans-label">EXAM-READY ANSWER</span>
+      <p>Using the <span class="key-term">Product Rule</span> (uv)' = u'v + uv':</p>
+      <span class="eq">(i) d/dx [e<sup>ax</sup> sin(bx)] = a e<sup>ax</sup> sin(bx) + b e<sup>ax</sup> cos(bx) = e<sup>ax</sup> [a sin(bx) + b cos(bx)]</span>
+      <span class="eq">(ii) d/dx [(3 + 7x) sin(3x)] = 7 sin(3x) + 3(3 + 7x) cos(3x)</span>
+    </div>
+    <div class="trick-block">
+      <span class="trick-label">EXPLANATION &amp; MEMORY TRICK</span>
+      Never forget the inner chain-rule multiplier (a, b, or 3) when differentiating e<sup>ax</sup> or sin(bx).
+    </div>
+  </div>
+
+  <div class="qa-item prio-high">
+    <div class="badge-row">
+      <span class="tag tag-meta">Q1(f) &middot; 1.5 Marks &middot; Unit II</span>
+      <span class="tag tag-meta">Repeated: 1 / 2 (Dec 25)</span>
+      <span class="tag tag-high">HIGH PRIORITY</span>
+    </div>
+    <div class="q-prompt">If x&radic;(1 + y) + y&radic;(1 + x) = 0 (x &ne; y), prove that (1 + x)<sup>2</sup> (dy/dx) + 1 = 0.</div>
+    <div class="ans-block">
+      <span class="ans-label">EXAM-READY ANSWER</span>
+      <span class="eq">x&radic;(1 + y) = &minus;y&radic;(1 + x) &rArr; Squaring: x<sup>2</sup>(1 + y) = y<sup>2</sup>(1 + x)</span>
+      <span class="eq">x<sup>2</sup> &minus; y<sup>2</sup> + xy(x &minus; y) = 0 &rArr; (x &minus; y)(x + y + xy) = 0</span>
+      <p>Since x &ne; y, x + y(1 + x) = 0 &rArr; <span class="formula-hl">y = &minus;x / (1 + x)</span>. Differentiating by Quotient Rule:</p>
+      <span class="eq">dy/dx = &minus;[ (1 + x)(1) &minus; x(1) ] / (1 + x)<sup>2</sup> = &minus;1 / (1 + x)<sup>2</sup> &rArr; (1 + x)<sup>2</sup> (dy/dx) + 1 = 0</span>
+    </div>
+    <div class="trick-block">
+      <span class="trick-label">EXPLANATION &amp; MEMORY TRICK</span>
+      <strong>Always simplify before differentiating!</strong> Squaring and cancelling (x &minus; y) turns a messy square-root implicit problem into a 2-line quotient rule.
+    </div>
+  </div>
+
+  <div class="qa-item prio-high">
+    <div class="badge-row">
+      <span class="tag tag-meta">Q1(g) &middot; 1.5 Marks &middot; Unit III</span>
+      <span class="tag tag-meta">Repeated: 2 / 2 (Dec 24, Dec 25)</span>
+      <span class="tag tag-high">HIGH PRIORITY</span>
+    </div>
+    <div class="q-prompt">Evaluate: (i) &int;<sub>&minus;&pi;/2</sub><sup>&pi;/2</sup> sin<sup>99</sup> x dx &nbsp; and &nbsp; (ii) &int; 5<sup>x</sup> dx.</div>
+    <div class="ans-block">
+      <span class="ans-label">EXAM-READY ANSWER</span>
+      <p>(i) Let f(x) = sin<sup>99</sup> x. Then f(&minus;x) = (sin(&minus;x))<sup>99</sup> = &minus;sin<sup>99</sup> x = &minus;f(x) (odd function). By definite integral property on [&minus;a, a], <strong>I = 0</strong>.</p>
+      <p>(ii) Using &int; a<sup>x</sup> dx = a<sup>x</sup> / log<sub>e</sub> a + C: &nbsp; <strong>&int; 5<sup>x</sup> dx = 5<sup>x</sup> / log<sub>e</sub> 5 + C</strong>.</p>
+    </div>
+    <div class="trick-block">
+      <span class="trick-label">EXPLANATION &amp; MEMORY TRICK</span>
+      Symmetric limits [&minus;a, a] + odd power of sin x or x &rArr; instant <strong>0</strong>. For a<sup>x</sup>: derivative multiplies by ln(a), integral divides by ln(a).
+    </div>
+  </div>
+
+  <div class="qa-item prio-med">
+    <div class="badge-row">
+      <span class="tag tag-meta">Q1(h) &middot; 1.5 Marks &middot; Unit III</span>
+      <span class="tag tag-meta">Repeated: 1 / 2 (Dec 25)</span>
+      <span class="tag tag-med">MEDIUM PRIORITY</span>
+    </div>
+    <div class="q-prompt">Evaluate &int; (3x + 2) / (3x<sup>2</sup> + 4x + 7) dx.</div>
+    <div class="ans-block">
+      <span class="ans-label">EXAM-READY ANSWER</span>
+      <p>Let t = 3x<sup>2</sup> + 4x + 7. Then dt = (6x + 4) dx = 2(3x + 2) dx &rArr; (3x + 2) dx = dt / 2.</p>
+      <span class="eq">I = (1/2) &int; (1/t) dt = (1/2) log |3x<sup>2</sup> + 4x + 7| + C</span>
+    </div>
+    <div class="trick-block">
+      <span class="trick-label">EXPLANATION &amp; MEMORY TRICK</span>
+      Whenever you see &int; f'(x)/f(x) dx, the answer is immediately <strong>log|f(x)| + C</strong>. Here numerator is half the derivative of denominator.
+    </div>
+  </div>
+
+  <div class="qa-item prio-med">
+    <div class="badge-row">
+      <span class="tag tag-meta">Q1(i) &middot; 1.5 Marks &middot; Unit IV</span>
+      <span class="tag tag-meta">Repeated: 1 / 2 (Dec 24)</span>
+      <span class="tag tag-med">MEDIUM PRIORITY</span>
+    </div>
+    <div class="q-prompt">Test the convergence of the sequence S<sub>n</sub> = 2 + (&minus;1)<sup>n</sup>.</div>
+    <div class="ans-block">
+      <span class="ans-label">EXAM-READY ANSWER</span>
+      <p>For even n, S<sub>n</sub> = 2 + 1 = 3. For odd n, S<sub>n</sub> = 2 &minus; 1 = 1.</p>
+      <p>Since the sequence oscillates finitely between 1 and 3 and does not approach a unique limit, <strong>{S<sub>n</sub>} is oscillatory (divergent)</strong>.</p>
+    </div>
+    <div class="trick-block">
+      <span class="trick-label">EXPLANATION &amp; MEMORY TRICK</span>
+      A sequence converges <strong>only</strong> if it has a single finite limit. Two limit points (1 and 3) = oscillatory, not convergent.
+    </div>
+  </div>
+
+  <div class="qa-item prio-low">
+    <div class="badge-row">
+      <span class="tag tag-meta">Q1(j) &middot; 1.5 Marks &middot; Unit IV</span>
+      <span class="tag tag-meta">Repeated: 0 / 2 (Syllabus Cover)</span>
+      <span class="tag tag-low">LOW PRIORITY</span>
+    </div>
+    <div class="q-prompt">State Cauchy's Root Test and use it to test the convergence of &Sigma; (n / (2n + 1))<sup>n</sup>.</div>
+    <div class="ans-block">
+      <span class="ans-label">EXAM-READY ANSWER</span>
+      <p><span class="key-term">Cauchy's Root Test:</span> For &Sigma;a<sub>n</sub> with a<sub>n</sub> &gt; 0, let L = lim<sub>n&rarr;&infin;</sub> (a<sub>n</sub>)<sup>1/n</sup>. The series converges if L &lt; 1, diverges if L &gt; 1, and test fails if L = 1.</p>
+      <span class="eq">L = lim<sub>n&rarr;&infin;</sub> [n / (2n + 1)] = lim<sub>n&rarr;&infin;</sub> [1 / (2 + 1/n)] = 1/2 &lt; 1</span>
+      <p>Hence, the series <strong>converges</strong>.</p>
+    </div>
+    <div class="trick-block">
+      <span class="trick-label">EXPLANATION &amp; MEMORY TRICK</span>
+      See an entire term raised to power <strong>n</strong>? Take the <strong>1/n</strong> root to wipe out the exponent! Note: unlike Ratio Test (a<sub>n</sub>/a<sub>n+1</sub>), Root Test converges for <strong>L &lt; 1</strong>.
+    </div>
+  </div>
+
+  <div class="part-header">PART B &mdash; Long-Answer Questions (Attempt Any 4 of 6 &middot; 15 Marks Each)</div>
+
+  <!-- Q2 -->
+  <div class="qa-item prio-high">
+    <div class="badge-row">
+      <span class="tag tag-meta">Q2(a) &middot; 8 Marks &middot; Unit I</span>
+      <span class="tag tag-meta">Repeated: 2 / 2 (Dec 24 Q3a, Dec 25 Q2a)</span>
+      <span class="tag tag-high">HIGH PRIORITY</span>
+    </div>
+    <div class="q-prompt">Find the eigenvalues and corresponding eigenvectors of A = <span class="mat mat-3"><span>2</span><span>2</span><span>1</span><span>1</span><span>3</span><span>1</span><span>1</span><span>2</span><span>2</span></span>.</div>
+    <div class="ans-block">
+      <span class="ans-label">EXAM-READY ANSWER</span>
+      <ol class="step-list">
+        <li><strong>Characteristic Equation |A &minus; &lambda;I| = 0:</strong>
+          <span class="eq">&lambda;<sup>3</sup> &minus; (trace A)&lambda;<sup>2</sup> + (sum of minor diagonals)&lambda; &minus; |A| = 0</span>
+          Trace = 2 + 3 + 2 = 7. Sum of principal minors = (6&minus;2) + (4&minus;1) + (6&minus;2) = 4 + 3 + 4 = 11. Determinant |A| = 2(6&minus;2) &minus; 2(2&minus;1) + 1(2&minus;3) = 8 &minus; 2 &minus; 1 = 5.
+          <span class="eq">&lambda;<sup>3</sup> &minus; 7&lambda;<sup>2</sup> + 11&lambda; &minus; 5 = 0 &rArr; (&lambda; &minus; 1)<sup>2</sup>(&lambda; &minus; 5) = 0</span>
+          Therefore, eigenvalues are <span class="formula-hl">&lambda; = 1, 1, 5</span>.</li>
+        <li><strong>Eigenvector for &lambda; = 5:</strong> Solve (A &minus; 5I)X = 0:
+          <span class="eq"><span class="mat mat-3"><span>&minus;3</span><span>2</span><span>1</span><span>1</span><span>&minus;2</span><span>1</span><span>1</span><span>2</span><span>&minus;3</span></span> <span class="mat"><span>x<sub>1</sub></span><span>x<sub>2</sub></span><span>x<sub>3</sub></span></span> = 0</span>
+          Cross-multiplying first two rows: x<sub>1</sub>/(2+2) = &minus;x<sub>2</sub>/(&minus;3&minus;1) = x<sub>3</sub>/(6&minus;2) &rArr; x<sub>1</sub>/4 = x<sub>2</sub>/4 = x<sub>3</sub>/4 &rArr; <strong>X<sub>1</sub> = [1, 1, 1]<sup>T</sup></strong>.</li>
+        <li><strong>Eigenvectors for &lambda; = 1 (repeated):</strong> Solve (A &minus; I)X = 0:
+          <span class="eq"><span class="mat mat-3"><span>1</span><span>2</span><span>1</span><span>1</span><span>2</span><span>1</span><span>1</span><span>2</span><span>1</span></span> <span class="mat"><span>x<sub>1</sub></span><span>x<sub>2</sub></span><span>x<sub>3</sub></span></span> = 0 &rArr; x<sub>1</sub> + 2x<sub>2</sub> + x<sub>3</sub> = 0</span>
+          Setting x<sub>2</sub> = 0, x<sub>3</sub> = 1 &rArr; x<sub>1</sub> = &minus;1 &rArr; <strong>X<sub>2</sub> = [&minus;1, 0, 1]<sup>T</sup></strong>. Setting x<sub>3</sub> = 0, x<sub>2</sub> = 1 &rArr; x<sub>1</sub> = &minus;2 &rArr; <strong>X<sub>3</sub> = [&minus;2, 1, 0]<sup>T</sup></strong>.</li>
+      </ol>
+    </div>
+    <div class="trick-block">
+      <span class="trick-label">EXPLANATION &amp; MEMORY TRICK</span>
+      Always verify: sum of eigenvalues (1+1+5 = 7) = trace(A) (2+3+2 = 7), and product (1&times;1&times;5 = 5) = |A| (5). For repeated &lambda; with 1 independent equation, pick two simple choices (like x<sub>2</sub>=0 and x<sub>3</sub>=0) to get 2 independent vectors.
+    </div>
+  </div>
+
+  <div class="qa-item prio-high">
+    <div class="badge-row">
+      <span class="tag tag-meta">Q2(b) &middot; 7 Marks &middot; Unit I</span>
+      <span class="tag tag-meta">Repeated: 2 / 2 (Dec 24 Q2b, Dec 25 Q2b)</span>
+      <span class="tag tag-high">HIGH PRIORITY</span>
+    </div>
+    <div class="q-prompt">Test the consistency and solve: x + 2y + z = 3; &nbsp; 2x + 3y + 2z = 5; &nbsp; 3x &minus; 5y + 5z = 2; &nbsp; 3x + 9y &minus; z = 4.</div>
+    <div class="ans-block">
+      <span class="ans-label">EXAM-READY ANSWER</span>
+      <p>Write the augmented matrix [A | B] and reduce to row-echelon form:</p>
+      <span class="eq">[A | B] = <span class="mat mat-4"><span>1</span><span>2</span><span>1</span><span>| 3</span><span>2</span><span>3</span><span>2</span><span>| 5</span><span>3</span><span>&minus;5</span><span>5</span><span>| 2</span><span>3</span><span>9</span><span>&minus;1</span><span>| 4</span></span></span>
+      <p>Apply R<sub>2</sub> &rarr; R<sub>2</sub> &minus; 2R<sub>1</sub>, &nbsp; R<sub>3</sub> &rarr; R<sub>3</sub> &minus; 3R<sub>1</sub>, &nbsp; R<sub>4</sub> &rarr; R<sub>4</sub> &minus; 3R<sub>1</sub>:</p>
+      <span class="eq">~ <span class="mat mat-4"><span>1</span><span>2</span><span>1</span><span>| 3</span><span>0</span><span>&minus;1</span><span>0</span><span>| &minus;1</span><span>0</span><span>&minus;11</span><span>2</span><span>| &minus;7</span><span>0</span><span>3</span><span>&minus;4</span><span>| &minus;5</span></span></span>
+      <p>Apply R<sub>3</sub> &rarr; R<sub>3</sub> &minus; 11R<sub>2</sub> and R<sub>4</sub> &rarr; R<sub>4</sub> + 3R<sub>2</sub>:</p>
+      <span class="eq">~ <span class="mat mat-4"><span>1</span><span>2</span><span>1</span><span>| 3</span><span>0</span><span>&minus;1</span><span>0</span><span>| &minus;1</span><span>0</span><span>0</span><span>2</span><span>| 4</span><span>0</span><span>0</span><span>&minus;4</span><span>| &minus;8</span></span> &rarr; (R<sub>4</sub> + 2R<sub>3</sub>) &rarr; <span class="mat mat-4"><span>1</span><span>2</span><span>1</span><span>| 3</span><span>0</span><span>&minus;1</span><span>0</span><span>| &minus;1</span><span>0</span><span>0</span><span>2</span><span>| 4</span><span>0</span><span>0</span><span>0</span><span>| 0</span></span></span>
+      <p>Here &rho;(A) = &rho;(A | B) = 3 = number of unknowns. Thus the system is <span class="key-term">consistent with a unique solution</span>.</p>
+      <p>Back-substitution: 2z = 4 &rArr; <strong>z = 2</strong>; &minus;y = &minus;1 &rArr; <strong>y = 1</strong>; x + 2(1) + 2 = 3 &rArr; <strong>x = &minus;1</strong>.</p>
+    </div>
+    <div class="trick-block">
+      <span class="trick-label">EXPLANATION &amp; MEMORY TRICK</span>
+      4 equations in 3 unknowns: the 4th row MUST become [0 0 0 | 0] for consistency. If [0 0 0 | non-zero] appears, stop immediately and write "Inconsistent".
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="qa-item prio-med">
+    <div class="badge-row">
+      <span class="tag tag-meta">Q3(a) &middot; 8 Marks &middot; Unit I</span>
+      <span class="tag tag-meta">Repeated: 1 / 2 (Dec 25 Q3a)</span>
+      <span class="tag tag-med">MEDIUM PRIORITY</span>
+    </div>
+    <div class="q-prompt">Express A = <span class="mat mat-3"><span>2</span><span>1+i</span><span>2+3i</span><span>1&minus;i</span><span>1</span><span>&minus;i</span><span>2&minus;3i</span><span>i</span><span>0</span></span> in the form P + iQ, where P is real symmetric and Q is real skew-symmetric.</div>
+    <div class="ans-block">
+      <span class="ans-label">EXAM-READY ANSWER</span>
+      <p>Note that A is Hermitian (A<sup>&theta;</sup> = A). Separate real and imaginary parts directly: A = P + iQ where:</p>
+      <span class="eq">P = Re(A) = <span class="mat mat-3"><span>2</span><span>1</span><span>2</span><span>1</span><span>1</span><span>0</span><span>2</span><span>0</span><span>0</span></span> &nbsp;&nbsp;and&nbsp;&nbsp; Q = Im(A) = <span class="mat mat-3"><span>0</span><span>1</span><span>3</span><span>&minus;1</span><span>0</span><span>&minus;1</span><span>&minus;3</span><span>1</span><span>0</span></span></span>
+      <p><strong>Verification:</strong> P<sup>T</sup> = P (real symmetric) and Q<sup>T</sup> = &minus;Q (real skew-symmetric). Thus A = P + iQ is verified.</p>
+    </div>
+    <div class="trick-block">
+      <span class="trick-label">EXPLANATION &amp; MEMORY TRICK</span>
+      Every Hermitian matrix splits cleanly into <strong>Real Symmetric (P) + i &middot; Real Skew-Symmetric (Q)</strong>. You can also compute P = (A + A&#772;)/2 and Q = (A &minus; A&#772;)/(2i) to show full working steps.
+    </div>
+  </div>
+
+  <div class="qa-item prio-med">
+    <div class="badge-row">
+      <span class="tag tag-meta">Q3(b) &middot; 7 Marks &middot; Unit II</span>
+      <span class="tag tag-meta">Repeated: 1 / 2 (Dec 25 Q3b)</span>
+      <span class="tag tag-med">MEDIUM PRIORITY</span>
+    </div>
+    <div class="q-prompt">If y = tan<sup>&minus;1</sup>[ (&radic;(1 + x<sup>2</sup>) + &radic;(1 &minus; x<sup>2</sup>)) / (&radic;(1 + x<sup>2</sup>) &minus; &radic;(1 &minus; x<sup>2</sup>)) ], find dy/dx.</div>
+    <div class="ans-block">
+      <span class="ans-label">EXAM-READY ANSWER</span>
+      <p>Substitute <span class="formula-hl">x<sup>2</sup> = cos 2&theta;</span> &rArr; 2&theta; = cos<sup>&minus;1</sup>(x<sup>2</sup>).</p>
+      <p>Then &radic;(1 + cos 2&theta;) = &radic;2 cos &theta; and &radic;(1 &minus; cos 2&theta;) = &radic;2 sin &theta;.</p>
+      <span class="eq">y = tan<sup>&minus;1</sup>[ (cos &theta; + sin &theta;) / (cos &theta; &minus; sin &theta;) ] = tan<sup>&minus;1</sup>[ (1 + tan &theta;) / (1 &minus; tan &theta;) ] = tan<sup>&minus;1</sup>[ tan(&pi;/4 + &theta;) ] = &pi;/4 + &theta;</span>
+      <p>Substituting &theta; = (1/2) cos<sup>&minus;1</sup>(x<sup>2</sup>) and differentiating w.r.t. x:</p>
+      <span class="eq">dy/dx = (1/2) &middot; [ &minus;1 / &radic;(1 &minus; x<sup>4</sup>) ] &middot; (2x) = &minus;x / &radic;(1 &minus; x<sup>4</sup>)</span>
+    </div>
+    <div class="trick-block">
+      <span class="trick-label">EXPLANATION &amp; MEMORY TRICK</span>
+      Whenever you see &radic;(1 + x<sup>2</sup>) and &radic;(1 &minus; x<sup>2</sup>) together, always substitute <strong>x<sup>2</sup> = cos 2&theta;</strong>. It collapses both square roots into cos &theta; and sin &theta; simultaneously.
+    </div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="qa-item prio-high">
+    <div class="badge-row">
+      <span class="tag tag-meta">Q4(a) &middot; 5 Marks &middot; Unit II</span>
+      <span class="tag tag-meta">Repeated: 2 / 2 (Dec 24 Q4a, Dec 25 Q4a)</span>
+      <span class="tag tag-high">HIGH PRIORITY</span>
+    </div>
+    <div class="q-prompt">Differentiate w.r.t. x: &nbsp; (i) y = tan(x<sup>3</sup>) &nbsp; and &nbsp; (ii) y = (1 + e<sup>x</sup>) / (1 &minus; e<sup>&minus;x</sup>).</div>
+    <div class="ans-block">
+      <span class="ans-label">EXAM-READY ANSWER</span>
+      <p><strong>(i) Chain Rule:</strong> dy/dx = sec<sup>2</sup>(x<sup>3</sup>) &middot; d/dx(x<sup>3</sup>) = <strong>3x<sup>2</sup> sec<sup>2</sup>(x<sup>3</sup>)</strong>.</p>
+      <p><strong>(ii) Simplify first:</strong> Multiply numerator and denominator by e<sup>x</sup>:</p>
+      <span class="eq">y = e<sup>x</sup>(1 + e<sup>x</sup>) / (e<sup>x</sup> &minus; 1) = (e<sup>x</sup> + e<sup>2x</sup>) / (e<sup>x</sup> &minus; 1)</span>
+      <p>Applying Quotient Rule:</p>
+      <span class="eq">dy/dx = [ (e<sup>x</sup> &minus; 1)(e<sup>x</sup> + 2e<sup>2x</sup>) &minus; (e<sup>x</sup> + e<sup>2x</sup>)(e<sup>x</sup>) ] / (e<sup>x</sup> &minus; 1)<sup>2</sup> = e<sup>x</sup>(e<sup>2x</sup> &minus; 2e<sup>x</sup> &minus; 1) / (e<sup>x</sup> &minus; 1)<sup>2</sup></span>
+    </div>
+    <div class="trick-block">
+      <span class="trick-label">EXPLANATION &amp; MEMORY TRICK</span>
+      Eliminating negative exponents (e<sup>&minus;x</sup>) by multiplying top and bottom by e<sup>x</sup> prevents sign errors in Quotient Rule.
+    </div>
+  </div>
+
+  <div class="qa-item prio-high">
+    <div class="badge-row">
+      <span class="tag tag-meta">Q4(b) &middot; 5 Marks &middot; Unit II</span>
+      <span class="tag tag-meta">Repeated: 2 / 2 (Dec 24 Q4b, Dec 25 Q4b)</span>
+      <span class="tag tag-high">HIGH PRIORITY</span>
+    </div>
+    <div class="q-prompt">Find dy/dx when log(xy) = x<sup>2</sup> + y<sup>2</sup>.</div>
+    <div class="ans-block">
+      <span class="ans-label">EXAM-READY ANSWER</span>
+      <p>Expand log(xy) = log x + log y = x<sup>2</sup> + y<sup>2</sup>. Differentiating both sides w.r.t. x:</p>
+      <span class="eq">(1/x) + (1/y)(dy/dx) = 2x + 2y(dy/dx)</span>
+      <p>Group (dy/dx) terms on one side:</p>
+      <span class="eq">(dy/dx)(1/y &minus; 2y) = 2x &minus; 1/x &rArr; (dy/dx)[(1 &minus; 2y<sup>2</sup>)/y] = (2x<sup>2</sup> &minus; 1)/x</span>
+      <span class="eq">dy/dx = [ y(2x<sup>2</sup> &minus; 1) ] / [ x(1 &minus; 2y<sup>2</sup>) ]</span>
+    </div>
+    <div class="trick-block">
+      <span class="trick-label">EXPLANATION &amp; MEMORY TRICK</span>
+      <strong>Expand logs before differentiating:</strong> log(xy) = log x + log y avoids product rule inside 1/(xy).
+    </div>
+  </div>
+
+  <div class="qa-item prio-med">
+    <div class="badge-row">
+      <span class="tag tag-meta">Q4(c) &middot; 5 Marks &middot; Unit II</span>
+      <span class="tag tag-meta">Repeated: 1 / 2 (Dec 25 Q4c)</span>
+      <span class="tag tag-med">MEDIUM PRIORITY</span>
+    </div>
+    <div class="q-prompt">If y = 5<sup>(x+1)/(x&minus;1)</sup>, find dy/dx.</div>
+    <div class="ans-block">
+      <span class="ans-label">EXAM-READY ANSWER</span>
+      <p>Take natural log on both sides: log y = [(x + 1)/(x &minus; 1)] log 5.</p>
+      <p>Differentiating w.r.t. x using Quotient Rule:</p>
+      <span class="eq">(1/y)(dy/dx) = log 5 &middot; [ (x &minus; 1)(1) &minus; (x + 1)(1) ] / (x &minus; 1)<sup>2</sup> = &minus;2 log 5 / (x &minus; 1)<sup>2</sup></span>
+      <span class="eq">dy/dx = &minus;2 log 5 &middot; 5<sup>(x+1)/(x&minus;1)</sup> / (x &minus; 1)<sup>2</sup></span>
+    </div>
+    <div class="trick-block">
+      <span class="trick-label">EXPLANATION &amp; MEMORY TRICK</span>
+      For any variable exponent a<sup>f(x)</sup>, derivative is simply <strong>a<sup>f(x)</sup> &middot; ln(a) &middot; f'(x)</strong>.
+    </div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="qa-item prio-high">
+    <div class="badge-row">
+      <span class="tag tag-meta">Q5(a) &middot; 8 Marks &middot; Unit III</span>
+      <span class="tag tag-meta">Repeated: 2 / 2 (Dec 24 Q6a, Dec 25 Q1e &amp; Q1j)</span>
+      <span class="tag tag-high">HIGH PRIORITY</span>
+    </div>
+    <div class="q-prompt">Using properties of definite integrals, evaluate I = &int;<sub>0</sub><sup>&pi;/2</sup> log(tan x) dx.</div>
+    <div class="ans-block">
+      <span class="ans-label">EXAM-READY ANSWER</span>
+      <p>Let I = &int;<sub>0</sub><sup>&pi;/2</sup> log(tan x) dx &nbsp;&mdash;&nbsp; (1).</p>
+      <p>Apply <span class="key-term">King's Property</span> &int;<sub>0</sub><sup>a</sup> f(x) dx = &int;<sub>0</sub><sup>a</sup> f(a &minus; x) dx:</p>
+      <span class="eq">I = &int;<sub>0</sub><sup>&pi;/2</sup> log(tan(&pi;/2 &minus; x)) dx = &int;<sub>0</sub><sup>&pi;/2</sup> log(cot x) dx &nbsp;&mdash;&nbsp; (2)</span>
+      <p>Adding equations (1) and (2):</p>
+      <span class="eq">2I = &int;<sub>0</sub><sup>&pi;/2</sup> [log(tan x) + log(cot x)] dx = &int;<sub>0</sub><sup>&pi;/2</sup> log(tan x &middot; cot x) dx = &int;<sub>0</sub><sup>&pi;/2</sup> log(1) dx = 0</span>
+      <p>Therefore, <strong>I = 0</strong>.</p>
+    </div>
+    <div class="trick-block">
+      <span class="trick-label">EXPLANATION &amp; MEMORY TRICK</span>
+      King's Property turns tan x into cot x, and <strong>tan x &middot; cot x = 1</strong> &rArr; log(1) = 0. Instant 8 marks!
+    </div>
+  </div>
+
+  <div class="qa-item prio-high">
+    <div class="badge-row">
+      <span class="tag tag-meta">Q5(b) &middot; 7 Marks &middot; Unit III</span>
+      <span class="tag tag-meta">Repeated: 2 / 2 (Dec 24 Q6b, Dec 25 Q5b &amp; Q5c)</span>
+      <span class="tag tag-high">HIGH PRIORITY</span>
+    </div>
+    <div class="q-prompt">Obtain the reduction formula for I<sub>n</sub> = &int; x<sup>n</sup> e<sup>ax</sup> dx (n &isin; &Zopf;<sup>+</sup>) and hence evaluate &int; x<sup>3</sup> e<sup>&minus;2x</sup> dx.</div>
+    <div class="ans-block">
+      <span class="ans-label">EXAM-READY ANSWER</span>
+      <p>Integrate by parts taking u = x<sup>n</sup> and dv = e<sup>ax</sup> dx:</p>
+      <span class="eq">I<sub>n</sub> = x<sup>n</sup> (e<sup>ax</sup>/a) &minus; &int; n x<sup>n&minus;1</sup> (e<sup>ax</sup>/a) dx = (x<sup>n</sup> e<sup>ax</sup>)/a &minus; (n/a) I<sub>n&minus;1</sub></span>
+      <p>For &int; x<sup>3</sup> e<sup>&minus;2x</sup> dx, put a = &minus;2 and n = 3, 2, 1, 0:</p>
+      <span class="eq">I<sub>3</sub> = &minus;(x<sup>3</sup> e<sup>&minus;2x</sup>)/2 + (3/2) I<sub>2</sub></span>
+      <span class="eq">I<sub>2</sub> = &minus;(x<sup>2</sup> e<sup>&minus;2x</sup>)/2 + (2/2) I<sub>1</sub>; &nbsp;&nbsp; I<sub>1</sub> = &minus;(x e<sup>&minus;2x</sup>)/2 + (1/2) I<sub>0</sub>; &nbsp;&nbsp; I<sub>0</sub> = &minus;e<sup>&minus;2x</sup>/2</span>
+      <p>Combining all terms:</p>
+      <span class="eq">&int; x<sup>3</sup> e<sup>&minus;2x</sup> dx = &minus;e<sup>&minus;2x</sup> [ x<sup>3</sup>/2 + 3x<sup>2</sup>/4 + 3x/4 + 3/8 ] + C</span>
+    </div>
+    <div class="trick-block">
+      <span class="trick-label">EXPLANATION &amp; MEMORY TRICK</span>
+      Remember <strong>ILATE</strong>: Algebraic (x<sup>n</sup>) always comes before Exponential (e<sup>ax</sup>), so differentiate x<sup>n</sup> and integrate e<sup>ax</sup>.
+    </div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="qa-item prio-med">
+    <div class="badge-row">
+      <span class="tag tag-meta">Q6(a) &middot; 7 Marks &middot; Unit III</span>
+      <span class="tag tag-meta">Repeated: 1 / 2 (Dec 24 Q5b)</span>
+      <span class="tag tag-med">MEDIUM PRIORITY</span>
+    </div>
+    <div class="q-prompt">Evaluate &int;<sub>a</sub><sup>b</sup> e<sup>x</sup> dx as a limit of a sum.</div>
+    <div class="ans-block">
+      <span class="ans-label">EXAM-READY ANSWER</span>
+      <p>By definition, &int;<sub>a</sub><sup>b</sup> f(x) dx = lim<sub>h&rarr;0</sub> h [ f(a) + f(a + h) + &dots; + f(a + (n&minus;1)h) ], where nh = b &minus; a.</p>
+      <span class="eq">I = lim<sub>h&rarr;0</sub> h [ e<sup>a</sup> + e<sup>a+h</sup> + e<sup>a+2h</sup> + &dots; + e<sup>a+(n&minus;1)h</sup> ] = lim<sub>h&rarr;0</sub> h e<sup>a</sup> [ 1 + e<sup>h</sup> + e<sup>2h</sup> + &dots; + e<sup>(n&minus;1)h</sup> ]</span>
+      <p>This is a geometric progression with common ratio r = e<sup>h</sup> and n terms:</p>
+      <span class="eq">I = lim<sub>h&rarr;0</sub> h e<sup>a</sup> [ (e<sup>nh</sup> &minus; 1) / (e<sup>h</sup> &minus; 1) ] = e<sup>a</sup> (e<sup>b&minus;a</sup> &minus; 1) &middot; lim<sub>h&rarr;0</sub> [ h / (e<sup>h</sup> &minus; 1) ]</span>
+      <p>Since lim<sub>h&rarr;0</sub> (e<sup>h</sup> &minus; 1)/h = 1, we get <strong>I = e<sup>a</sup>(e<sup>b&minus;a</sup> &minus; 1) = e<sup>b</sup> &minus; e<sup>a</sup></strong>.</p>
+    </div>
+    <div class="trick-block">
+      <span class="trick-label">EXPLANATION &amp; MEMORY TRICK</span>
+      Factor out e<sup>a</sup>, sum the GP, replace nh with (b &minus; a), and use the standard limit (e<sup>h</sup> &minus; 1)/h &rarr; 1.
+    </div>
+  </div>
+
+  <div class="qa-item prio-high">
+    <div class="badge-row">
+      <span class="tag tag-meta">Q6(b) &middot; 8 Marks &middot; Unit IV</span>
+      <span class="tag tag-meta">Repeated: 2 / 2 (Dec 24 Q7a(i), Dec 25 Q6b)</span>
+      <span class="tag tag-high">HIGH PRIORITY</span>
+    </div>
+    <div class="q-prompt">Discuss the convergence of the series &Sigma;<sub>n=1</sub><sup>&infin;</sup> (n! &middot; 2<sup>n</sup>) / n<sup>n</sup>.</div>
+    <div class="ans-block">
+      <span class="ans-label">EXAM-READY ANSWER</span>
+      <p>Let a<sub>n</sub> = (n! &middot; 2<sup>n</sup>) / n<sup>n</sup>. Then a<sub>n+1</sub> = ((n + 1)! &middot; 2<sup>n+1</sup>) / (n + 1)<sup>n+1</sup>.</p>
+      <p>Apply <span class="key-term">D'Alembert's Ratio Test</span>:</p>
+      <span class="eq">a<sub>n</sub> / a<sub>n+1</sub> = [ (n! &middot; 2<sup>n</sup>) / n<sup>n</sup> ] &middot; [ (n + 1)<sup>n+1</sup> / ((n + 1) &middot; n! &middot; 2<sup>n</sup> &middot; 2) ] = (1/2) &middot; ((n + 1) / n)<sup>n</sup> = (1/2)(1 + 1/n)<sup>n</sup></span>
+      <p>Taking limit as n &rarr; &infin; (using lim (1 + 1/n)<sup>n</sup> = e &approx; 2.718):</p>
+      <span class="eq">lim<sub>n&rarr;&infin;</sub> (a<sub>n</sub> / a<sub>n+1</sub>) = e / 2 &approx; 2.718 / 2 = 1.359 &gt; 1</span>
+      <p>Since the limit &gt; 1, by D'Alembert's Ratio Test, the series <strong>converges</strong>.</p>
+    </div>
+    <div class="trick-block">
+      <span class="trick-label">EXPLANATION &amp; MEMORY TRICK</span>
+      This exact series appeared in <strong>both</strong> Dec 2024 and Dec 2025! Remember: (n+1)<sup>n+1</sup> cancels one (n+1) with (n+1)! leaving (1 + 1/n)<sup>n</sup> &rarr; e. Since e &gt; 2, e/2 &gt; 1 &rArr; Convergent.
+    </div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="qa-item prio-high">
+    <div class="badge-row">
+      <span class="tag tag-meta">Q7(a) &middot; 8 Marks &middot; Unit IV</span>
+      <span class="tag tag-meta">Repeated: 2 / 2 (Dec 24 Q7b, Dec 25 Q1h)</span>
+      <span class="tag tag-high">HIGH PRIORITY</span>
+    </div>
+    <div class="q-prompt">Find the Taylor series expansion of f(x) = &radic;x about x = 1 up to the 3rd degree.</div>
+    <div class="ans-block">
+      <span class="ans-label">EXAM-READY ANSWER</span>
+      <p>Taylor series about x = a is f(x) = f(a) + (x&minus;a)f'(a) + [(x&minus;a)<sup>2</sup>/2!]f''(a) + [(x&minus;a)<sup>3</sup>/3!]f'''(a) + &dots;</p>
+      <p>At a = 1:</p>
+      <ul class="step-list">
+        <li>f(x) = x<sup>1/2</sup> &rArr; f(1) = 1</li>
+        <li>f'(x) = (1/2)x<sup>&minus;1/2</sup> &rArr; f'(1) = 1/2</li>
+        <li>f''(x) = &minus;(1/4)x<sup>&minus;3/2</sup> &rArr; f''(1) = &minus;1/4</li>
+        <li>f'''(x) = (3/8)x<sup>&minus;5/2</sup> &rArr; f'''(1) = 3/8</li>
+      </ul>
+      <span class="eq">&radic;x = 1 + (1/2)(x &minus; 1) &minus; (1/8)(x &minus; 1)<sup>2</sup> + (1/16)(x &minus; 1)<sup>3</sup> + &dots;</span>
+    </div>
+    <div class="trick-block">
+      <span class="trick-label">EXPLANATION &amp; MEMORY TRICK</span>
+      Don't forget to divide f''(1) by <strong>2! = 2</strong> and f'''(1) by <strong>3! = 6</strong>! That turns &minus;1/4 into &minus;1/8 and 3/8 into 3/48 = 1/16.
+    </div>
+  </div>
+
+  <div class="qa-item prio-med">
+    <div class="badge-row">
+      <span class="tag tag-meta">Q7(b) &middot; 7 Marks &middot; Unit IV</span>
+      <span class="tag tag-meta">Repeated: 1 / 2 (Dec 25 Q7b)</span>
+      <span class="tag tag-med">MEDIUM PRIORITY</span>
+    </div>
+    <div class="q-prompt">Find the middle terms of the binomial expansion (x<sup>4</sup> &minus; 1/x<sup>3</sup>)<sup>15</sup>.</div>
+    <div class="ans-block">
+      <span class="ans-label">EXAM-READY ANSWER</span>
+      <p>Here n = 15 (odd), so total terms = 15 + 1 = 16. There are two middle terms: T<sub>(15+1)/2</sub> = T<sub>8</sub> and T<sub>(15+3)/2</sub> = T<sub>9</sub>.</p>
+      <p>General term: T<sub>r+1</sub> = <sup>15</sup>C<sub>r</sub> (x<sup>4</sup>)<sup>15&minus;r</sup> (&minus;x<sup>&minus;3</sup>)<sup>r</sup> = (&minus;1)<sup>r</sup> &middot; <sup>15</sup>C<sub>r</sub> &middot; x<sup>60&minus;7r</sup>.</p>
+      <span class="eq">For T<sub>8</sub> (r = 7): T<sub>8</sub> = (&minus;1)<sup>7</sup> &middot; <sup>15</sup>C<sub>7</sub> &middot; x<sup>60&minus;49</sup> = &minus;6435 x<sup>11</sup></span>
+      <span class="eq">For T<sub>9</sub> (r = 8): T<sub>9</sub> = (&minus;1)<sup>8</sup> &middot; <sup>15</sup>C<sub>8</sub> &middot; x<sup>60&minus;56</sup> = +6435 x<sup>4</sup></span>
+    </div>
+    <div class="trick-block">
+      <span class="trick-label">EXPLANATION &amp; MEMORY TRICK</span>
+      Odd power n = 15 &rArr; <strong>two middle terms</strong> at (n+1)/2 = 8th and 9th. Remember <sup>15</sup>C<sub>7</sub> = <sup>15</sup>C<sub>8</sub> = 6435, and r is always one less than the term number!
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>Sources</h2>
+  <ol class="sources-list">
+    <li><a href="https://dspace-jcboseust.refread.com/xmlui/handle/123456789/5752" target="_blank" rel="noopener noreferrer">J.C. Bose UST Digital Repository &mdash; Dec 2025 Algebra &amp; Calculus (MTU-209-V / BCA-23-207)</a></li>
+    <li><a href="https://dspace-jcboseust.refread.com/xmlui/handle/123456789/4190" target="_blank" rel="noopener noreferrer">J.C. Bose UST Digital Repository &mdash; Dec 2024 Algebra and Calculus (BCA-23-207)</a></li>
+    <li><a href="https://www.satyug.edu.in/question-bank/" target="_blank" rel="noopener noreferrer">SDIET Question Bank &mdash; BCA (DS / General) 3rd Semester (MTU-209-V)</a></li>
+  </ol>
+</section>
+
+</main>
+</body>
+</html>
