@@ -1,0 +1,1633 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HSMC-04 Management-I (Finance &amp; Accounting) — PYQ Matrix &amp; Solved Model Paper</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Utilitarian · Exam Strategy & Solved Model Paper · AMOLED pure black (#000000) · Answer-first hero · Matrix → Weightage Chart → Solved Part A → Solved Part B (with inline SVG diagrams) · IBM Plex Sans + IBM Plex Mono · High/Medium/Low semantic accents · 0px sharp chart corners · Static HTML/CSS only (zero JS) */
+:root {
+  --paper: #000000;
+  --surface: #0a0c10;
+  --ink: #f4f6f8;
+  --ink2: #cbd5e1;
+  --mute: #94a3b8;
+  --hair: #222933;
+  --hair-strong: #334155;
+  --accent: #38bdf8;
+  --accent-text: #7dd3fc;
+  --high: #f87171;
+  --high-bg: rgba(248, 113, 113, 0.12);
+  --med: #fbbf24;
+  --med-bg: rgba(251, 191, 36, 0.12);
+  --low: #4ade80;
+  --low-bg: rgba(74, 222, 128, 0.12);
+  --violet: #a78bfa;
+  --pad-x: clamp(16px, 6vw, 84px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.58;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 40px var(--pad-x) 84px;
+}
+
+main {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+h1, h2, h3, h4 {
+  color: var(--ink);
+  line-height: 1.24;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+h1 {
+  font-size: clamp(2rem, 4.4vw, 3.1rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin-bottom: 12px;
+}
+
+h2 {
+  font-size: clamp(1.38rem, 2.5vw, 1.85rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--hair-strong);
+  margin-bottom: 20px;
+}
+
+h3 {
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+p {
+  margin: 0 0 12px;
+  color: var(--ink2);
+  max-width: 78ch;
+}
+
+ul, ol {
+  margin: 0 0 14px;
+  padding-left: 22px;
+  color: var(--ink2);
+}
+
+li { margin-bottom: 5px; }
+li strong { color: var(--ink); }
+
+.mono {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.88em;
+}
+
+.num {
+  font-family: 'IBM Plex Mono', monospace;
+  white-space: nowrap;
+  text-align: right;
+}
+
+a {
+  color: var(--accent-text);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(125, 211, 252, 0.35);
+}
+a:hover { border-bottom-color: var(--accent); }
+
+/* Hero */
+.hero {
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--hair);
+}
+
+.meta-line {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.82rem;
+  color: var(--accent-text);
+  margin-bottom: 10px;
+}
+
+.deck {
+  font-size: 1.04rem;
+  color: var(--ink2);
+  max-width: 74ch;
+  margin-bottom: 22px;
+}
+
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  border-top: 1px solid var(--hair);
+  padding-top: 18px;
+}
+
+.kpi {
+  border-left: 2px solid var(--hair-strong);
+  padding-left: 12px;
+}
+
+.kpi.m1 { border-left-color: var(--accent); }
+.kpi.m2 { border-left-color: var(--violet); }
+.kpi.m4 { border-left-color: var(--high); }
+.kpi.m3 { border-left-color: var(--med); }
+
+.kpi-val {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 1.55rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.15;
+}
+
+.kpi-lbl {
+  font-size: 0.82rem;
+  color: var(--mute);
+  margin-top: 4px;
+}
+
+/* Jump Nav */
+.jump-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--hair);
+  margin-bottom: 12px;
+  font-size: 0.88rem;
+}
+
+/* Sections */
+.sec {
+  margin-top: 52px;
+}
+
+/* Badges */
+.badges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+.badge {
+  display: inline-block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 3px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.b-high { color: var(--high); background: var(--high-bg); border: 1px solid rgba(248, 113, 113, 0.35); }
+.b-med  { color: var(--med);  background: var(--med-bg);  border: 1px solid rgba(251, 191, 36, 0.35); }
+.b-low  { color: var(--low);  background: var(--low-bg);  border: 1px solid rgba(74, 222, 128, 0.35); }
+.b-rep  { color: var(--accent-text); background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.3); }
+.b-mod  { color: var(--ink2); background: #11161d; border: 1px solid var(--hair-strong); }
+
+/* Tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 14px 0 22px;
+  border-top: 1px solid var(--hair-strong);
+  border-bottom: 1px solid var(--hair-strong);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  color: var(--ink2);
+}
+
+th {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-align: left;
+  padding: 10px 10px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--hair-strong);
+}
+
+td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--hair);
+  vertical-align: top;
+}
+
+tr:last-child td { border-bottom: none; }
+
+tr.total-row td {
+  color: var(--ink);
+  font-weight: 700;
+  border-top: 1px solid var(--hair-strong);
+  background: var(--surface);
+}
+
+td.num, th.num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Figures & SVGs */
+figure {
+  margin: 22px 0;
+  padding: 16px 0;
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+}
+
+.fig-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+figcaption {
+  font-size: 0.8rem;
+  color: var(--mute);
+  margin-top: 8px;
+}
+
+svg text {
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+}
+
+svg .svg-mono {
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+svg .bar-group:hover rect { opacity: 1; }
+svg .chart-bars:hover .bar-group:not(:hover) rect { opacity: 0.45; }
+svg .bar-group rect { transition: opacity 0.15s ease; }
+
+/* Question blocks (open canvas, hairline separated) */
+.q-item {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--hair);
+}
+
+.q-item:last-child { border-bottom: none; }
+
+.q-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 14px;
+  margin-bottom: 10px;
+}
+
+.q-title {
+  font-size: 1.03rem;
+  font-weight: 700;
+  color: var(--ink);
+  flex: 1 1 320px;
+}
+
+.q-marks {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--accent-text);
+  white-space: nowrap;
+}
+
+.sub-q {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--hair);
+}
+
+.ans-block {
+  margin-top: 8px;
+}
+
+.ans-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent-text);
+  margin-bottom: 4px;
+}
+
+.remember {
+  margin-top: 10px;
+  padding: 8px 0 8px 14px;
+  border-left: 3px solid var(--med);
+  color: var(--ink2);
+  font-size: 0.91rem;
+}
+
+.remember strong {
+  color: var(--med);
+}
+
+.note-line {
+  margin-top: 8px;
+  padding: 8px 0 8px 14px;
+  border-left: 3px solid var(--high);
+  color: var(--ink2);
+  font-size: 0.88rem;
+}
+
+.note-line strong { color: var(--high); }
+
+.eq {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.88rem;
+  color: var(--ink);
+  background: var(--surface);
+  border-left: 2px solid var(--accent);
+  padding: 8px 12px;
+  margin: 8px 0;
+  overflow-x: auto;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin: 12px 0;
+}
+
+.col-pane {
+  border-top: 1px solid var(--hair-strong);
+  padding-top: 10px;
+}
+
+.t-acct {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border-top: 1px solid var(--hair-strong);
+  border-bottom: 1px solid var(--hair-strong);
+  margin: 10px 0 18px;
+}
+
+.t-acct .side {
+  padding: 8px 10px;
+}
+
+.t-acct .side:first-child {
+  border-right: 1px solid var(--hair-strong);
+}
+
+.t-acct table {
+  font-size: 0.84rem;
+}
+
+.t-acct th {
+  padding: 6px 6px;
+}
+
+.t-acct td {
+  padding: 5px 6px;
+}
+
+.pass-plan {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 14px;
+}
+
+.plan-col {
+  border-top: 2px solid var(--hair-strong);
+  padding-top: 10px;
+}
+.plan-col.p-high { border-top-color: var(--high); }
+.plan-col.p-med  { border-top-color: var(--med); }
+.plan-col.p-low  { border-top-color: var(--low); }
+
+@media screen and (max-width: 780px) {
+  body { padding: 24px 16px 60px; }
+  .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .two-col, .t-acct, .pass-plan { grid-template-columns: 1fr; }
+  .t-acct .side:first-child { border-right: none; border-bottom: 1px solid var(--hair-strong); }
+}
+
+@media print {
+  @page { size: A4; margin: 12mm 8mm; background: var(--paper, #000); }
+  :root { --pad-x: 4mm; }
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+  *:not(.img-wrap) { overflow: visible !important; }
+  * { white-space: normal !important; }
+  section, .sec, .sec-s { margin-top: 32px !important; }
+  table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 12px; }
+  thead { display: table-header-group; }
+  tfoot { display: table-row-group; }
+  th, td { overflow-wrap: break-word; padding: 6px 8px !important; }
+  img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
+  pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
+  tr, li, dt, dd, img, svg, figure, blockquote, pre, article, section > div > div, section > div:has(> h2:last-child, > h3:last-child) { break-inside: avoid; }
+  h1, h2, h3, h4, h5, h6, dt, :first-child:has(+ h2, + h3, + h4) { break-after: avoid; break-inside: avoid; }
+  p { orphans: 3; widows: 3; }
+  main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
+}
+</style>
+</head>
+<body>
+<main>
+
+  <header class="hero">
+    <div class="meta-line">HSMC-04 · B.Tech 7th Sem · J.C. Bose UST (YMCA) · Dec 2024, Jul 2025 &amp; Dec 2025 PYQ Analysis</div>
+    <h1>Management-I (Finance &amp; Accounting)</h1>
+    <p class="deck">Complete syllabus-to-PYQ frequency matrix across three recent university papers (315 printed marks) paired with a full 75-mark solved model paper. Every question carries its repetition count, priority tier, exam-ready answer, memory hook, and diagrams.</p>
+    <div class="kpi-strip">
+      <div class="kpi m1">
+        <div class="kpi-val">32.9%</div>
+        <div class="kpi-lbl">Module 1 · 103.5 / 315 marks (exact 34.5 every paper)</div>
+      </div>
+      <div class="kpi m2">
+        <div class="kpi-val">25.1%</div>
+        <div class="kpi-lbl">Module 2 · 79.0 / 315 marks (avg 26.3 / paper)</div>
+      </div>
+      <div class="kpi m4">
+        <div class="kpi-val">25.1%</div>
+        <div class="kpi-lbl">Module 4 · 79.0 / 315 marks (avg 26.3 / paper)</div>
+      </div>
+      <div class="kpi m3">
+        <div class="kpi-val">17.0%</div>
+        <div class="kpi-lbl">Module 3 · 53.5 / 315 marks (avg 17.8 / paper)</div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="jump-nav" aria-label="Page sections">
+    <a href="#weightage">Weightage Chart</a>
+    <a href="#matrix">Syllabus-to-PYQ Matrix</a>
+    <a href="#strategy">Pass &amp; Score Plan</a>
+    <a href="#part-a">Model Paper: Part A (15M)</a>
+    <a href="#part-b">Model Paper: Part B (60M, all 6 solved)</a>
+  </nav>
+
+  <!-- SECTION 1: WEIGHTAGE CHART -->
+  <section class="sec" id="weightage">
+    <h2>Module 1 locks in 34.5 marks in every paper; Modules 2 &amp; 4 share second place</h2>
+    <p>Each HSMC-04 question paper prints <strong>105 marks</strong> (15 compulsory marks in Part A plus 6 optional 15-mark questions in Part B, of which you attempt 4 for 75 marks total). Part A has kept the exact same blueprint across all three sittings: <strong>3 questions from Mod 1</strong>, <strong>2 from Mod 2</strong>, <strong>2 from Mod 3</strong>, and <strong>3 from Mod 4</strong>.</p>
+
+    <figure>
+      <div class="fig-title">Module 1 holds a constant 34.5-mark ceiling while Module 3 jumped from 10 to 25.5 marks in July 2025</div>
+      <svg viewBox="0 0 700 250" width="100%" role="img" aria-label="Stacked horizontal bar chart of marks per module across Dec 2024, July 2025, and Dec 2025">
+        <!-- Legend -->
+        <g transform="translate(110, 12)">
+          <rect x="0" y="0" width="14" height="14" fill="#38bdf8"/>
+          <text x="20" y="12" fill="#cbd5e1" font-size="13">Mod 1: Accounting &amp; Final A/c</text>
+          <rect x="215" y="0" width="14" height="14" fill="#a78bfa"/>
+          <text x="235" y="12" fill="#cbd5e1" font-size="13">Mod 2: Analysis &amp; Flows</text>
+          <rect x="395" y="0" width="14" height="14" fill="#fbbf24"/>
+          <text x="415" y="12" fill="#cbd5e1" font-size="13">Mod 3: Costing &amp; Variances</text>
+          <rect x="0" y="24" width="14" height="14" fill="#f87171"/>
+          <text x="20" y="36" fill="#cbd5e1" font-size="13">Mod 4: Budgets, BEP &amp; Decisions (total bar = 105 printed marks)</text>
+        </g>
+
+        <!-- Scale: x=110 to x=635 => 525px for 105 marks => 5px per mark -->
+        <!-- Vertical gridlines -->
+        <g stroke="#222933" stroke-width="1">
+          <line x1="110" y1="68" x2="110" y2="212"/>
+          <line x1="235" y1="68" x2="235" y2="212"/>
+          <line x1="360" y1="68" x2="360" y2="212"/>
+          <line x1="485" y1="68" x2="485" y2="212"/>
+          <line x1="635" y1="68" x2="635" y2="212"/>
+        </g>
+
+        <!-- Row 1: Dec 2024 (34.5, 28.0, 10.0, 32.5) -->
+        <g class="chart-bars">
+          <text x="100" y="101" fill="#f4f6f8" font-size="14" font-weight="600" text-anchor="end">Dec 2024</text>
+          <g class="bar-group"><title>Dec 2024 · Module 1: 34.5 marks (32.9%)</title>
+            <rect x="110" y="78" width="172.5" height="34" fill="#38bdf8"/>
+            <text x="196" y="100" fill="#000" font-size="13" font-weight="700" text-anchor="middle" class="svg-mono">34.5</text>
+          </g>
+          <g class="bar-group"><title>Dec 2024 · Module 2: 28.0 marks (26.7%)</title>
+            <rect x="282.5" y="78" width="140" height="34" fill="#a78bfa"/>
+            <text x="352" y="100" fill="#000" font-size="13" font-weight="700" text-anchor="middle" class="svg-mono">28.0</text>
+          </g>
+          <g class="bar-group"><title>Dec 2024 · Module 3: 10.0 marks (9.5%)</title>
+            <rect x="422.5" y="78" width="50" height="34" fill="#fbbf24"/>
+            <text x="447.5" y="100" fill="#000" font-size="12" font-weight="700" text-anchor="middle" class="svg-mono">10</text>
+          </g>
+          <g class="bar-group"><title>Dec 2024 · Module 4: 32.5 marks (31.0%)</title>
+            <rect x="472.5" y="78" width="162.5" height="34" fill="#f87171"/>
+            <text x="554" y="100" fill="#000" font-size="13" font-weight="700" text-anchor="middle" class="svg-mono">32.5</text>
+          </g>
+
+          <!-- Row 2: July 2025 (34.5, 18.0, 25.5, 27.0) -->
+          <text x="100" y="149" fill="#f4f6f8" font-size="14" font-weight="600" text-anchor="end">July 2025</text>
+          <g class="bar-group"><title>July 2025 · Module 1: 34.5 marks (32.9%)</title>
+            <rect x="110" y="126" width="172.5" height="34" fill="#38bdf8"/>
+            <text x="196" y="148" fill="#000" font-size="13" font-weight="700" text-anchor="middle" class="svg-mono">34.5</text>
+          </g>
+          <g class="bar-group"><title>July 2025 · Module 2: 18.0 marks (17.1%)</title>
+            <rect x="282.5" y="126" width="90" height="34" fill="#a78bfa"/>
+            <text x="327.5" y="148" fill="#000" font-size="13" font-weight="700" text-anchor="middle" class="svg-mono">18.0</text>
+          </g>
+          <g class="bar-group"><title>July 2025 · Module 3: 25.5 marks (24.3%)</title>
+            <rect x="372.5" y="126" width="127.5" height="34" fill="#fbbf24"/>
+            <text x="436" y="148" fill="#000" font-size="13" font-weight="700" text-anchor="middle" class="svg-mono">25.5</text>
+          </g>
+          <g class="bar-group"><title>July 2025 · Module 4: 27.0 marks (25.7%)</title>
+            <rect x="500" y="126" width="135" height="34" fill="#f87171"/>
+            <text x="567.5" y="148" fill="#000" font-size="13" font-weight="700" text-anchor="middle" class="svg-mono">27.0</text>
+          </g>
+
+          <!-- Row 3: Dec 2025 (34.5, 33.0, 18.0, 19.5) -->
+          <text x="100" y="197" fill="#f4f6f8" font-size="14" font-weight="600" text-anchor="end">Dec 2025</text>
+          <g class="bar-group"><title>Dec 2025 · Module 1: 34.5 marks (32.9%)</title>
+            <rect x="110" y="174" width="172.5" height="34" fill="#38bdf8"/>
+            <text x="196" y="196" fill="#000" font-size="13" font-weight="700" text-anchor="middle" class="svg-mono">34.5</text>
+          </g>
+          <g class="bar-group"><title>Dec 2025 · Module 2: 33.0 marks (31.4%)</title>
+            <rect x="282.5" y="174" width="165" height="34" fill="#a78bfa"/>
+            <text x="365" y="196" fill="#000" font-size="13" font-weight="700" text-anchor="middle" class="svg-mono">33.0</text>
+          </g>
+          <g class="bar-group"><title>Dec 2025 · Module 3: 18.0 marks (17.1%)</title>
+            <rect x="447.5" y="174" width="90" height="34" fill="#fbbf24"/>
+            <text x="492.5" y="196" fill="#000" font-size="13" font-weight="700" text-anchor="middle" class="svg-mono">18.0</text>
+          </g>
+          <g class="bar-group"><title>Dec 2025 · Module 4: 19.5 marks (18.6%)</title>
+            <rect x="537.5" y="174" width="97.5" height="34" fill="#f87171"/>
+            <text x="586" y="196" fill="#000" font-size="13" font-weight="700" text-anchor="middle" class="svg-mono">19.5</text>
+          </g>
+        </g>
+
+        <!-- X-axis ticks -->
+        <text x="110" y="232" fill="#94a3b8" font-size="12" text-anchor="middle" class="svg-mono">0</text>
+        <text x="235" y="232" fill="#94a3b8" font-size="12" text-anchor="middle" class="svg-mono">25</text>
+        <text x="360" y="232" fill="#94a3b8" font-size="12" text-anchor="middle" class="svg-mono">50</text>
+        <text x="485" y="232" fill="#94a3b8" font-size="12" text-anchor="middle" class="svg-mono">75</text>
+        <text x="635" y="232" fill="#94a3b8" font-size="12" text-anchor="middle" class="svg-mono">105 marks</text>
+      </svg>
+      <figcaption>Source: Printed marks counted from Dec 2024 (C-007703), July 2025 (007704), and Dec 2025 (007711) HSMC-04 papers. July 2025 Q4(a) compares Standard vs Marginal Costing (5 marks) and is split 2.5 / 2.5 between Modules 3 and 4.</figcaption>
+    </figure>
+  </section>
+
+  <!-- SECTION 2: SYLLABUS TO PYQ MATRIX -->
+  <section class="sec" id="matrix">
+    <h2>Syllabus-to-PYQ Frequency &amp; Weightage Matrix</h2>
+    <p>Every topic in the official syllabus is mapped below against its exact question appearances. <strong>HIGH</strong> = repeated in 2–3 papers and/or ≥15 cumulative marks. <strong>MEDIUM</strong> = 1–2 papers, 6–14 marks. <strong>LOW</strong> = rare or 0–5 marks.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Mod</th>
+            <th>Syllabus Topic</th>
+            <th>Dec 2024</th>
+            <th>July 2025</th>
+            <th>Dec 2025</th>
+            <th class="num">Repeat</th>
+            <th class="num">Marks (3Y)</th>
+            <th>Priority</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono">M1</td>
+            <td>Nature, scope &amp; comparison of Financial / Cost / Management Accounting</td>
+            <td>Q1(a) 1.5, Q2(a) 10</td>
+            <td>Q1(a) 1.5, Q2(a) 9</td>
+            <td>Q1(a) 1.5</td>
+            <td class="num">3/3</td>
+            <td class="num">23.5</td>
+            <td><span class="badge b-high">HIGH</span></td>
+          </tr>
+          <tr>
+            <td class="mono">M1</td>
+            <td>Accounting Principles, Ind AS &amp; IFRS</td>
+            <td>Q1(b) 1.5, Q2(b) 5</td>
+            <td>Q1(b) 1.5, Q2(b) 6</td>
+            <td>Q1(b,c) 3, Q6(a,b) 15</td>
+            <td class="num">3/3</td>
+            <td class="num">32.0</td>
+            <td><span class="badge b-high">HIGH</span></td>
+          </tr>
+          <tr>
+            <td class="mono">M1</td>
+            <td>Final Accounts with adjustments (Trading, P&amp;L, Balance Sheet)</td>
+            <td>Q1(c) 1.5, Q7 15</td>
+            <td>Q7 15</td>
+            <td>Q2(a) 10</td>
+            <td class="num">3/3</td>
+            <td class="num">41.5</td>
+            <td><span class="badge b-high">HIGH</span></td>
+          </tr>
+          <tr>
+            <td class="mono">M1</td>
+            <td>Capital vs Revenue Expenditure</td>
+            <td>—</td>
+            <td>—</td>
+            <td>Q2(b) 5</td>
+            <td class="num">1/3</td>
+            <td class="num">5.0</td>
+            <td><span class="badge b-low">LOW</span></td>
+          </tr>
+          <tr>
+            <td class="mono">M1</td>
+            <td>Reading &amp; understanding Annual Report</td>
+            <td>—</td>
+            <td>Q1(c) 1.5</td>
+            <td>—</td>
+            <td class="num">1/3</td>
+            <td class="num">1.5</td>
+            <td><span class="badge b-low">LOW</span></td>
+          </tr>
+          <tr>
+            <td class="mono">M2</td>
+            <td>Financial Statement Analysis — meaning, role &amp; techniques</td>
+            <td>Q1(e) 1.5, Q3(b) 5</td>
+            <td>Q1(e) 1.5</td>
+            <td>Q1(e) 1.5</td>
+            <td class="num">3/3</td>
+            <td class="num">9.5</td>
+            <td><span class="badge b-med">MEDIUM</span></td>
+          </tr>
+          <tr>
+            <td class="mono">M2</td>
+            <td>Ratio Analysis (Profitability, Liquidity &amp; Numericals)</td>
+            <td>Q3(a) 10</td>
+            <td>Q3(a) 10</td>
+            <td>Q3(a) 5, Q4(a) 5, Q4(b) 10</td>
+            <td class="num">3/3</td>
+            <td class="num">40.0</td>
+            <td><span class="badge b-high">HIGH</span></td>
+          </tr>
+          <tr>
+            <td class="mono">M2</td>
+            <td>Fund Flow vs Cash Flow Statement (incl. FFS steps)</td>
+            <td>Q1(d) 1.5</td>
+            <td>Q3(b) 5</td>
+            <td>Q1(d) 1.5, Q3(b) 10</td>
+            <td class="num">3/3</td>
+            <td class="num">18.0</td>
+            <td><span class="badge b-high">HIGH</span></td>
+          </tr>
+          <tr>
+            <td class="mono">M2</td>
+            <td>Cash Flow Statement (AS-3) — activities &amp; format</td>
+            <td>Q4(a) 10</td>
+            <td>Q1(d) 1.5</td>
+            <td>—</td>
+            <td class="num">2/3</td>
+            <td class="num">11.5</td>
+            <td><span class="badge b-med">MEDIUM</span></td>
+          </tr>
+          <tr>
+            <td class="mono">M3</td>
+            <td>Classification of Costs (Direct/Indirect, Fixed/Variable, Prime)</td>
+            <td>Q1(f,g) 3</td>
+            <td>Q1(f) 1.5</td>
+            <td>Q5(a) 7.5</td>
+            <td class="num">3/3</td>
+            <td class="num">12.0</td>
+            <td><span class="badge b-med">MEDIUM</span></td>
+          </tr>
+          <tr>
+            <td class="mono">M3</td>
+            <td>Cost Sheet (definition &amp; numerical)</td>
+            <td>—</td>
+            <td>Q1(g) 1.5</td>
+            <td>Q5(b) 7.5</td>
+            <td class="num">2/3</td>
+            <td class="num">9.0</td>
+            <td><span class="badge b-med">MEDIUM</span></td>
+          </tr>
+          <tr>
+            <td class="mono">M3</td>
+            <td>Standard Costing &amp; Material/Labour Variances</td>
+            <td>Q6(b) 7</td>
+            <td>Q4(a) 2.5*, Q6 15</td>
+            <td>Q1(f,g) 3</td>
+            <td class="num">3/3</td>
+            <td class="num">27.5</td>
+            <td><span class="badge b-high">HIGH</span></td>
+          </tr>
+          <tr>
+            <td class="mono">M3</td>
+            <td>Inventory Valuation</td>
+            <td>—</td>
+            <td>Q4(b) 5</td>
+            <td>—</td>
+            <td class="num">1/3</td>
+            <td class="num">5.0</td>
+            <td><span class="badge b-low">LOW</span></td>
+          </tr>
+          <tr>
+            <td class="mono">M4</td>
+            <td>Budgetary Control — objectives, advantages, limitations, essentials</td>
+            <td>Q1(h) 1.5</td>
+            <td>Q1(h) 1.5</td>
+            <td>Q7(a) 7.5</td>
+            <td class="num">3/3</td>
+            <td class="num">10.5</td>
+            <td><span class="badge b-med">MEDIUM</span></td>
+          </tr>
+          <tr>
+            <td class="mono">M4</td>
+            <td>Cash Budget, Flexible Budget &amp; Zero-Base Budgeting (ZBB)</td>
+            <td>Q4(b) 5</td>
+            <td>Q1(i) 1.5, Q5(b) 7.5</td>
+            <td>Q1(h) 1.5</td>
+            <td class="num">3/3</td>
+            <td class="num">15.5</td>
+            <td><span class="badge b-high">HIGH</span></td>
+          </tr>
+          <tr>
+            <td class="mono">M4</td>
+            <td>Marginal Costing &amp; BEP Analysis (theory + numerical)</td>
+            <td>Q1(j) 1.5, Q5(b) 7.5, Q6(a) 8</td>
+            <td>Q4(a) 2.5*, Q4(c) 5</td>
+            <td>Q1(i,j) 3</td>
+            <td class="num">3/3</td>
+            <td class="num">27.5</td>
+            <td><span class="badge b-high">HIGH</span></td>
+          </tr>
+          <tr>
+            <td class="mono">M4</td>
+            <td>Decision Making (Accept/Reject, Make/Buy, Optimum Sales Mix)</td>
+            <td>Q1(i) 1.5, Q5(a) 7.5</td>
+            <td>Q1(j) 1.5, Q5(a) 7.5</td>
+            <td>Q7(b) 7.5</td>
+            <td class="num">3/3</td>
+            <td class="num">25.5</td>
+            <td><span class="badge b-high">HIGH</span></td>
+          </tr>
+          <tr class="total-row">
+            <td>ALL</td>
+            <td>Total Printed Marks (Part A 15 + Part B 90 per paper)</td>
+            <td class="num">105.0</td>
+            <td class="num">105.0</td>
+            <td class="num">105.0</td>
+            <td class="num">—</td>
+            <td class="num">315.0</td>
+            <td>4 Modules</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 3: PASS & SCORE PLAN -->
+  <section class="sec" id="strategy">
+    <h2>Three-tier revision order for fastest marks</h2>
+    <div class="pass-plan">
+      <div class="plan-col p-high">
+        <h3>1 · Do First (HIGH — ~65% of paper)</h3>
+        <ul>
+          <li><strong>Final Accounts numerical</strong> (Dec 2024 &amp; Jul 2025 used the exact same 3 adjustments: Closing Stock, 5% P&amp;M Dep., Accrued Interest!).</li>
+          <li><strong>Ind AS / IFRS &amp; Accounting Types</strong> (guaranteed Part A + Part B).</li>
+          <li><strong>Ratio Analysis</strong> (Profitability + Liquidity + Quick/Current numerical).</li>
+          <li><strong>BEP numerical &amp; Decision Making</strong> (P/V, BEP, MoS, Make/Buy, Accept/Reject).</li>
+          <li><strong>Standard Costing Variances</strong> (MCV/MPV/MUV &amp; LCV/LRV/LEV).</li>
+        </ul>
+      </div>
+      <div class="plan-col p-med">
+        <h3>2 · Lock Second (MEDIUM — ~25% of paper)</h3>
+        <ul>
+          <li><strong>Fund Flow vs Cash Flow</strong> (table + AS-3 3-activity format).</li>
+          <li><strong>Cost Sheet numerical</strong> (Prime → Works → COP → COGS → COS).</li>
+          <li><strong>Budgetary Control &amp; Budget types</strong> (Cash Budget format, Flexible Budget, ZBB).</li>
+          <li><strong>Cost Classification</strong> (Fixed/Variable/Semi-variable, Direct/Indirect).</li>
+        </ul>
+      </div>
+      <div class="plan-col p-low">
+        <h3>3 · Quick Skim (LOW — ~10% of paper)</h3>
+        <ul>
+          <li><strong>Capital vs Revenue Expenditure</strong> (only Dec 2025, 5M — 1-minute rule).</li>
+          <li><strong>Annual Report contents</strong> (1.5M short answer).</li>
+          <li><strong>Inventory Valuation importance</strong> (FIFO/LIFO/Weighted Avg + matching).</li>
+          <li><strong>Expand/Contract &amp; New Markets</strong> (margin-based extension of Mod 4 decisions).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: SOLVED MODEL PAPER - PART A -->
+  <section class="sec" id="part-a">
+    <h2>Model Paper · Part A (Compulsory Short Answers)</h2>
+    <p><strong>Time:</strong> 3 Hours &nbsp;|&nbsp; <strong>Max Marks:</strong> 75 &nbsp;|&nbsp; <strong>Part A:</strong> Attempt all 10 questions × 1.5 marks = <strong>15 marks</strong>. Write 3–5 crisp lines or 2–3 bullets per answer.</p>
+
+    <div class="q-item">
+      <div class="q-head">
+        <div class="q-title">Q1(a). Distinguish between Financial Accounting, Cost Accounting, and Management Accounting.
+          <span class="badges"><span class="badge b-mod">M1</span><span class="badge b-rep">3/3</span><span class="badge b-high">HIGH</span></span>
+        </div>
+        <div class="q-marks">1.5 Marks</div>
+      </div>
+      <div class="ans-block">
+        <div class="ans-label">EXAM-READY ANSWER</div>
+        <ul>
+          <li><strong>Financial Accounting:</strong> Records past transactions to prepare statutory statements (P&amp;L, Balance Sheet) for <em>external</em> users (investors, banks, tax authorities).</li>
+          <li><strong>Cost Accounting:</strong> Ascertains, classifies, and controls cost per unit/product for <em>internal</em> cost control and pricing.</li>
+          <li><strong>Management Accounting:</strong> Uses both financial and cost data (budgets, ratios, BEP) for <em>future-oriented internal</em> planning and decision making.</li>
+        </ul>
+      </div>
+      <div class="remember"><strong>Remember:</strong> <em>F-C-M = External Past / Product Cost / Internal Future.</em></div>
+    </div>
+
+    <div class="q-item">
+      <div class="q-head">
+        <div class="q-title">Q1(b). Define IFRS and state how it relates to Ind AS.
+          <span class="badges"><span class="badge b-mod">M1</span><span class="badge b-rep">3/3</span><span class="badge b-high">HIGH</span></span>
+        </div>
+        <div class="q-marks">1.5 Marks</div>
+      </div>
+      <div class="ans-block">
+        <div class="ans-label">EXAM-READY ANSWER</div>
+        <p><strong>IFRS</strong> (International Financial Reporting Standards) are globally accepted accounting rules issued by the <strong>IASB</strong> (International Accounting Standards Board) to make financial statements transparent, comparable, and reliable across countries. India did not adopt IFRS word-for-word; instead it <strong>converged</strong> with IFRS by issuing <strong>Ind AS</strong> (with minor country-specific modifications called <em>carve-outs/carve-ins</em>).</p>
+      </div>
+      <div class="remember"><strong>Remember:</strong> <em>IFRS = Global Rulebook (IASB); Ind AS = Indian version converged with IFRS.</em></div>
+    </div>
+
+    <div class="q-item">
+      <div class="q-head">
+        <div class="q-title">Q1(c). What are adjustments in final accounts? Explain with one example.
+          <span class="badges"><span class="badge b-mod">M1</span><span class="badge b-rep">3/3</span><span class="badge b-high">HIGH</span></span>
+        </div>
+        <div class="q-marks">1.5 Marks</div>
+      </div>
+      <div class="ans-block">
+        <div class="ans-label">EXAM-READY ANSWER</div>
+        <p>Adjustments are end-of-year entries for transactions omitted from or partially recorded in the Trial Balance so that final accounts show the <strong>true profit/loss and financial position</strong> under accrual accounting. Every adjustment has a <strong>dual effect</strong>. <em>Example:</em> <strong>Closing Stock</strong> is credited to the Trading Account and shown as a Current Asset in the Balance Sheet.</p>
+      </div>
+      <div class="remember"><strong>Remember:</strong> <em>Outside Trial Balance = always appears in 2 places (1 in Trading/P&amp;L + 1 in Balance Sheet).</em></div>
+    </div>
+
+    <div class="q-item">
+      <div class="q-head">
+        <div class="q-title">Q1(d). State two key differences between Funds Flow Statement and Cash Flow Statement.
+          <span class="badges"><span class="badge b-mod">M2</span><span class="badge b-rep">3/3</span><span class="badge b-high">HIGH</span></span>
+        </div>
+        <div class="q-marks">1.5 Marks</div>
+      </div>
+      <div class="ans-block">
+        <div class="ans-label">EXAM-READY ANSWER</div>
+        <ul>
+          <li><strong>Basis/Scope:</strong> Funds Flow Statement uses a <em>broader</em> concept (changes in <strong>Working Capital</strong> = Current Assets − Current Liabilities). Cash Flow Statement uses a <em>narrow</em> concept (inflow/outflow of <strong>Cash &amp; Cash Equivalents</strong>).</li>
+          <li><strong>Accounting Standard:</strong> Cash Flow is mandatory for listed/large companies under <strong>AS-3</strong>; Funds Flow is non-statutory (internal managerial tool).</li>
+        </ul>
+      </div>
+      <div class="remember"><strong>Remember:</strong> <em>FFS = Working Capital (internal); CFS = Cash only (AS-3 mandatory).</em></div>
+    </div>
+
+    <div class="q-item">
+      <div class="q-head">
+        <div class="q-title">Q1(e). Why is financial statement analysis important for stakeholders?
+          <span class="badges"><span class="badge b-mod">M2</span><span class="badge b-rep">3/3</span><span class="badge b-med">MEDIUM</span></span>
+        </div>
+        <div class="q-marks">1.5 Marks</div>
+      </div>
+      <div class="ans-block">
+        <div class="ans-label">EXAM-READY ANSWER</div>
+        <p>Raw financial statements only list balances; analysis (ratios, trend, common-size) converts them into decision-ready insights. <strong>Investors</strong> judge profitability and return, <strong>creditors/banks</strong> check liquidity and solvency before lending, and <strong>management</strong> tracks operational efficiency and growth trends.</p>
+      </div>
+      <div class="remember"><strong>Remember:</strong> <em>Investors want Profit, Banks want Safety (Liquidity), Managers want Efficiency.</em></div>
+    </div>
+
+    <div class="q-item">
+      <div class="q-head">
+        <div class="q-title">Q1(f). Differentiate between Direct Cost and Indirect Cost (or Fixed vs Variable Cost).
+          <span class="badges"><span class="badge b-mod">M3</span><span class="badge b-rep">3/3</span><span class="badge b-med">MEDIUM</span></span>
+        </div>
+        <div class="q-marks">1.5 Marks</div>
+      </div>
+      <div class="ans-block">
+        <div class="ans-label">EXAM-READY ANSWER</div>
+        <ul>
+          <li><strong>Direct Cost:</strong> Easily traceable to a specific product/job (e.g., raw material, direct wages). Sum of direct costs = <strong>Prime Cost</strong>.</li>
+          <li><strong>Indirect Cost (Overheads):</strong> Common to multiple products and must be apportioned (e.g., factory rent, supervisor salary, depreciation).</li>
+        </ul>
+      </div>
+      <div class="remember"><strong>Remember:</strong> <em>Direct = point to 1 unit; Indirect = shared overhead.</em></div>
+    </div>
+
+    <div class="q-item">
+      <div class="q-head">
+        <div class="q-title">Q1(g). Define Standard Costing and Labour Variance.
+          <span class="badges"><span class="badge b-mod">M3</span><span class="badge b-rep">3/3</span><span class="badge b-high">HIGH</span></span>
+        </div>
+        <div class="q-marks">1.5 Marks</div>
+      </div>
+      <div class="ans-block">
+        <div class="ans-label">EXAM-READY ANSWER</div>
+        <p><strong>Standard Costing</strong> is a control technique where predetermined target (standard) costs are set in advance and compared with actual costs to find <strong>variances</strong> (favorable or adverse). <strong>Labour Variance</strong> measures the difference between standard labour cost for actual output and actual wages paid, helping monitor wage rates and worker efficiency.</p>
+      </div>
+      <div class="remember"><strong>Remember:</strong> <em>Standard − Actual = Variance (+ is Favourable, − is Adverse).</em></div>
+    </div>
+
+    <div class="q-item">
+      <div class="q-head">
+        <div class="q-title">Q1(h). What is Zero-Base Budgeting (ZBB) and Cash Budget?
+          <span class="badges"><span class="badge b-mod">M4</span><span class="badge b-rep">3/3</span><span class="badge b-high">HIGH</span></span>
+        </div>
+        <div class="q-marks">1.5 Marks</div>
+      </div>
+      <div class="ans-block">
+        <div class="ans-label">EXAM-READY ANSWER</div>
+        <ul>
+          <li><strong>ZBB:</strong> Every budget cycle starts from a <strong>base of zero</strong> instead of last year's figures; managers must justify every rupee of expense fresh based on cost-benefit.</li>
+          <li><strong>Cash Budget:</strong> A short-term forecast of expected cash <em>receipts</em> and <em>payments</em> over a period to prevent cash shortages or idle cash surpluses.</li>
+        </ul>
+      </div>
+      <div class="remember"><strong>Remember:</strong> <em>ZBB = Start from ₹0, justify everything; Cash Budget = Opening + Receipts − Payments = Closing.</em></div>
+    </div>
+
+    <div class="q-item">
+      <div class="q-head">
+        <div class="q-title">Q1(i). What is Break-Even Point (BEP)?
+          <span class="badges"><span class="badge b-mod">M4</span><span class="badge b-rep">3/3</span><span class="badge b-high">HIGH</span></span>
+        </div>
+        <div class="q-marks">1.5 Marks</div>
+      </div>
+      <div class="ans-block">
+        <div class="ans-label">EXAM-READY ANSWER</div>
+        <p><strong>BEP</strong> is the sales volume (in units or rupees) at which <strong>Total Sales = Total Cost</strong>, meaning <strong>zero profit and zero loss</strong> (Contribution = Fixed Cost). Formula: <code>BEP (units) = Fixed Cost / Contribution per unit</code>; <code>BEP (₹) = Fixed Cost / P/V Ratio</code>.</p>
+      </div>
+      <div class="remember"><strong>Remember:</strong> <em>No Profit, No Loss point — every rupee sold above BEP generates profit!</em></div>
+    </div>
+
+    <div class="q-item">
+      <div class="q-head">
+        <div class="q-title">Q1(j). Explain Marginal Costing and its role in Make-or-Buy decisions.
+          <span class="badges"><span class="badge b-mod">M4</span><span class="badge b-rep">3/3</span><span class="badge b-high">HIGH</span></span>
+        </div>
+        <div class="q-marks">1.5 Marks</div>
+      </div>
+      <div class="ans-block">
+        <div class="ans-label">EXAM-READY ANSWER</div>
+        <p><strong>Marginal Costing</strong> charges only <em>variable costs</em> to products while treating <em>fixed costs</em> as period costs written off against Contribution (<code>Sales − Variable Cost</code>). In a <strong>Make-or-Buy decision</strong>, a firm compares its <em>variable manufacturing cost</em> (+ opportunity cost) against the supplier's purchase price: if internal marginal cost is lower, <strong>make</strong>; otherwise, <strong>buy</strong>.</p>
+      </div>
+      <div class="remember"><strong>Remember:</strong> <em>Fixed cost stays constant in short run — compare only Variable Cost vs Supplier Price.</em></div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: SOLVED MODEL PAPER - PART B -->
+  <section class="sec" id="part-b">
+    <h2>Model Paper · Part B (15 Marks Each — All 6 Solved)</h2>
+    <p>In the actual exam, <strong>attempt any 4 out of 6 questions</strong> (Q2–Q7 × 15 marks = 60 marks). All 6 high-probability model questions are solved below with diagrams and verified calculations.</p>
+
+    <!-- QUESTION 2 -->
+    <article class="q-item" id="q2">
+      <div class="q-head">
+        <div class="q-title">Q2(a). Explain the nature and scope of Financial, Cost, and Management Accounting, and compare them in detail.
+          <span class="badges"><span class="badge b-mod">M1</span><span class="badge b-rep">3/3</span><span class="badge b-high">HIGH</span></span>
+        </div>
+        <div class="q-marks">9 Marks</div>
+      </div>
+      <div class="ans-block">
+        <div class="ans-label">EXAM-READY ANSWER</div>
+        <p>Accounting is the systematic language of business that identifies, records, classifies, summarizes, and interprets financial events. Its three primary branches serve different audiences and time horizons:</p>
+
+        <figure>
+          <div class="fig-title">Data flows from Financial &amp; Cost records into Management Accounting for forward decisions</div>
+          <svg viewBox="0 0 680 120" width="100%" role="img" aria-label="Flow diagram of three accounting branches">
+            <rect x="10" y="20" width="190" height="76" fill="#0a0c10" stroke="#38bdf8" stroke-width="1.5"/>
+            <text x="105" y="45" fill="#7dd3fc" font-size="14" font-weight="700" text-anchor="middle">Financial Accounting</text>
+            <text x="105" y="65" fill="#cbd5e1" font-size="12" text-anchor="middle">Past events · Statutory</text>
+            <text x="105" y="82" fill="#94a3b8" font-size="12" text-anchor="middle">External users (P&amp;L, BS)</text>
+
+            <rect x="245" y="20" width="190" height="76" fill="#0a0c10" stroke="#fbbf24" stroke-width="1.5"/>
+            <text x="340" y="45" fill="#fbbf24" font-size="14" font-weight="700" text-anchor="middle">Cost Accounting</text>
+            <text x="340" y="65" fill="#cbd5e1" font-size="12" text-anchor="middle">Unit cost · Cost control</text>
+            <text x="340" y="82" fill="#94a3b8" font-size="12" text-anchor="middle">Cost Sheet, Variances</text>
+
+            <rect x="480" y="20" width="190" height="76" fill="#0a0c10" stroke="#f87171" stroke-width="1.5"/>
+            <text x="575" y="45" fill="#f87171" font-size="14" font-weight="700" text-anchor="middle">Management Accounting</text>
+            <text x="575" y="65" fill="#cbd5e1" font-size="12" text-anchor="middle">Future-oriented · Decisions</text>
+            <text x="575" y="82" fill="#94a3b8" font-size="12" text-anchor="middle">Budgets, BEP, Ratios</text>
+
+            <line x1="200" y1="58" x2="239" y2="58" stroke="#64748b" stroke-width="1.5"/>
+            <polygon points="239,53 245,58 239,63" fill="#64748b"/>
+            <line x1="435" y1="58" x2="474" y2="58" stroke="#64748b" stroke-width="1.5"/>
+            <polygon points="474,53 480,58 474,63" fill="#64748b"/>
+          </svg>
+        </figure>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Basis</th>
+                <th>Financial Accounting</th>
+                <th>Cost Accounting</th>
+                <th>Management Accounting</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Primary Users</strong></td>
+                <td>External (shareholders, banks, govt., public)</td>
+                <td>Internal (production &amp; cost managers)</td>
+                <td>Internal (top management &amp; executives)</td>
+              </tr>
+              <tr>
+                <td><strong>Time Focus</strong></td>
+                <td>Historical (already happened)</td>
+                <td>Historical + predetermined standards</td>
+                <td>Future-oriented (budgets &amp; projections)</td>
+              </tr>
+              <tr>
+                <td><strong>Legal Compulsion</strong></td>
+                <td>Mandatory (Companies Act, Income Tax)</td>
+                <td>Optional (mandatory only for specified industries)</td>
+                <td>Completely voluntary</td>
+              </tr>
+              <tr>
+                <td><strong>Rules Followed</strong></td>
+                <td>GAAP, Ind AS / IFRS</td>
+                <td>Cost Accounting Standards (CAS)</td>
+                <td>No rigid format — tailored to need</td>
+              </tr>
+              <tr>
+                <td><strong>Data Nature</strong></td>
+                <td>Monetary, exact &amp; objective</td>
+                <td>Monetary + physical units (kg, hrs)</td>
+                <td>Monetary + non-monetary + estimates</td>
+              </tr>
+              <tr>
+                <td><strong>Reporting Period</strong></td>
+                <td>Annually / Quarterly</td>
+                <td>Weekly, monthly, or per job/batch</td>
+                <td>Continuous / as needed for decisions</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="remember"><strong>Remember:</strong> Use the 6-row backbone: <em>Users, Time, Legal, Rules, Data, Period</em>. That alone guarantees 8–9 marks.</div>
+      </div>
+
+      <div class="sub-q">
+        <div class="q-head">
+          <div class="q-title">Q2(b). Write a detailed note on Accounting Principles, Ind AS, and their convergence with IFRS.
+            <span class="badges"><span class="badge b-mod">M1</span><span class="badge b-rep">3/3</span><span class="badge b-high">HIGH</span></span>
+          </div>
+          <div class="q-marks">6 Marks</div>
+        </div>
+        <div class="ans-block">
+          <div class="ans-label">EXAM-READY ANSWER</div>
+          <p><strong>Accounting Principles (GAAP):</strong> Universally accepted rules that ensure consistency and comparability.</p>
+          <ul>
+            <li><strong>Business Entity Concept:</strong> Owner and business are separate (capital is a liability to the firm).</li>
+            <li><strong>Going Concern Concept:</strong> Business is assumed to operate indefinitely; assets are valued at cost less depreciation, not liquidation value.</li>
+            <li><strong>Accrual &amp; Matching Concept:</strong> Record revenues/expenses when earned/incurred (not when cash moves) and match expenses against the revenue they helped generate.</li>
+            <li><strong>Conservatism (Prudence):</strong> Anticipate all probable losses, never anticipate unrealized profits (e.g., closing stock valued at cost or market price, whichever is lower).</li>
+            <li><strong>Dual Aspect &amp; Consistency:</strong> Every transaction has equal debit and credit (<code>Assets = Liabilities + Capital</code>); follow the same method year after year.</li>
+          </ul>
+          <p><strong>Ind AS &amp; IFRS Relationship:</strong> Indian Accounting Standards (Ind AS), notified by the Ministry of Corporate Affairs (MCA) and drafted by ICAI, are <strong>IFRS-converged standards</strong>. Rather than adopting IFRS verbatim, India added minor <em>carve-outs</em> (e.g., Ind AS 103 Business Combinations, Ind AS 116 Leases) to suit Indian laws and economy. <strong>Importance for MNCs in India:</strong> eliminates dual bookkeeping, lowers cost of global capital, improves cross-border comparability, and boosts investor trust.</p>
+          <div class="remember"><strong>Remember:</strong> <em>BG-MACD</em> for principles (Business Entity, Going Concern, Matching, Accrual, Conservatism, Dual Aspect). For IFRS vs Ind AS: say <em>"Converged, NOT copied verbatim (carve-outs)."</em></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- QUESTION 3 -->
+    <article class="q-item" id="q3">
+      <div class="q-head">
+        <div class="q-title">Q3(a). Explain Liquidity &amp; Profitability Ratios with formulas and uses. Also compute (i) Current Ratio and (ii) Quick Ratio if Current Assets = ₹3,50,000; Inventory = ₹90,000; Current Liabilities = ₹1,40,000.
+          <span class="badges"><span class="badge b-mod">M2</span><span class="badge b-rep">3/3</span><span class="badge b-high">HIGH</span></span>
+        </div>
+        <div class="q-marks">10 Marks</div>
+      </div>
+      <div class="ans-block">
+        <div class="ans-label">EXAM-READY ANSWER</div>
+        <p><strong>Ratio Analysis</strong> expresses the mathematical relationship between two accounting figures to evaluate liquidity, solvency, activity, and profitability.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Category / Ratio</th>
+                <th>Formula</th>
+                <th>Ideal Benchmark &amp; Use</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Current Ratio</strong> (Liquidity)</td>
+                <td><code>Current Assets / Current Liabilities</code></td>
+                <td><strong>2:1</strong> — Short-term debt paying ability</td>
+              </tr>
+              <tr>
+                <td><strong>Quick / Acid-Test Ratio</strong> (Liquidity)</td>
+                <td><code>(Current Assets − Inventory − Prepaid Exp.) / Current Liabilities</code></td>
+                <td><strong>1:1</strong> — Immediate liquidity excluding slow-moving stock</td>
+              </tr>
+              <tr>
+                <td><strong>Gross Profit Ratio</strong> (Profitability)</td>
+                <td><code>(Gross Profit / Net Sales) × 100</code></td>
+                <td>Higher is better — Core trading/production efficiency</td>
+              </tr>
+              <tr>
+                <td><strong>Net Profit Ratio</strong> (Profitability)</td>
+                <td><code>(Net Profit / Net Sales) × 100</code></td>
+                <td>Higher is better — Overall profit after all expenses &amp; tax</td>
+              </tr>
+              <tr>
+                <td><strong>Return on Capital Employed (ROCE)</strong></td>
+                <td><code>(EBIT / Capital Employed) × 100</code></td>
+                <td>Efficiency of total long-term capital used</td>
+              </tr>
+              <tr>
+                <td><strong>Return on Equity (ROE)</strong></td>
+                <td><code>(Net Profit after Tax / Shareholders' Funds) × 100</code></td>
+                <td>Return generated for equity owners</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p><strong>Solved Numerical (Dec 2025 pattern):</strong></p>
+        <div class="eq">
+          (i) Current Ratio = Current Assets / Current Liabilities = ₹3,50,000 / ₹1,40,000 = 2.50 : 1<br>
+          (ii) Quick Assets = ₹3,50,000 − ₹90,000 (Inventory) = ₹2,60,000<br>
+          &nbsp;&nbsp;&nbsp;&nbsp; Quick Ratio = ₹2,60,000 / ₹1,40,000 = 1.86 : 1
+        </div>
+        <p><em>Interpretation:</em> Both ratios exceed standard benchmarks (2:1 and 1:1), showing strong short-term liquidity and low default risk.</p>
+        <div class="remember"><strong>Remember:</strong> Liquidity = <em>"Can I pay bills this year?"</em> (Current 2:1, Quick 1:1). Profitability = <em>"Did sales leave money?"</em> (always ÷ Net Sales × 100, except ROI/ROE).</div>
+      </div>
+
+      <div class="sub-q">
+        <div class="q-head">
+          <div class="q-title">Q3(b). Compare Funds Flow Statement and Cash Flow Statement. Draw the AS-3 Cash Flow three-activity flow diagram.
+            <span class="badges"><span class="badge b-mod">M2</span><span class="badge b-rep">3/3</span><span class="badge b-high">HIGH</span></span>
+          </div>
+          <div class="q-marks">5 Marks</div>
+        </div>
+        <div class="ans-block">
+          <div class="ans-label">EXAM-READY ANSWER</div>
+          <figure>
+            <div class="fig-title">AS-3 classifies every cash movement into Operating, Investing, or Financing to reconcile Cash</div>
+            <svg viewBox="0 0 680 148" width="100%" role="img" aria-label="AS-3 Cash Flow Statement three activity diagram">
+              <rect x="8" y="14" width="150" height="72" fill="#0a0c10" stroke="#38bdf8" stroke-width="1.5"/>
+              <text x="83" y="38" fill="#7dd3fc" font-size="13" font-weight="700" text-anchor="middle">1. Operating</text>
+              <text x="83" y="56" fill="#cbd5e1" font-size="11.5" text-anchor="middle">Sales, suppliers, wages,</text>
+              <text x="83" y="72" fill="#94a3b8" font-size="11.5" text-anchor="middle">tax paid, working cap.</text>
+
+              <text x="171" y="55" fill="#94a3b8" font-size="18" font-weight="700" text-anchor="middle">+</text>
+
+              <rect x="184" y="14" width="150" height="72" fill="#0a0c10" stroke="#a78bfa" stroke-width="1.5"/>
+              <text x="259" y="38" fill="#a78bfa" font-size="13" font-weight="700" text-anchor="middle">2. Investing</text>
+              <text x="259" y="56" fill="#cbd5e1" font-size="11.5" text-anchor="middle">Buy/sell fixed assets,</text>
+              <text x="259" y="72" fill="#94a3b8" font-size="11.5" text-anchor="middle">investments, int./div. recd</text>
+
+              <text x="347" y="55" fill="#94a3b8" font-size="18" font-weight="700" text-anchor="middle">+</text>
+
+              <rect x="360" y="14" width="150" height="72" fill="#0a0c10" stroke="#fbbf24" stroke-width="1.5"/>
+              <text x="435" y="38" fill="#fbbf24" font-size="13" font-weight="700" text-anchor="middle">3. Financing</text>
+              <text x="435" y="56" fill="#cbd5e1" font-size="11.5" text-anchor="middle">Issue/repay shares,</text>
+              <text x="435" y="72" fill="#94a3b8" font-size="11.5" text-anchor="middle">loans, interest, dividends</text>
+
+              <text x="523" y="55" fill="#94a3b8" font-size="18" font-weight="700" text-anchor="middle">=</text>
+
+              <rect x="536" y="14" width="136" height="72" fill="#0a0c10" stroke="#4ade80" stroke-width="1.5"/>
+              <text x="604" y="42" fill="#4ade80" font-size="13" font-weight="700" text-anchor="middle">Net Cash Flow</text>
+              <text x="604" y="61" fill="#cbd5e1" font-size="11.5" text-anchor="middle">+ Opening Cash</text>
+              <text x="604" y="77" fill="#f4f6f8" font-size="11.5" font-weight="600" text-anchor="middle">= Closing Cash</text>
+
+              <text x="340" y="118" fill="#94a3b8" font-size="12" text-anchor="middle">Cash &amp; Cash Equivalents = Cash in hand + Bank demand deposits + Short-term marketable investments (maturity ≤ 3 months)</text>
+              <text x="340" y="136" fill="#cbd5e1" font-size="12" text-anchor="middle">Funds Flow Steps: (1) Schedule of Changes in Working Capital → (2) Adjusted P&amp;L (Funds from Ops) → (3) Sources &amp; Uses Statement</text>
+            </svg>
+          </figure>
+          <ul>
+            <li><strong>Concept:</strong> FFS tracks <em>Working Capital</em> (CA − CL); CFS tracks <em>Cash &amp; Cash Equivalents</em>.</li>
+            <li><strong>Basis:</strong> FFS follows accrual basis; CFS follows cash basis.</li>
+            <li><strong>Mandate:</strong> CFS is mandatory under <strong>AS-3</strong>; FFS is optional.</li>
+            <li><strong>Opening/Closing:</strong> FFS has no opening/closing cash balance; CFS explicitly reconciles Opening Cash to Closing Cash.</li>
+          </ul>
+          <div class="remember"><strong>Remember:</strong> <em>O-I-F = Daily Business / Long-Term Assets / Debt &amp; Equity Capital.</em></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- QUESTION 4 -->
+    <article class="q-item" id="q4">
+      <div class="q-head">
+        <div class="q-title">Q4(a). Classify costs by behaviour (Fixed, Variable, Semi-variable) and prepare a Cost Sheet from the following data (Dec 2025 pattern): Raw material consumed ₹4,50,000; Direct wages ₹2,00,000; Factory overheads 40% of direct wages; Admin overheads ₹80,000; Selling &amp; distribution overheads ₹60,000; Opening finished goods ₹70,000; Closing finished goods ₹50,000.
+          <span class="badges"><span class="badge b-mod">M3</span><span class="badge b-rep">2/3–3/3</span><span class="badge b-med">MEDIUM</span></span>
+        </div>
+        <div class="q-marks">7.5 Marks</div>
+      </div>
+      <div class="ans-block">
+        <div class="ans-label">EXAM-READY ANSWER</div>
+        <ul>
+          <li><strong>Fixed Cost:</strong> Total stays constant regardless of output within a relevant range (e.g., factory rent, insurance). Per-unit fixed cost falls as output rises.</li>
+          <li><strong>Variable Cost:</strong> Total varies directly with output (e.g., raw material, direct wages). Per-unit variable cost remains constant.</li>
+          <li><strong>Semi-variable (Mixed) Cost:</strong> Has both fixed and variable parts (e.g., electricity bill = fixed meter charge + per-unit usage; telephone).</li>
+        </ul>
+
+        <figure>
+          <div class="fig-title">Each layer of the Cost Sheet adds one functional overhead to reach total Cost of Sales</div>
+          <svg viewBox="0 0 680 96" width="100%" role="img" aria-label="Cost Sheet building block ladder">
+            <rect x="6" y="18" width="116" height="58" fill="#0a0c10" stroke="#38bdf8" stroke-width="1.5"/>
+            <text x="64" y="42" fill="#7dd3fc" font-size="12" font-weight="700" text-anchor="middle">Prime Cost</text>
+            <text x="64" y="60" fill="#cbd5e1" font-size="12" text-anchor="middle" class="svg-mono">₹6,50,000</text>
+
+            <rect x="142" y="18" width="116" height="58" fill="#0a0c10" stroke="#a78bfa" stroke-width="1.5"/>
+            <text x="200" y="42" fill="#a78bfa" font-size="12" font-weight="700" text-anchor="middle">+ Factory OH</text>
+            <text x="200" y="60" fill="#cbd5e1" font-size="12" text-anchor="middle" class="svg-mono">₹7,30,000</text>
+
+            <rect x="278" y="18" width="116" height="58" fill="#0a0c10" stroke="#fbbf24" stroke-width="1.5"/>
+            <text x="336" y="42" fill="#fbbf24" font-size="12" font-weight="700" text-anchor="middle">+ Admin OH</text>
+            <text x="336" y="60" fill="#cbd5e1" font-size="12" text-anchor="middle" class="svg-mono">₹8,10,000</text>
+
+            <rect x="414" y="18" width="122" height="58" fill="#0a0c10" stroke="#4ade80" stroke-width="1.5"/>
+            <text x="475" y="42" fill="#4ade80" font-size="12" font-weight="700" text-anchor="middle">± FG Stock</text>
+            <text x="475" y="60" fill="#cbd5e1" font-size="12" text-anchor="middle" class="svg-mono">₹8,30,000</text>
+
+            <rect x="556" y="18" width="118" height="58" fill="#0a0c10" stroke="#f87171" stroke-width="1.5"/>
+            <text x="615" y="42" fill="#f87171" font-size="12" font-weight="700" text-anchor="middle">Cost of Sales</text>
+            <text x="615" y="60" fill="#f4f6f8" font-size="12" font-weight="700" text-anchor="middle" class="svg-mono">₹8,90,000</text>
+
+            <g stroke="#64748b" stroke-width="1.5">
+              <line x1="122" y1="47" x2="140" y2="47"/><line x1="258" y1="47" x2="276" y2="47"/>
+              <line x1="394" y1="47" x2="412" y2="47"/><line x1="536" y1="47" x2="554" y2="47"/>
+            </g>
+          </svg>
+        </figure>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Particulars</th><th class="num">Amount (₹)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Raw Material Consumed</td><td class="num">4,50,000</td></tr>
+              <tr><td>Direct Wages</td><td class="num">2,00,000</td></tr>
+              <tr class="total-row"><td>Prime Cost</td><td class="num">6,50,000</td></tr>
+              <tr><td>Add: Factory Overheads (40% of ₹2,00,000)</td><td class="num">80,000</td></tr>
+              <tr class="total-row"><td>Factory / Works Cost</td><td class="num">7,30,000</td></tr>
+              <tr><td>Add: Administrative Overheads</td><td class="num">80,000</td></tr>
+              <tr class="total-row"><td>Cost of Production</td><td class="num">8,10,000</td></tr>
+              <tr><td>Add: Opening Stock of Finished Goods</td><td class="num">70,000</td></tr>
+              <tr><td>Less: Closing Stock of Finished Goods</td><td class="num">(50,000)</td></tr>
+              <tr class="total-row"><td>Cost of Goods Sold (COGS)</td><td class="num">8,30,000</td></tr>
+              <tr><td>Add: Selling &amp; Distribution Overheads</td><td class="num">60,000</td></tr>
+              <tr class="total-row"><td>Total Cost / Cost of Sales</td><td class="num">8,90,000</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="remember"><strong>Remember:</strong> <em>P → W → P → G → S</em> (Prime → Works → Production → Goods Sold → Sales). Add Opening, Subtract Closing!</div>
+      </div>
+
+      <div class="sub-q">
+        <div class="q-head">
+          <div class="q-title">Q4(b). Calculate Material and Labour Variances for producing 1,000 units. Standard: Material 2 kg/unit @ ₹10/kg; Labour 3 hrs/unit @ ₹20/hr. Actual: Material consumed 2,100 kg @ ₹9/kg; Labour 3,200 hrs @ ₹22/hr.
+            <span class="badges"><span class="badge b-mod">M3</span><span class="badge b-rep">3/3</span><span class="badge b-high">HIGH</span></span>
+          </div>
+          <div class="q-marks">7.5 Marks</div>
+        </div>
+        <div class="ans-block">
+          <div class="note-line"><strong>PYQ Typo Alert (July 2025 Q6):</strong> The printed July 2025 paper wrote <em>"10,000 units"</em> with actual consumption of only 2,100 kg and 3,200 hrs (clearly meant for <strong>1,000 units</strong>, since 1,000 × 2 kg = 2,000 kg and 1,000 × 3 hrs = 3,000 hrs). Below is the verified solution on the <strong>1,000-unit</strong> basis.</div>
+
+          <figure>
+            <div class="fig-title">Total Cost Variance always splits cleanly into a Price/Rate part and a Quantity/Efficiency part</div>
+            <svg viewBox="0 0 680 120" width="100%" role="img" aria-label="Material and Labour Variance decomposition tree">
+              <!-- Material Tree -->
+              <rect x="82" y="10" width="166" height="36" fill="#0a0c10" stroke="#38bdf8" stroke-width="1.5"/>
+              <text x="165" y="33" fill="#7dd3fc" font-size="12.5" font-weight="700" text-anchor="middle">MCV = ₹1,100 (F)</text>
+              <line x1="165" y1="46" x2="165" y2="58" stroke="#64748b" stroke-width="1.5"/>
+              <line x1="80" y1="58" x2="250" y2="58" stroke="#64748b" stroke-width="1.5"/>
+              <line x1="80" y1="58" x2="80" y2="70" stroke="#64748b" stroke-width="1.5"/>
+              <line x1="250" y1="58" x2="250" y2="70" stroke="#64748b" stroke-width="1.5"/>
+              <rect x="8" y="70" width="144" height="36" fill="#0a0c10" stroke="#4ade80" stroke-width="1.2"/>
+              <text x="80" y="93" fill="#4ade80" font-size="12" font-weight="600" text-anchor="middle">MPV = ₹2,100 (F)</text>
+              <rect x="178" y="70" width="144" height="36" fill="#0a0c10" stroke="#f87171" stroke-width="1.2"/>
+              <text x="250" y="93" fill="#f87171" font-size="12" font-weight="600" text-anchor="middle">MUV = ₹1,000 (A)</text>
+
+              <!-- Labour Tree -->
+              <rect x="432" y="10" width="176" height="36" fill="#0a0c10" stroke="#fbbf24" stroke-width="1.5"/>
+              <text x="520" y="33" fill="#fbbf24" font-size="12.5" font-weight="700" text-anchor="middle">LCV = ₹10,400 (A)</text>
+              <line x1="520" y1="46" x2="520" y2="58" stroke="#64748b" stroke-width="1.5"/>
+              <line x1="430" y1="58" x2="600" y2="58" stroke="#64748b" stroke-width="1.5"/>
+              <line x1="430" y1="58" x2="430" y2="70" stroke="#64748b" stroke-width="1.5"/>
+              <line x1="600" y1="58" x2="600" y2="70" stroke="#64748b" stroke-width="1.5"/>
+              <rect x="358" y="70" width="144" height="36" fill="#0a0c10" stroke="#f87171" stroke-width="1.2"/>
+              <text x="430" y="93" fill="#f87171" font-size="12" font-weight="600" text-anchor="middle">LRV = ₹6,400 (A)</text>
+              <rect x="528" y="70" width="144" height="36" fill="#0a0c10" stroke="#f87171" stroke-width="1.2"/>
+              <text x="600" y="93" fill="#f87171" font-size="12" font-weight="600" text-anchor="middle">LEV = ₹4,000 (A)</text>
+            </svg>
+          </figure>
+
+          <div class="eq">
+            <strong>Material Variances</strong> (SQ = 1,000 × 2 = 2,000 kg, SP = ₹10, AQ = 2,100 kg, AP = ₹9)<br>
+            • MCV = (SQ × SP) − (AQ × AP) = ₹20,000 − ₹18,900 = <strong>₹1,100 (Favourable)</strong><br>
+            • MPV = (SP − AP) × AQ = (10 − 9) × 2,100 = <strong>₹2,100 (Favourable)</strong><br>
+            • MUV = (SQ − AQ) × SP = (2,000 − 2,100) × 10 = <strong>₹1,000 (Adverse)</strong><br>
+            &nbsp; Check: MPV + MUV = +2,100 − 1,000 = +1,100 ✓<br><br>
+            <strong>Labour Variances</strong> (SH = 1,000 × 3 = 3,000 hrs, SR = ₹20, AH = 3,200 hrs, AR = ₹22)<br>
+            • LCV = (SH × SR) − (AH × AR) = ₹60,000 − ₹70,400 = <strong>₹10,400 (Adverse)</strong><br>
+            • LRV = (SR − AR) × AH = (20 − 22) × 3,200 = <strong>₹6,400 (Adverse)</strong><br>
+            • LEV = (SH − AH) × SR = (3,000 − 3,200) × 20 = <strong>₹4,000 (Adverse)</strong><br>
+            &nbsp; Check: LRV + LEV = −6,400 − 4,000 = −10,400 ✓
+          </div>
+          <div class="remember"><strong>Remember:</strong> Always put <strong>Standard first</strong>: <code>(SP−AP)×AQ</code> for Price/Rate, <code>(SQ−AQ)×SP</code> for Usage/Efficiency. Positive = <strong>F</strong>, Negative = <strong>A</strong>.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- QUESTION 5 -->
+    <article class="q-item" id="q5">
+      <div class="q-head">
+        <div class="q-title">Q5(a). Explain Break-Even Analysis and calculate: (i) P/V Ratio, (ii) BEP (₹), (iii) Margin of Safety, and (iv) Sales required to earn a profit of ₹10,000. Given: Sales = ₹1,00,000; Total Cost = ₹80,000; Fixed Cost = ₹20,000 (Dec 2024 Q6a).
+          <span class="badges"><span class="badge b-mod">M4</span><span class="badge b-rep">3/3</span><span class="badge b-high">HIGH</span></span>
+        </div>
+        <div class="q-marks">8 Marks</div>
+      </div>
+      <div class="ans-block">
+        <div class="ans-label">EXAM-READY ANSWER</div>
+        <p><strong>Break-Even Analysis</strong> (CVP analysis) studies how profit changes with sales volume, selling price, variable cost, and fixed cost. Assumptions: selling price and variable cost per unit remain constant, fixed cost stays unchanged, and all units produced are sold.</p>
+
+        <div class="eq">
+          Step 1: Variable Cost = Total Cost − Fixed Cost = ₹80,000 − ₹20,000 = ₹60,000<br>
+          Step 2: Contribution = Sales − Variable Cost = ₹1,00,000 − ₹60,000 = ₹40,000<br>
+          (i) P/V Ratio = (Contribution / Sales) × 100 = (40,000 / 1,00,000) × 100 = <strong>40%</strong><br>
+          (ii) BEP (₹) = Fixed Cost / P/V Ratio = ₹20,000 / 0.40 = <strong>₹50,000</strong><br>
+          (iii) Margin of Safety = Actual Sales − BEP Sales = ₹1,00,000 − ₹50,000 = <strong>₹50,000</strong> (50%)<br>
+          (iv) Sales for ₹10,000 profit = (Fixed Cost + Desired Profit) / P/V Ratio = (20,000 + 10,000) / 0.40 = <strong>₹75,000</strong>
+        </div>
+
+        <figure>
+          <div class="fig-title">Sales and Total Cost intersect at BEP = ₹50,000, leaving ₹50,000 as Margin of Safety</div>
+          <svg viewBox="0 0 680 320" width="100%" role="img" aria-label="Break-Even Point chart for Sales 1,00,000, Fixed Cost 20,000, Variable Cost 60,000">
+            <!-- Plot area: x=90..610 (520px for 0..100k => 5.2px per 1k), y=260..40 (220px for 0..100k => 2.2px per 1k) -->
+            <!-- Gridlines -->
+            <g stroke="#222933" stroke-width="1">
+              <line x1="90" y1="40" x2="610" y2="40"/>
+              <line x1="90" y1="84" x2="610" y2="84"/>
+              <line x1="90" y1="128" x2="610" y2="128"/>
+              <line x1="90" y1="172" x2="610" y2="172"/>
+              <line x1="90" y1="216" x2="610" y2="216"/>
+              <line x1="90" y1="260" x2="610" y2="260"/>
+              <line x1="350" y1="40" x2="350" y2="260" stroke-dasharray="4,4" stroke="#475569"/>
+              <line x1="480" y1="40" x2="480" y2="260" stroke-dasharray="3,4" stroke="#334155"/>
+            </g>
+
+            <!-- Profit region triangle (50k to 100k) -->
+            <polygon points="350,150 610,40 610,84" fill="rgba(74, 222, 128, 0.14)"/>
+            <!-- Loss region triangle (0 to 50k) -->
+            <polygon points="90,260 90,216 350,150" fill="rgba(248, 113, 113, 0.14)"/>
+
+            <!-- Axes -->
+            <line x1="90" y1="260" x2="615" y2="260" stroke="#94a3b8" stroke-width="1.5"/>
+            <line x1="90" y1="35" x2="90" y2="260" stroke="#94a3b8" stroke-width="1.5"/>
+
+            <!-- Fixed Cost Line: y=20k => 216 -->
+            <line x1="90" y1="216" x2="610" y2="216" stroke="#fbbf24" stroke-width="2" stroke-dasharray="6,4"/>
+            <text x="598" y="232" fill="#fbbf24" font-size="12" text-anchor="end">Fixed Cost = ₹20k</text>
+
+            <!-- Total Cost Line: (0,20k)=(90,216) to (100k,80k)=(610,84) -->
+            <line x1="90" y1="216" x2="610" y2="84" stroke="#f87171" stroke-width="2.5"/>
+            <text x="596" y="106" fill="#f87171" font-size="12.5" font-weight="600" text-anchor="end">Total Cost</text>
+
+            <!-- Sales Line: (0,0)=(90,260) to (100k,100k)=(610,40) -->
+            <line x1="90" y1="260" x2="610" y2="40" stroke="#38bdf8" stroke-width="2.5"/>
+            <text x="596" y="32" fill="#7dd3fc" font-size="12.5" font-weight="600" text-anchor="end">Sales Revenue</text>
+
+            <!-- BEP Point: (50k,50k)=(350,150) -->
+            <circle cx="350" cy="150" r="6" fill="#000" stroke="#4ade80" stroke-width="2.5"/>
+            <text x="336" y="136" fill="#4ade80" font-size="13" font-weight="700" text-anchor="end">BEP (₹50k)</text>
+
+            <!-- Target Profit Point at 75k: Sales=75k(95), TC=65k(117) -->
+            <circle cx="480" cy="95" r="4" fill="#a78bfa"/>
+            <text x="480" y="76" fill="#a78bfa" font-size="11.5" font-weight="600" text-anchor="middle">Profit ₹10k @ ₹75k</text>
+
+            <!-- Loss / Profit labels -->
+            <text x="190" y="206" fill="#f87171" font-size="12" font-weight="600" text-anchor="middle">LOSS</text>
+            <text x="556" y="74" fill="#4ade80" font-size="12" font-weight="600" text-anchor="middle">PROFIT</text>
+
+            <!-- MoS brace -->
+            <line x1="350" y1="274" x2="610" y2="274" stroke="#4ade80" stroke-width="1.5"/>
+            <text x="480" y="290" fill="#4ade80" font-size="12" font-weight="600" text-anchor="middle">Margin of Safety = ₹50,000</text>
+
+            <!-- Y-axis ticks -->
+            <text x="80" y="264" fill="#94a3b8" font-size="12" text-anchor="end" class="svg-mono">0</text>
+            <text x="80" y="220" fill="#94a3b8" font-size="12" text-anchor="end" class="svg-mono">20k</text>
+            <text x="80" y="176" fill="#94a3b8" font-size="12" text-anchor="end" class="svg-mono">40k</text>
+            <text x="80" y="132" fill="#94a3b8" font-size="12" text-anchor="end" class="svg-mono">60k</text>
+            <text x="80" y="88" fill="#94a3b8" font-size="12" text-anchor="end" class="svg-mono">80k</text>
+            <text x="80" y="44" fill="#94a3b8" font-size="12" text-anchor="end" class="svg-mono">100k</text>
+
+            <!-- X-axis ticks -->
+            <text x="90" y="276" fill="#94a3b8" font-size="12" text-anchor="middle" class="svg-mono">0</text>
+            <text x="350" y="308" fill="#94a3b8" font-size="12" text-anchor="middle" class="svg-mono">₹50k</text>
+            <text x="480" y="308" fill="#94a3b8" font-size="12" text-anchor="middle" class="svg-mono">₹75k</text>
+            <text x="610" y="308" fill="#94a3b8" font-size="12" text-anchor="middle" class="svg-mono">₹100k Sales</text>
+          </svg>
+        </figure>
+        <div class="remember"><strong>Remember:</strong> Everything divides by <strong>P/V Ratio</strong>: BEP = <code>FC/PV</code>, Target Sales = <code>(FC+P)/PV</code>, MoS = <code>Profit/PV</code>.</div>
+      </div>
+
+      <div class="sub-q">
+        <div class="q-head">
+          <div class="q-title">Q5(b). Explain managerial decision making for: (1) Accepting or Rejecting a special order, (2) Make-or-Buy, and (3) Optimum Sales Mix with a short example.
+            <span class="badges"><span class="badge b-mod">M4</span><span class="badge b-rep">3/3</span><span class="badge b-high">HIGH</span></span>
+          </div>
+          <div class="q-marks">7 Marks</div>
+        </div>
+        <div class="ans-block">
+          <div class="ans-label">EXAM-READY ANSWER</div>
+          <ol>
+            <li><strong>Accept or Reject Special Order:</strong> When spare capacity exists, fixed costs are already covered by regular sales. <em>Rule:</em> Accept any special order priced <strong>above variable (marginal) cost</strong>, as every extra rupee adds to profit. <em>Example:</em> Normal price ₹100, Variable cost ₹60, Fixed cost ₹25/unit. Special export order at ₹75 (with idle capacity): <strong>Accept!</strong> Contribution = ₹15/unit extra profit (as long as domestic market is unaffected).</li>
+            <li><strong>Make or Buy:</strong> Compare internal <em>variable manufacturing cost</em> (+ any opportunity cost of capacity) against external <em>supplier purchase price</em>. If Variable Cost &lt; Purchase Price → <strong>Make</strong>; else → <strong>Buy</strong>. Also check qualitative factors (quality, supply reliability, confidentiality).</li>
+            <li><strong>Optimum Sales Mix (with limiting factor):</strong> When a key resource is scarce (e.g., machine hours, raw material), rank products by <strong>Contribution per unit of limiting factor</strong> — not contribution per unit! <em>Example:</em> Product A gives ₹40 contribution using 4 machine hrs (<strong>₹10/hr</strong>); Product B gives ₹30 using 2 machine hrs (<strong>₹15/hr</strong>). Produce <strong>B first</strong> until its demand is met, then A.</li>
+          </ol>
+          <div class="remember"><strong>Remember:</strong> All three decisions obey one rule: <em>Ignore fixed costs; maximize Contribution (per scarce unit).</em></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- QUESTION 6 -->
+    <article class="q-item" id="q6">
+      <div class="q-head">
+        <div class="q-title">Q6(a). Discuss the objectives, advantages, and limitations of Budgetary Control. Prepare a sample Cash Budget format with imaginary figures for 3 months.
+          <span class="badges"><span class="badge b-mod">M4</span><span class="badge b-rep">3/3</span><span class="badge b-high">HIGH</span></span>
+        </div>
+        <div class="q-marks">10 Marks</div>
+      </div>
+      <div class="ans-block">
+        <div class="ans-label">EXAM-READY ANSWER</div>
+        <p><strong>Budgetary Control</strong> is the continuous process of setting budgets for departments, comparing actual results against budgets, and taking corrective action on variances.</p>
+        <div class="two-col">
+          <div class="col-pane">
+            <h3>Objectives &amp; Advantages</h3>
+            <ul>
+              <li><strong>Planning &amp; Coordination:</strong> Aligns sales, production, and cash plans across departments.</li>
+              <li><strong>Cost Control:</strong> Flags overspending early via variance tracking.</li>
+              <li><strong>Accountability:</strong> Fixes responsibility on department heads (Responsibility Accounting).</li>
+              <li><strong>Resource Optimization:</strong> Directs cash and capacity to highest-return activities.</li>
+            </ul>
+          </div>
+          <div class="col-pane">
+            <h3>Limitations &amp; Essentials</h3>
+            <ul>
+              <li><strong>Uncertainty:</strong> Based on estimates; rapid inflation or market shocks distort targets.</li>
+              <li><strong>Rigidity &amp; Cost:</strong> Can discourage initiative and takes significant staff time to maintain.</li>
+              <li><strong>Essentials:</strong> Top-management support, clear org chart, realistic goals, flexible revision, and prompt variance reporting.</li>
+            </ul>
+          </div>
+        </div>
+
+        <p><strong>Sample Cash Budget Format (Jan–Mar, ₹ in thousands — imaginary illustrative figures):</strong></p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Particulars</th><th class="num">Jan (₹ '000)</th><th class="num">Feb (₹ '000)</th><th class="num">Mar (₹ '000)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Opening Cash Balance (A)</strong></td><td class="num">20</td><td class="num">35</td><td class="num">55</td></tr>
+              <tr><td>Add: Cash Sales</td><td class="num">80</td><td class="num">90</td><td class="num">100</td></tr>
+              <tr><td>Add: Collection from Debtors</td><td class="num">40</td><td class="num">50</td><td class="num">60</td></tr>
+              <tr class="total-row"><td>Total Receipts (B)</td><td class="num">120</td><td class="num">140</td><td class="num">160</td></tr>
+              <tr><td>Less: Payment to Creditors / Raw Material</td><td class="num">60</td><td class="num">70</td><td class="num">80</td></tr>
+              <tr><td>Less: Wages &amp; Overheads</td><td class="num">35</td><td class="num">40</td><td class="num">45</td></tr>
+              <tr><td>Less: Capital / Tax Payment</td><td class="num">10</td><td class="num">10</td><td class="num">15</td></tr>
+              <tr class="total-row"><td>Total Payments (C)</td><td class="num">105</td><td class="num">120</td><td class="num">140</td></tr>
+              <tr class="total-row"><td>Closing Balance (A + B − C)</td><td class="num">35</td><td class="num">55</td><td class="num">75</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="remember"><strong>Remember:</strong> Every column's <strong>Closing Cash</strong> becomes the next column's <strong>Opening Cash</strong> (35 → 35, 55 → 55). Double-check that link in the exam!</div>
+      </div>
+
+      <div class="sub-q">
+        <div class="q-head">
+          <div class="q-title">Q6(b). Write short notes on: (i) Flexible Budget and (ii) Zero-Base Budgeting (ZBB).
+            <span class="badges"><span class="badge b-mod">M4</span><span class="badge b-rep">2/3</span><span class="badge b-med">MEDIUM</span></span>
+          </div>
+          <div class="q-marks">5 Marks</div>
+        </div>
+        <div class="ans-block">
+          <div class="ans-label">EXAM-READY ANSWER</div>
+          <ul>
+            <li><strong>Flexible Budget:</strong> Designed to adjust automatically for different levels of activity/output (e.g., 60%, 80%, 100% capacity) by separating <em>fixed</em>, <em>variable</em>, and <em>semi-variable</em> costs. Enables fair "apples-to-apples" performance comparison when actual output differs from planned output.</li>
+            <li><strong>Zero-Base Budgeting (ZBB):</strong> Introduced by Peter Pyhrr; rejects incremental budgeting ("last year + 5%"). Every department must justify its entire budget from <strong>zero</strong> each year by defining decision packages, ranking them by cost-benefit, and funding only top-priority activities.</li>
+          </ul>
+          <div class="remember"><strong>Remember:</strong> <em>Flexible = adjusts to capacity %. ZBB = ignores last year, starts at ₹0.</em></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- QUESTION 7 -->
+    <article class="q-item" id="q7">
+      <div class="q-head">
+        <div class="q-title">Q7. Final Accounts Numerical (Dec 2024 exact pattern; July 2025 used half the values): From the Trial Balance of ABC Traders as on 31 March 2021, prepare Trading A/c, Profit &amp; Loss A/c, and Balance Sheet.
+          <span class="badges"><span class="badge b-mod">M1</span><span class="badge b-rep">2/3</span><span class="badge b-high">HIGH</span></span>
+        </div>
+        <div class="q-marks">15 Marks</div>
+      </div>
+      <div class="ans-block">
+        <div class="ans-label">GIVEN TRIAL BALANCE &amp; ADJUSTMENTS</div>
+        <p><strong>Dr.:</strong> Purchases ₹75,000; Sales Return ₹2,000; Stock (1/4/2020) ₹10,000; Carriage ₹4,000; Wages ₹2,000; Investments ₹10,000; Bank charges ₹1,000; Land &amp; Building ₹55,000; Plant &amp; Machinery ₹30,000; Bank Balance ₹18,000; Cash in hand ₹4,000 (Total Dr. ₹2,11,000).<br>
+        <strong>Cr.:</strong> Capital ₹60,000; Creditors ₹30,000; Sales ₹1,20,000; Purchase Return ₹1,000 (Total Cr. ₹2,11,000).<br>
+        <strong>Adjustments:</strong> (i) Closing Stock ₹8,000 &nbsp;(ii) Depreciation @ 5% on Plant &amp; Machinery &nbsp;(iii) Interest accrued on Investment ₹3,000.</p>
+
+        <h3>1. Trading &amp; Profit and Loss Account (for the year ended 31 March 2021)</h3>
+        <div class="t-acct">
+          <div class="side">
+            <table>
+              <thead><tr><th>Dr. Particulars</th><th class="num">₹</th></tr></thead>
+              <tbody>
+                <tr><td>To Opening Stock</td><td class="num">10,000</td></tr>
+                <tr><td>To Purchases (75,000 − 1,000 ret.)</td><td class="num">74,000</td></tr>
+                <tr><td>To Carriage</td><td class="num">4,000</td></tr>
+                <tr><td>To Wages</td><td class="num">2,000</td></tr>
+                <tr><td><strong>To Gross Profit c/d</strong></td><td class="num"><strong>36,000</strong></td></tr>
+                <tr class="total-row"><td>Trading Total</td><td class="num">1,26,000</td></tr>
+                <tr><td>To Bank Charges</td><td class="num">1,000</td></tr>
+                <tr><td>To Dep. on P&amp;M (5% × 30,000)</td><td class="num">1,500</td></tr>
+                <tr><td><strong>To Net Profit (to Capital)</strong></td><td class="num"><strong>36,500</strong></td></tr>
+                <tr class="total-row"><td>P&amp;L Total</td><td class="num">39,000</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="side">
+            <table>
+              <thead><tr><th>Cr. Particulars</th><th class="num">₹</th></tr></thead>
+              <tbody>
+                <tr><td>By Sales (1,20,000 − 2,000 ret.)</td><td class="num">1,18,000</td></tr>
+                <tr><td>By Closing Stock</td><td class="num">8,000</td></tr>
+                <tr><td>&nbsp;</td><td class="num">&nbsp;</td></tr>
+                <tr><td>&nbsp;</td><td class="num">&nbsp;</td></tr>
+                <tr><td>&nbsp;</td><td class="num">&nbsp;</td></tr>
+                <tr class="total-row"><td>Trading Total</td><td class="num">1,26,000</td></tr>
+                <tr><td>By Gross Profit b/d</td><td class="num">36,000</td></tr>
+                <tr><td>By Accrued Interest on Inv.</td><td class="num">3,000</td></tr>
+                <tr><td>&nbsp;</td><td class="num">&nbsp;</td></tr>
+                <tr class="total-row"><td>P&amp;L Total</td><td class="num">39,000</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h3>2. Balance Sheet (as on 31 March 2021) — Verified Tally ✓</h3>
+        <div class="t-acct">
+          <div class="side">
+            <table>
+              <thead><tr><th>Liabilities &amp; Capital</th><th class="num">₹</th></tr></thead>
+              <tbody>
+                <tr><td>Capital</td><td class="num">60,000</td></tr>
+                <tr><td>Add: Net Profit</td><td class="num">36,500</td></tr>
+                <tr><td><em>Closing Capital</em></td><td class="num"><em>96,500</em></td></tr>
+                <tr><td>Creditors</td><td class="num">30,000</td></tr>
+                <tr><td>&nbsp;</td><td class="num">&nbsp;</td></tr>
+                <tr><td>&nbsp;</td><td class="num">&nbsp;</td></tr>
+                <tr class="total-row"><td>Total Liabilities</td><td class="num">1,26,500</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="side">
+            <table>
+              <thead><tr><th>Assets</th><th class="num">₹</th></tr></thead>
+              <tbody>
+                <tr><td>Land &amp; Building</td><td class="num">55,000</td></tr>
+                <tr><td>Plant &amp; Machinery (30,000 − 1,500)</td><td class="num">28,500</td></tr>
+                <tr><td>Investments</td><td class="num">10,000</td></tr>
+                <tr><td>Accrued Interest on Inv.</td><td class="num">3,000</td></tr>
+                <tr><td>Closing Stock</td><td class="num">8,000</td></tr>
+                <tr><td>Bank (18,000) + Cash (4,000)</td><td class="num">22,000</td></tr>
+                <tr class="total-row"><td>Total Assets</td><td class="num">1,26,500</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <p><strong>Quick Bonus — Capital vs Revenue Expenditure (Dec 2025 Q2b, 5M):</strong> <em>Capital</em> (long-term benefit, goes to Balance Sheet) = Building purchased ₹20L, Installation cost ₹30k, Legal fees for acquiring land ₹40k. <em>Revenue</em> (routine/current year, goes to P&amp;L) = Repairs of machinery ₹14k, Office salaries ₹1.10L, Raw material purchases ₹2L.</p>
+
+        <div class="remember"><strong>Remember:</strong> Every Trial Balance item goes to <strong>1 place</strong>; every Adjustment goes to <strong>2 places</strong>: (1) Closing Stock → Trading Cr + Asset; (2) Dep → P&amp;L Dr + deduct from Asset; (3) Accrued Interest → P&amp;L Cr + Asset. If Assets ≠ Liabilities, check if you missed one side of an adjustment!</div>
+      </div>
+    </article>
+  </section>
+
+</main>
+</body>
+</html>
