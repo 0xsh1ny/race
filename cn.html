@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PCC-CS-602 Computer Networks — Model Paper & PYQ Matrix (AMOLED)</title>
+<style>
+  :root {
+    --bg: #000000;
+    --surface: #0a0b0e;
+    --surface2: #12141a;
+    --border: #1e222b;
+    --text: #e6e9ef;
+    --muted: #98a2b3;
+    --cyan: #38bdf8;
+    --mint: #34d399;
+    --violet: #a78bfa;
+    --high-fg: #ff6b6b;
+    --high-bg: #260d0f;
+    --high-bd: #5c1b20;
+    --med-fg: #fbbf24;
+    --med-bg: #241905;
+    --med-bd: #573b0a;
+    --low-fg: #4ade80;
+    --low-bg: #0a2012;
+    --low-bd: #174929;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    line-height: 1.55;
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 20px 16px 64px;
+  }
+  /* Header */
+  header {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 22px 18px;
+    margin-bottom: 16px;
+  }
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  h1 {
+    margin: 0 0 8px;
+    font-size: 26px;
+    line-height: 1.2;
+    color: #ffffff;
+  }
+  .subtitle {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .kpi {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .kpi .lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  .kpi .val { font-size: 17px; font-weight: 700; color: #fff; margin-top: 2px; }
+
+  /* Quick Nav */
+  nav.jump {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(0, 0, 0, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 0;
+    margin: 0 -16px 20px;
+    padding-left: 16px;
+    padding-right: 16px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  nav.jump a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    transition: border-color 0.15s;
+  }
+  nav.jump a:hover { border-color: var(--cyan); color: var(--cyan); }
+
+  /* Sections */
+  section { margin-bottom: 28px; }
+  h2.sec-title {
+    font-size: 20px;
+    color: #fff;
+    margin: 26px 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  h2.sec-title .tag {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--cyan);
+    background: #08202c;
+    border: 1px solid #124056;
+    padding: 3px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  /* Tables */
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  th, td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th {
+    background: var(--surface2);
+    color: #fff;
+    font-weight: 700;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  tr:last-child td { border-bottom: none; }
+
+  /* Badges */
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    white-space: nowrap;
+  }
+  .high { color: var(--high-fg); background: var(--high-bg); border-color: var(--high-bd); }
+  .med { color: var(--med-fg); background: var(--med-bg); border-color: var(--med-bd); }
+  .low { color: var(--low-fg); background: var(--low-bg); border-color: var(--low-bd); }
+  .rep { color: #cbd5e1; background: #14171f; border-color: #262b38; }
+  .marks { color: var(--cyan); background: #071d29; border-color: #103a50; }
+  .mod { color: var(--violet); background: #171128; border-color: #312358; }
+
+  /* Question Cards */
+  .qcard {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-bottom: 16px;
+  }
+  .qhead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .qnum {
+    font-size: 13px;
+    font-weight: 800;
+    color: #000;
+    background: var(--cyan);
+    padding: 2px 9px;
+    border-radius: 6px;
+  }
+  .qtext {
+    font-size: 15.5px;
+    font-weight: 600;
+    color: #fff;
+    margin: 4px 0 12px;
+  }
+  .ans-box {
+    background: #060709;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--mint);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+  }
+  .box-lbl {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
+  }
+  .ans-box .box-lbl { color: var(--mint); }
+  .hook-box {
+    background: #0d0a16;
+    border: 1px solid #261b40;
+    border-left: 3px solid var(--violet);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13.5px;
+    color: #ddd6fe;
+  }
+  .hook-box .box-lbl { color: var(--violet); }
+  .ans-box p, .hook-box p { margin: 0 0 8px; }
+  .ans-box p:last-child, .hook-box p:last-child { margin-bottom: 0; }
+  .ans-box ul, .ans-box ol { margin: 6px 0 8px 18px; padding: 0; }
+  .ans-box li { margin-bottom: 4px; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    background: #151923;
+    color: #7dd3fc;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 13px;
+  }
+  pre.calc {
+    margin: 8px 0;
+    background: #0b0e14;
+    border: 1px solid #1f2533;
+    border-radius: 8px;
+    padding: 10px 12px;
+    overflow-x: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: #e2e8f0;
+  }
+
+  /* Diagrams */
+  .diagram {
+    margin: 12px 0;
+    background: #050608;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    overflow-x: auto;
+    text-align: center;
+  }
+  .diagram svg {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+  .diag-cap {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+  .subq {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed #242936;
+  }
+  .subq:first-of-type { margin-top: 0; padding-top: 0; border-top: none; }
+  .cheat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+  }
+  .cheat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    font-size: 13.5px;
+  }
+  .cheat-card h3 {
+    margin: 0 0 8px;
+    font-size: 14px;
+    color: var(--cyan);
+  }
+  .cheat-card ul { margin: 0; padding-left: 16px; }
+  .cheat-card li { margin-bottom: 4px; }
+  .note {
+    font-size: 12.5px;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+  }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 32px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">J.C. Bose University (YMCA) · B.Tech Backlog Rescue Pack</div>
+    <h1>Computer Networks (PCC-CS-602) — Model Paper &amp; PYQ Matrix</h1>
+    <p class="subtitle">Built from your official 5-module syllabus + 3 verified university question papers (<strong>Dec 2023</strong>, <strong>May 2024</strong>, and <strong>May 2025</strong>). Every question shows repeat frequency, importance, exam-ready answer, easy memory hook, and diagrams.</p>
+    <div class="kpi-row">
+      <div class="kpi"><div class="lbl">Max Marks</div><div class="val">75 (3 Hours)</div></div>
+      <div class="kpi"><div class="lbl">Pass Target</div><div class="val">30 / 75 (40%)</div></div>
+      <div class="kpi"><div class="lbl">Part A (Compulsory)</div><div class="val">10 × 1.5 = 15</div></div>
+      <div class="kpi"><div class="lbl">Part B (Attempt 4/6)</div><div class="val">4 × 15 = 60</div></div>
+      <div class="kpi"><div class="lbl">Total + Sessional</div><div class="val">100 (Need 40)</div></div>
+    </div>
+  </header>
+
+  <nav class="jump">
+    <a href="#matrix">PYQ Matrix</a>
+    <a href="#part-a">Part A (15m)</a>
+    <a href="#q2">Q2: Mod 1</a>
+    <a href="#q3">Q3: Mod 2</a>
+    <a href="#q4">Q4: Mod 3</a>
+    <a href="#q5">Q5: Mod 4</a>
+    <a href="#q6">Q6: Mod 5</a>
+    <a href="#q7">Q7: Short Notes</a>
+    <a href="#cheat">Last-Hour Cheat Sheet</a>
+  </nav>
+
+  <!-- MATRIX SECTION -->
+  <section id="matrix">
+    <h2 class="sec-title">Syllabus-to-PYQ Frequency &amp; Weightage Matrix <span class="tag">3 Verified Papers</span></h2>
+    <div class="note">
+      <strong>How to read this:</strong> Total marks offered per paper = <strong>105 marks</strong> (15 in Part A + 90 across 6 Part B questions; you pick 4 in Part B). Repeat counts reflect appearances across Dec 2023, May 2024, and May 2025.
+    </div>
+
+    <div class="diagram">
+      <svg viewBox="0 0 760 190" width="760" height="190" xmlns="http://www.w3.org/2000/svg">
+        <text x="16" y="22" fill="#e6e9ef" font-size="13" font-weight="700">Average Marks Offered per Paper by Module (out of 105 total offered marks)</text>
+        <!-- Mod 1 -->
+        <text x="16" y="56" fill="#cbd5e1" font-size="12" font-weight="600">Mod 1 · Data Comm &amp; LAN</text>
+        <rect x="210" y="42" width="460" height="20" rx="5" fill="#151821"/>
+        <rect x="210" y="42" width="290" height="20" rx="5" fill="#38bdf8"/>
+        <text x="682" y="56" fill="#38bdf8" font-size="12" font-weight="700">~19.5 m</text>
+        <!-- Mod 2 -->
+        <text x="16" y="88" fill="#cbd5e1" font-size="12" font-weight="600">Mod 2 · DLL &amp; MAC Layer</text>
+        <rect x="210" y="74" width="460" height="20" rx="5" fill="#151821"/>
+        <rect x="210" y="74" width="375" height="20" rx="5" fill="#ff6b6b"/>
+        <text x="682" y="88" fill="#ff6b6b" font-size="12" font-weight="700">~25.0 m</text>
+        <!-- Mod 3 -->
+        <text x="16" y="120" fill="#cbd5e1" font-size="12" font-weight="600">Mod 3 · Network Layer</text>
+        <rect x="210" y="106" width="460" height="20" rx="5" fill="#151821"/>
+        <rect x="210" y="106" width="315" height="20" rx="5" fill="#fbbf24"/>
+        <text x="682" y="120" fill="#fbbf24" font-size="12" font-weight="700">~21.0 m</text>
+        <!-- Mod 4 -->
+        <text x="16" y="152" fill="#cbd5e1" font-size="12" font-weight="600">Mod 4 · Transport Layer</text>
+        <rect x="210" y="138" width="460" height="20" rx="5" fill="#151821"/>
+        <rect x="210" y="138" width="295" height="20" rx="5" fill="#a78bfa"/>
+        <text x="682" y="152" fill="#a78bfa" font-size="12" font-weight="700">~19.5 m</text>
+        <!-- Mod 5 -->
+        <text x="16" y="180" fill="#cbd5e1" font-size="12" font-weight="600">Mod 5 · Application Layer</text>
+        <rect x="210" y="166" width="460" height="20" rx="5" fill="#151821"/>
+        <rect x="210" y="166" width="300" height="20" rx="5" fill="#34d399"/>
+        <text x="682" y="180" fill="#34d399" font-size="12" font-weight="700">~20.0 m</text>
+      </svg>
+      <div class="diag-cap">Every module gets ~19–25 marks offered. Module 2 leads slightly because of ALOHA + ARQ + CRC/Hamming numericals.</div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Module &amp; Syllabus Topics</th>
+            <th>Dec 2023</th>
+            <th>May 2024</th>
+            <th>May 2025</th>
+            <th>Frequency</th>
+            <th>Priority</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Mod 1:</strong> Topologies, Line Config, OSI/TCP-IP, Media</td>
+            <td>Q1a, Q2a, Q2b (11.5m)</td>
+            <td>Q1a, Q1b (3m)</td>
+            <td>Q1a, Q1b, Q2a (13m)</td>
+            <td><strong>3 / 3</strong></td>
+            <td><span class="badge high">HIGH</span></td>
+          </tr>
+          <tr>
+            <td><strong>Mod 1:</strong> Multiplexing (TDM/FDM/WDM), Spread Spectrum</td>
+            <td>Q2c (5m)</td>
+            <td>Q2b (5m)</td>
+            <td>Q2b (5m)</td>
+            <td><strong>3 / 3</strong></td>
+            <td><span class="badge high">HIGH</span></td>
+          </tr>
+          <tr>
+            <td><strong>Mod 1:</strong> Wired LAN, Wireless LAN, VLAN, IEEE LLC</td>
+            <td>Q7i (5m)</td>
+            <td>Q2a (10m)</td>
+            <td>Q1c, Q7i (6.5m)</td>
+            <td><strong>3 / 3</strong></td>
+            <td><span class="badge med">MEDIUM</span></td>
+          </tr>
+          <tr>
+            <td><strong>Mod 2:</strong> Error Detection/Correction (Hamming, CRC)</td>
+            <td>Q1c (1.5m)</td>
+            <td>Q1d, Q3a (11.5m)</td>
+            <td>Q1d (1.5m)</td>
+            <td><strong>3 / 3</strong></td>
+            <td><span class="badge high">HIGH</span></td>
+          </tr>
+          <tr>
+            <td><strong>Mod 2:</strong> Flow/Error Control (Stop-Wait, GBN, SR ARQ, Piggybacking)</td>
+            <td>Q3b (10m)</td>
+            <td>Q1c (1.5m)</td>
+            <td>Q3a (10m)</td>
+            <td><strong>3 / 3</strong></td>
+            <td><span class="badge high">HIGH</span></td>
+          </tr>
+          <tr>
+            <td><strong>Mod 2:</strong> ALOHA (Pure/Slotted) &amp; CSMA/CD, CSMA/CA</td>
+            <td>Q1d, Q3a, Q7ii (11.5m)</td>
+            <td>Q3b, Q6 (20m)</td>
+            <td>Q3b (5m)</td>
+            <td><strong>3 / 3</strong></td>
+            <td><span class="badge high">HIGH</span></td>
+          </tr>
+          <tr>
+            <td><strong>Mod 3:</strong> IPv4/IPv6, CIDR, Subnetting, ISP Allocation</td>
+            <td>Q1f, Q4a, Q4b (11.5m)</td>
+            <td>Q1e, Q1f (3m)</td>
+            <td>Q1f, Q4a (6.5m)</td>
+            <td><strong>3 / 3</strong></td>
+            <td><span class="badge high">HIGH</span></td>
+          </tr>
+          <tr>
+            <td><strong>Mod 3:</strong> ARP, RARP, BOOTP, DHCP</td>
+            <td>Q1e (1.5m)</td>
+            <td>Q4 (15m)</td>
+            <td>Q1e, Q7ii (6.5m)</td>
+            <td><strong>3 / 3</strong></td>
+            <td><span class="badge high">HIGH</span></td>
+          </tr>
+          <tr>
+            <td><strong>Mod 3:</strong> Routing (Dijkstra, Distance Vector problems/fixes)</td>
+            <td>Q4c (5m)</td>
+            <td>—</td>
+            <td>Q4b (10m)</td>
+            <td><strong>2 / 3</strong></td>
+            <td><span class="badge high">HIGH</span></td>
+          </tr>
+          <tr>
+            <td><strong>Mod 4:</strong> Transport role, TCP vs UDP vs SCTP, Headers, Ports</td>
+            <td>Q1b, Q1g, Q5a, Q5b (18m)</td>
+            <td>Q1g, Q5a (11.5m)</td>
+            <td>Q1g, Q1h, Q5a (13m)</td>
+            <td><strong>3 / 3</strong></td>
+            <td><span class="badge high">HIGH</span></td>
+          </tr>
+          <tr>
+            <td><strong>Mod 4:</strong> Congestion Control, QoS, Leaky &amp; Token Bucket</td>
+            <td>Q1h, Q5b (6.5m)</td>
+            <td>Q1h, Q5b (6.5m)</td>
+            <td>Q5b, Q7iii (10m)</td>
+            <td><strong>3 / 3</strong></td>
+            <td><span class="badge high">HIGH</span></td>
+          </tr>
+          <tr>
+            <td><strong>Mod 5:</strong> WWW, HTTP (methods, headers, persistent)</td>
+            <td>Q6a (5m)</td>
+            <td>—</td>
+            <td>Q1i, Q6a, Q6b (16.5m)</td>
+            <td><strong>2 / 3</strong></td>
+            <td><span class="badge high">HIGH</span></td>
+          </tr>
+          <tr>
+            <td><strong>Mod 5:</strong> FTP, TELNET, Email (SMTP/POP3/IMAP), DNS/DDNS, SNMP</td>
+            <td>Q1i, Q1j, Q6b (8m)</td>
+            <td>Q1i, Q1j, Q7i, Q7ii (13m)</td>
+            <td>Q1j (1.5m)</td>
+            <td><strong>3 / 3</strong></td>
+            <td><span class="badge high">HIGH</span></td>
+          </tr>
+          <tr>
+            <td><strong>Mod 5:</strong> Firewalls &amp; Basic Cryptography</td>
+            <td>Q6c, Q7iv (10m)</td>
+            <td>Q7iii (5m)</td>
+            <td>Q7iv (5m)</td>
+            <td><strong>3 / 3</strong></td>
+            <td><span class="badge med">MEDIUM</span></td>
+          </tr>
+          <tr>
+            <td><strong>Mod 5:</strong> Bluetooth</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+            <td><strong>0 / 3</strong></td>
+            <td><span class="badge low">LOW</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- PART A -->
+  <section id="part-a">
+    <h2 class="sec-title">PART A — Compulsory Short Questions <span class="tag">10 × 1.5 = 15 Marks</span></h2>
+
+    <div class="qcard">
+      <div class="qhead"><span class="qnum">Q1 (a)</span><span class="badge marks">1.5 Marks</span><span class="badge mod">Mod 1</span><span class="badge rep">Repeated 2/3</span><span class="badge med">MEDIUM</span></div>
+      <div class="qtext">Why is layered architecture preferred in computer networks? Which OSI layer handles dialogue control?</div>
+      <div class="ans-box">
+        <div class="box-lbl">Exam-Ready Answer</div>
+        <ul>
+          <li><strong>Why layered:</strong> Breaks a complex communication task into small, independent modules (layers), enables <strong>interoperability</strong> across vendors, simplifies debugging/maintenance, and lets one layer upgrade without altering others.</li>
+          <li><strong>Dialogue control:</strong> Handled by the <strong>Session Layer (Layer 5)</strong> of the OSI model (allows half-duplex or full-duplex conversations and adds checkpoints/synchronization).</li>
+        </ul>
+      </div>
+      <div class="hook-box"><div class="box-lbl">How to Remember</div>Think of a restaurant: Host (Session) manages turn-taking in dialogue, Chef (App) prepares the dish, Waiter (Transport) ensures delivery. Each role can change independently.</div>
+    </div>
+
+    <div class="qcard">
+      <div class="qhead"><span class="qnum">Q1 (b)</span><span class="badge marks">1.5 Marks</span><span class="badge mod">Mod 1</span><span class="badge rep">Repeated 2/3</span><span class="badge high">HIGH</span></div>
+      <div class="qtext">Give two key advantages of Optical Fiber over Twisted Pair and Coaxial cable.</div>
+      <div class="ans-box">
+        <div class="box-lbl">Exam-Ready Answer</div>
+        <ul>
+          <li><strong>Higher bandwidth &amp; speed:</strong> Carries light pulses at Gbps–Tbps over long distances with very low signal attenuation.</li>
+          <li><strong>Immunity to electromagnetic interference (EMI):</strong> Glass/plastic core isn't affected by electrical noise, crosstalk, or tapping.</li>
+        </ul>
+      </div>
+      <div class="hook-box"><div class="box-lbl">How to Remember</div>Light ≠ electricity → no EMI, no rust, super long distance, super fast.</div>
+    </div>
+
+    <div class="qcard">
+      <div class="qhead"><span class="qnum">Q1 (c)</span><span class="badge marks">1.5 Marks</span><span class="badge mod">Mod 2</span><span class="badge rep">Repeated 2/3</span><span class="badge med">MEDIUM</span></div>
+      <div class="qtext">What is Piggybacking? Mention its main advantage.</div>
+      <div class="ans-box">
+        <div class="box-lbl">Exam-Ready Answer</div>
+        <p><strong>Piggybacking</strong> is the technique in bidirectional data communication where an acknowledgement (ACK) for a received frame is temporarily delayed and attached inside the next outgoing data frame instead of sending a separate ACK frame.</p>
+        <p><strong>Advantage:</strong> Saves bandwidth by eliminating extra ACK-only frame headers and reduces channel contention.</p>
+      </div>
+      <div class="hook-box"><div class="box-lbl">How to Remember</div>Like riding piggyback on someone's back: the ACK "hitches a ride" on an outgoing data frame instead of calling its own taxi.</div>
+    </div>
+
+    <div class="qcard">
+      <div class="qhead"><span class="qnum">Q1 (d)</span><span class="badge marks">1.5 Marks</span><span class="badge mod">Mod 2</span><span class="badge rep">Repeated 3/3</span><span class="badge high">HIGH</span></div>
+      <div class="qtext">Given data frame <code>1101011011</code> and generator polynomial G(x) = x<sup>4</sup> + x + 1, find the CRC transmitted frame.</div>
+      <div class="ans-box">
+        <div class="box-lbl">Exam-Ready Answer</div>
+        <p>Generator <code>G(x) = x⁴ + x + 1</code> → divisor = <code>10011</code> (degree <em>r</em> = 4). Append 4 zeros to data: <code>11010110110000</code>.</p>
+<pre class="calc">Modulo-2 (XOR) division by 10011:
+  Data + 0000 : 11010110110000
+  1st XOR     : 10011            -> 010011
+  2nd XOR     :  10011           -> 0000001011
+  3rd XOR     :        10011     -> 0000000010000
+  4th XOR     :           10011  -> Remainder = 1110
+
+CRC Remainder     = 1110
+Transmitted Frame = Data + Remainder = 11010110111110</pre>
+      </div>
+      <div class="hook-box"><div class="box-lbl">How to Remember</div>Rule of CRC: (1) Convert polynomial powers to 1s (missing power = 0). (2) Append <em>r</em> zeros. (3) XOR divide with <strong>no carries/borrows</strong>. (4) Replace the <em>r</em> zeros with the remainder.</div>
+    </div>
+
+    <div class="qcard">
+      <div class="qhead"><span class="qnum">Q1 (e)</span><span class="badge marks">1.5 Marks</span><span class="badge mod">Mod 2</span><span class="badge rep">Repeated 2/3</span><span class="badge med">MEDIUM</span></div>
+      <div class="qtext">A CSMA/CD network has bandwidth 10 Mbps and maximum propagation time 25.6 μs. Calculate the minimum frame size.</div>
+      <div class="ans-box">
+        <div class="box-lbl">Exam-Ready Answer</div>
+<pre class="calc">Formula: L_min = 2 × T_p × Bandwidth
+  B   = 10 Mbps = 10 × 10⁶ bps
+  T_p = 25.6 μs = 25.6 × 10⁻⁶ s
+  L_min = 2 × (25.6 × 10⁻⁶) × (10 × 10⁶) = 512 bits = 64 bytes</pre>
+      </div>
+      <div class="hook-box"><div class="box-lbl">How to Remember</div>Why the <strong>2</strong>? The signal must travel to the farthest node (1 × T<sub>p</sub>) AND the collision jam must return (1 × T<sub>p</sub>) before the sender finishes transmitting.</div>
+    </div>
+
+    <div class="qcard">
+      <div class="qhead"><span class="qnum">Q1 (f)</span><span class="badge marks">1.5 Marks</span><span class="badge mod">Mod 3</span><span class="badge rep">Repeated 3/3</span><span class="badge high">HIGH</span></div>
+      <div class="qtext">Distinguish between ARP and RARP protocols.</div>
+      <div class="ans-box">
+        <div class="box-lbl">Exam-Ready Answer</div>
+        <ul>
+          <li><strong>ARP (Address Resolution Protocol):</strong> Maps a known <strong>logical (IP) address → physical (MAC) address</strong>. Request is broadcast; reply is unicast.</li>
+          <li><strong>RARP (Reverse ARP):</strong> Maps a known <strong>physical (MAC) address → logical (IP) address</strong> (used by diskless workstations; largely replaced by BOOTP/DHCP).</li>
+        </ul>
+      </div>
+      <div class="hook-box"><div class="box-lbl">How to Remember</div><strong>A</strong>RP = <strong>A</strong>sk MAC from IP. <strong>R</strong>ARP = <strong>R</strong>everse (ask IP from MAC).</div>
+    </div>
+
+    <div class="qcard">
+      <div class="qhead"><span class="qnum">Q1 (g)</span><span class="badge marks">1.5 Marks</span><span class="badge mod">Mod 3</span><span class="badge rep">Repeated 3/3</span><span class="badge high">HIGH</span></div>
+      <div class="qtext">What is CIDR addressing and what is the use of a subnet mask?</div>
+      <div class="ans-box">
+        <div class="box-lbl">Exam-Ready Answer</div>
+        <ul>
+          <li><strong>CIDR (Classless Inter-Domain Routing):</strong> Replaces rigid Class A/B/C boundaries with variable-length slash notation (e.g., <code>192.168.1.0/26</code>), reducing IPv4 address wastage and enabling route aggregation.</li>
+          <li><strong>Subnet mask:</strong> A 32-bit mask of contiguous <code>1</code>s (network prefix) and <code>0</code>s (host bits). Bitwise-ANDing it with an IP extracts the network address.</li>
+        </ul>
+      </div>
+      <div class="hook-box"><div class="box-lbl">How to Remember</div>The <code>/n</code> literally counts how many <code>1</code>s are on the left side of the subnet mask. Hosts = <code>2^(32 − n)</code>.</div>
+    </div>
+
+    <div class="qcard">
+      <div class="qhead"><span class="qnum">Q1 (h)</span><span class="badge marks">1.5 Marks</span><span class="badge mod">Mod 4</span><span class="badge rep">Repeated 3/3</span><span class="badge high">HIGH</span></div>
+      <div class="qtext">What is the minimum and maximum size of a TCP header, and why?</div>
+      <div class="ans-box">
+        <div class="box-lbl">Exam-Ready Answer</div>
+        <ul>
+          <li><strong>Minimum size:</strong> <strong>20 bytes</strong> (when no options are present; Data Offset / HLEN field = <code>5</code>, and <code>5 × 4 = 20 bytes</code>).</li>
+          <li><strong>Maximum size:</strong> <strong>60 bytes</strong> (maximum 4-bit HLEN = <code>15</code>, and <code>15 × 4 = 60 bytes</code>, leaving up to 40 bytes for TCP options).</li>
+        </ul>
+      </div>
+      <div class="hook-box"><div class="box-lbl">How to Remember</div>HLEN is a 4-bit field multiplied by 4 bytes: Min <code>5×4 = 20</code>, Max <code>15×4 = 60</code>. Same formula applies to IPv4 headers!</div>
+    </div>
+
+    <div class="qcard">
+      <div class="qhead"><span class="qnum">Q1 (i)</span><span class="badge marks">1.5 Marks</span><span class="badge mod">Mod 4</span><span class="badge rep">Repeated 2/3</span><span class="badge med">MEDIUM</span></div>
+      <div class="qtext">What are ephemeral ports? Give their range. What parameters affect QoS?</div>
+      <div class="ans-box">
+        <div class="box-lbl">Exam-Ready Answer</div>
+        <ul>
+          <li><strong>Ephemeral ports:</strong> Short-lived client port numbers automatically assigned by the OS for a single connection/session. IANA dynamic range: <strong>49152 to 65535</strong>.</li>
+          <li><strong>QoS parameters:</strong> Reliability, Delay (latency), Jitter (variation in delay), and Bandwidth (throughput).</li>
+        </ul>
+      </div>
+      <div class="hook-box"><div class="box-lbl">How to Remember</div><strong>E</strong>phemeral = temporary (like a one-time OTP). QoS = <strong>D-J-B-R</strong> (Delay, Jitter, Bandwidth, Reliability).</div>
+    </div>
+
+    <div class="qcard">
+      <div class="qhead"><span class="qnum">Q1 (j)</span><span class="badge marks">1.5 Marks</span><span class="badge mod">Mod 5</span><span class="badge rep">Repeated 3/3</span><span class="badge high">HIGH</span></div>
+      <div class="qtext">Differentiate between Persistent and Non-Persistent HTTP. What is DDNS?</div>
+      <div class="ans-box">
+        <div class="box-lbl">Exam-Ready Answer</div>
+        <ul>
+          <li><strong>Non-Persistent HTTP (1.0):</strong> Opens a new TCP connection for <em>every</em> object (HTML, image, CSS), adding extra RTT overhead.</li>
+          <li><strong>Persistent HTTP (1.1):</strong> Keeps a <em>single</em> TCP connection open for multiple request/response pairs, lowering latency.</li>
+          <li><strong>DDNS (Dynamic DNS):</strong> Automatically updates DNS records in real time whenever a host's IP address changes (via DHCP).</li>
+        </ul>
+      </div>
+      <div class="hook-box"><div class="box-lbl">How to Remember</div>Non-persistent = hang up after every sentence. Persistent = stay on the same phone call for all files.</div>
+    </div>
+  </section>
+
+  <!-- PART B -->
+  <section id="part-b">
+    <h2 class="sec-title">PART B — Long-Answer Questions <span class="tag">Attempt any 4 × 15 = 60 Marks</span></h2>
+
+    <!-- Q2 -->
+    <div class="qcard" id="q2">
+      <div class="qhead"><span class="qnum">Q2</span><span class="badge marks">15 Marks (10 + 5)</span><span class="badge mod">Module 1</span><span class="badge rep">Repeated 3/3</span><span class="badge high">HIGH</span></div>
+
+      <div class="subq">
+        <div class="qtext">(a) Explain the four basic network topologies (Mesh, Star, Bus, Ring) with diagrams, advantages, and disadvantages. Also map the OSI 7-layer model to the TCP/IP 4-layer model. <em>(10 Marks)</em></div>
+        <div class="ans-box">
+          <div class="box-lbl">Exam-Ready Answer</div>
+          <div class="diagram">
+            <svg viewBox="0 0 720 145" width="720" height="145" xmlns="http://www.w3.org/2000/svg">
+              <!-- MESH -->
+              <text x="85" y="18" fill="#38bdf8" font-size="12" font-weight="700" text-anchor="middle">Mesh</text>
+              <line x1="50" y1="42" x2="120" y2="42" stroke="#64748b" stroke-width="1.5"/>
+              <line x1="50" y1="102" x2="120" y2="102" stroke="#64748b" stroke-width="1.5"/>
+              <line x1="50" y1="42" x2="50" y2="102" stroke="#64748b" stroke-width="1.5"/>
+              <line x1="120" y1="42" x2="120" y2="102" stroke="#64748b" stroke-width="1.5"/>
+              <line x1="50" y1="42" x2="120" y2="102" stroke="#64748b" stroke-width="1.5"/>
+              <line x1="120" y1="42" x2="50" y2="102" stroke="#64748b" stroke-width="1.5"/>
+              <circle cx="50" cy="42" r="8" fill="#0ea5e9"/><circle cx="120" cy="42" r="8" fill="#0ea5e9"/>
+              <circle cx="50" cy="102" r="8" fill="#0ea5e9"/><circle cx="120" cy="102" r="8" fill="#0ea5e9"/>
+              <text x="85" y="132" fill="#98a2b3" font-size="10.5" text-anchor="middle">Links: n(n-1)/2</text>
+
+              <!-- STAR -->
+              <text x="265" y="18" fill="#34d399" font-size="12" font-weight="700" text-anchor="middle">Star</text>
+              <line x1="265" y1="72" x2="225" y2="40" stroke="#64748b" stroke-width="1.5"/>
+              <line x1="265" y1="72" x2="305" y2="40" stroke="#64748b" stroke-width="1.5"/>
+              <line x1="265" y1="72" x2="225" y2="104" stroke="#64748b" stroke-width="1.5"/>
+              <line x1="265" y1="72" x2="305" y2="104" stroke="#64748b" stroke-width="1.5"/>
+              <rect x="249" y="59" width="32" height="26" rx="4" fill="#10b981"/>
+              <text x="265" y="76" fill="#000" font-size="9" font-weight="700" text-anchor="middle">HUB</text>
+              <circle cx="225" cy="40" r="8" fill="#34d399"/><circle cx="305" cy="40" r="8" fill="#34d399"/>
+              <circle cx="225" cy="104" r="8" fill="#34d399"/><circle cx="305" cy="104" r="8" fill="#34d399"/>
+              <text x="265" y="132" fill="#98a2b3" font-size="10.5" text-anchor="middle">Central switch/hub</text>
+
+              <!-- BUS -->
+              <text x="450" y="18" fill="#fbbf24" font-size="12" font-weight="700" text-anchor="middle">Bus</text>
+              <line x1="390" y1="76" x2="510" y2="76" stroke="#fbbf24" stroke-width="3"/>
+              <line x1="410" y1="76" x2="410" y2="48" stroke="#64748b" stroke-width="1.5"/>
+              <line x1="450" y1="76" x2="450" y2="104" stroke="#64748b" stroke-width="1.5"/>
+              <line x1="490" y1="76" x2="490" y2="48" stroke="#64748b" stroke-width="1.5"/>
+              <circle cx="410" cy="48" r="8" fill="#fbbf24"/><circle cx="450" cy="104" r="8" fill="#fbbf24"/><circle cx="490" cy="48" r="8" fill="#fbbf24"/>
+              <text x="450" y="132" fill="#98a2b3" font-size="10.5" text-anchor="middle">Single backbone cable</text>
+
+              <!-- RING -->
+              <text x="630" y="18" fill="#a78bfa" font-size="12" font-weight="700" text-anchor="middle">Ring</text>
+              <circle cx="630" cy="72" r="32" fill="none" stroke="#64748b" stroke-width="1.8"/>
+              <circle cx="630" cy="40" r="8" fill="#a78bfa"/><circle cx="662" cy="72" r="8" fill="#a78bfa"/>
+              <circle cx="630" cy="104" r="8" fill="#a78bfa"/><circle cx="598" cy="72" r="8" fill="#a78bfa"/>
+              <text x="630" y="132" fill="#98a2b3" font-size="10.5" text-anchor="middle">Closed unidirectional loop</text>
+            </svg>
+          </div>
+          <ul>
+            <li><strong>Mesh (Point-to-Point):</strong> Every device has a dedicated link to every other device. <em>Adv:</em> Zero traffic congestion, max fault tolerance &amp; privacy. <em>Disadv:</em> Very expensive cabling; needs <code>n(n−1)/2</code> duplex links.</li>
+            <li><strong>Star (Point-to-Point):</strong> All nodes connect to a central hub/switch. <em>Adv:</em> Easy to install/fault-isolate; one cable break only affects one node. <em>Disadv:</em> Single point of failure at the hub.</li>
+            <li><strong>Bus (Multipoint):</strong> All nodes share one backbone cable via drop lines &amp; taps. <em>Adv:</em> Low cost, minimal cabling. <em>Disadv:</em> Backbone break halts entire network; collisions &amp; hard fault isolation.</li>
+            <li><strong>Ring (Point-to-Point):</strong> Each device connects only to its two neighbors forming a loop. <em>Adv:</em> Simple installation, predictable token access. <em>Disadv:</em> A single node/link break disrupts the ring (unless dual-ring).</li>
+          </ul>
+
+          <div class="diagram">
+            <svg viewBox="0 0 700 210" width="700" height="210" xmlns="http://www.w3.org/2000/svg">
+              <text x="145" y="18" fill="#38bdf8" font-size="12" font-weight="700" text-anchor="middle">OSI Model (7 Layers)</text>
+              <text x="395" y="18" fill="#34d399" font-size="12" font-weight="700" text-anchor="middle">TCP/IP Model (4 Layers)</text>
+              <text x="595" y="18" fill="#fbbf24" font-size="12" font-weight="700" text-anchor="middle">PDU / Device / Protocols</text>
+              <!-- OSI 7-5 -->
+              <rect x="35" y="28" width="220" height="22" rx="4" fill="#171e2b" stroke="#38bdf8"/><text x="145" y="43" fill="#fff" font-size="11.5" text-anchor="middle">7. Application</text>
+              <rect x="35" y="54" width="220" height="22" rx="4" fill="#171e2b" stroke="#38bdf8"/><text x="145" y="69" fill="#fff" font-size="11.5" text-anchor="middle">6. Presentation</text>
+              <rect x="35" y="80" width="220" height="22" rx="4" fill="#171e2b" stroke="#38bdf8"/><text x="145" y="95" fill="#fff" font-size="11.5" text-anchor="middle">5. Session</text>
+              <rect x="295" y="28" width="200" height="74" rx="5" fill="#0d2219" stroke="#34d399"/><text x="395" y="69" fill="#34d399" font-size="12.5" font-weight="700" text-anchor="middle">Application Layer</text>
+              <text x="595" y="62" fill="#e2e8f0" font-size="11" text-anchor="middle">Data · Gateway</text>
+              <text x="595" y="78" fill="#98a2b3" font-size="10.5" text-anchor="middle">HTTP, FTP, DNS, SMTP</text>
+              <!-- 4 Transport -->
+              <rect x="35" y="108" width="220" height="22" rx="4" fill="#1c1630" stroke="#a78bfa"/><text x="145" y="123" fill="#fff" font-size="11.5" text-anchor="middle">4. Transport</text>
+              <rect x="295" y="108" width="200" height="22" rx="4" fill="#1c1630" stroke="#a78bfa"/><text x="395" y="123" fill="#a78bfa" font-size="11.5" font-weight="700" text-anchor="middle">Transport Layer</text>
+              <text x="595" y="123" fill="#e2e8f0" font-size="11" text-anchor="middle">Segment · TCP, UDP, SCTP</text>
+              <!-- 3 Network -->
+              <rect x="35" y="136" width="220" height="22" rx="4" fill="#241c09" stroke="#fbbf24"/><text x="145" y="151" fill="#fff" font-size="11.5" text-anchor="middle">3. Network</text>
+              <rect x="295" y="136" width="200" height="22" rx="4" fill="#241c09" stroke="#fbbf24"/><text x="395" y="151" fill="#fbbf24" font-size="11.5" font-weight="700" text-anchor="middle">Internet Layer</text>
+              <text x="595" y="151" fill="#e2e8f0" font-size="11" text-anchor="middle">Packet · Router · IP, ICMP, ARP</text>
+              <!-- 2-1 -->
+              <rect x="35" y="164" width="220" height="20" rx="4" fill="#141820" stroke="#64748b"/><text x="145" y="178" fill="#fff" font-size="11" text-anchor="middle">2. Data Link</text>
+              <rect x="35" y="187" width="220" height="20" rx="4" fill="#141820" stroke="#64748b"/><text x="145" y="201" fill="#fff" font-size="11" text-anchor="middle">1. Physical</text>
+              <rect x="295" y="164" width="200" height="43" rx="5" fill="#141820" stroke="#64748b"/><text x="395" y="190" fill="#cbd5e1" font-size="12" font-weight="700" text-anchor="middle">Network Access (Link)</text>
+              <text x="595" y="182" fill="#e2e8f0" font-size="11" text-anchor="middle">Frame / Bits</text>
+              <text x="595" y="197" fill="#98a2b3" font-size="10.5" text-anchor="middle">Switch, Bridge, Hub, Ethernet</text>
+            </svg>
+          </div>
+        </div>
+        <div class="hook-box"><div class="box-lbl">How to Remember</div>OSI Mnemonic (bottom → top): <strong>"Please Do Not Throw Sausage Pizza Away"</strong> (Physical, Data Link, Network, Transport, Session, Presentation, Application). PDU: <strong>B</strong>its → <strong>F</strong>rame → <strong>P</strong>acket → <strong>S</strong>egment → <strong>D</strong>ata.</div>
+      </div>
+
+      <div class="subq">
+        <div class="qtext">(b) What is Spread Spectrum? Explain FHSS and DSSS and why spreading a signal over a wider bandwidth is beneficial. <em>(5 Marks)</em></div>
+        <div class="ans-box">
+          <div class="box-lbl">Exam-Ready Answer</div>
+          <p><strong>Spread Spectrum</strong> intentionally expands a narrowband signal to occupy a much wider bandwidth than needed, using a pseudorandom code known only to sender and receiver.</p>
+          <ul>
+            <li><strong>FHSS (Frequency Hopping Spread Spectrum):</strong> Carrier rapidly "hops" across many frequencies according to a pseudo-random sequence (used in Bluetooth).</li>
+            <li><strong>DSSS (Direct Sequence Spread Spectrum):</strong> Each data bit is multiplied by a faster pseudo-noise (chip) code, spreading energy across the band (used in legacy Wi-Fi 802.11b).</li>
+            <li><strong>Benefits:</strong> Strong resistance to narrowband <strong>jamming &amp; interference</strong>, improved <strong>security/privacy</strong> (hard to eavesdrop), and lower power spectral density.</li>
+          </ul>
+          <div class="diagram">
+            <svg viewBox="0 0 640 100" width="640" height="100" xmlns="http://www.w3.org/2000/svg">
+              <text x="150" y="18" fill="#fbbf24" font-size="11.5" font-weight="700" text-anchor="middle">Narrowband Signal (High Power)</text>
+              <line x1="40" y1="80" x2="260" y2="80" stroke="#64748b"/>
+              <path d="M125,80 L125,30 L175,30 L175,80" fill="rgba(251,191,36,0.25)" stroke="#fbbf24" stroke-width="2"/>
+              <text x="150" y="95" fill="#98a2b3" font-size="10" text-anchor="middle">Frequency (f)</text>
+              <text x="315" y="58" fill="#38bdf8" font-size="22" font-weight="700" text-anchor="middle">→</text>
+              <text x="490" y="18" fill="#34d399" font-size="11.5" font-weight="700" text-anchor="middle">Spread Spectrum (Low Power, Wide Band)</text>
+              <line x1="360" y1="80" x2="620" y2="80" stroke="#64748b"/>
+              <rect x="380" y="60" width="220" height="20" fill="rgba(52,211,153,0.25)" stroke="#34d399" stroke-width="2"/>
+              <text x="490" y="95" fill="#98a2b3" font-size="10" text-anchor="middle">Wide Frequency Band (hard to jam)</text>
+            </svg>
+          </div>
+        </div>
+        <div class="hook-box"><div class="box-lbl">How to Remember</div>Think of spreading butter over a whole slice of toast instead of piling it on one spot—same total energy, much harder for an attacker to block one single spot.</div>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="qcard" id="q3">
+      <div class="qhead"><span class="qnum">Q3</span><span class="badge marks">15 Marks (10 + 5)</span><span class="badge mod">Module 2</span><span class="badge rep">Repeated 3/3</span><span class="badge high">HIGH</span></div>
+
+      <div class="subq">
+        <div class="qtext">(a) Compare Stop-and-Wait ARQ, Go-Back-N ARQ, and Selective Repeat ARQ. Why must the sender window size be &lt; 2<sup>m</sup> in Go-Back-N? Also find Hamming distance between <code>10110101</code> and <code>01111010</code>. <em>(10 Marks)</em></div>
+        <div class="ans-box">
+          <div class="box-lbl">Exam-Ready Answer</div>
+          <div class="table-wrap" style="margin-bottom:10px;">
+            <table>
+              <thead><tr><th>Feature</th><th>Stop-and-Wait</th><th>Go-Back-N ARQ</th><th>Selective Repeat ARQ</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Sender Window (W<sub>s</sub>)</strong></td><td>1</td><td>2<sup>m</sup> − 1</td><td>2<sup>m−1</sup></td></tr>
+                <tr><td><strong>Receiver Window (W<sub>r</sub>)</strong></td><td>1</td><td>1</td><td>2<sup>m−1</sup></td></tr>
+                <tr><td><strong>On Lost/Damaged Frame</strong></td><td>Resends that 1 frame</td><td>Resends lost frame + <em>all</em> subsequent frames</td><td>Resends <em>only</em> the lost frame</td></tr>
+                <tr><td><strong>Out-of-Order Buffering</strong></td><td>No</td><td>No (discards them)</td><td>Yes (buffers &amp; sorts)</td></tr>
+                <tr><td><strong>Efficiency</strong></td><td>Lowest</td><td>Medium</td><td>Highest</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Why W<sub>s</sub> &lt; 2<sup>m</sup> in Go-Back-N:</strong> If <code>W<sub>s</sub> = 2<sup>m</sup></code> and all ACKs are lost, the sender retransmits old frame <code>0</code>. The receiver (now expecting <em>new</em> frame <code>0</code>) cannot distinguish duplicate from new, silently accepting corrupt data.</p>
+          <div class="diagram">
+            <svg viewBox="0 0 680 128" width="680" height="128" xmlns="http://www.w3.org/2000/svg">
+              <text x="170" y="18" fill="#fbbf24" font-size="12" font-weight="700" text-anchor="middle">Go-Back-N (Frame 1 Lost → Resend 1, 2, 3)</text>
+              <line x1="60" y1="30" x2="60" y2="115" stroke="#64748b" stroke-width="2"/>
+              <line x1="270" y1="30" x2="270" y2="115" stroke="#64748b" stroke-width="2"/>
+              <text x="60" y="126" fill="#98a2b3" font-size="10" text-anchor="middle">Sender</text>
+              <text x="270" y="126" fill="#98a2b3" font-size="10" text-anchor="middle">Receiver</text>
+              <line x1="60" y1="38" x2="270" y2="48" stroke="#34d399" stroke-width="1.5"/>
+              <text x="120" y="39" fill="#34d399" font-size="9.5">F0</text>
+              <line x1="60" y1="52" x2="170" y2="60" stroke="#ff6b6b" stroke-width="1.8" stroke-dasharray="4 3"/>
+              <text x="178" y="64" fill="#ff6b6b" font-size="11" font-weight="700">✕ F1 lost</text>
+              <line x1="60" y1="68" x2="270" y2="78" stroke="#98a2b3" stroke-width="1.2"/>
+              <text x="120" y="71" fill="#98a2b3" font-size="9">F2 (discarded)</text>
+              <line x1="60" y1="88" x2="270" y2="108" stroke="#fbbf24" stroke-width="2"/>
+              <text x="155" y="110" fill="#fbbf24" font-size="9.5" font-weight="700">Resend F1, F2, F3</text>
+
+              <text x="510" y="18" fill="#34d399" font-size="12" font-weight="700" text-anchor="middle">Selective Repeat (Resend ONLY F1)</text>
+              <line x1="400" y1="30" x2="400" y2="115" stroke="#64748b" stroke-width="2"/>
+              <line x1="610" y1="30" x2="610" y2="115" stroke="#64748b" stroke-width="2"/>
+              <text x="400" y="126" fill="#98a2b3" font-size="10" text-anchor="middle">Sender</text>
+              <text x="610" y="126" fill="#98a2b3" font-size="10" text-anchor="middle">Receiver</text>
+              <line x1="400" y1="38" x2="610" y2="48" stroke="#34d399" stroke-width="1.5"/>
+              <text x="460" y="39" fill="#34d399" font-size="9.5">F0</text>
+              <line x1="400" y1="52" x2="510" y2="60" stroke="#ff6b6b" stroke-width="1.8" stroke-dasharray="4 3"/>
+              <text x="518" y="64" fill="#ff6b6b" font-size="11" font-weight="700">✕ F1 lost</text>
+              <line x1="400" y1="68" x2="610" y2="78" stroke="#38bdf8" stroke-width="1.5"/>
+              <text x="460" y="71" fill="#38bdf8" font-size="9">F2 (buffered!)</text>
+              <line x1="400" y1="90" x2="610" y2="104" stroke="#34d399" stroke-width="2"/>
+              <text x="495" y="108" fill="#34d399" font-size="9.5" font-weight="700">Resend ONLY F1</text>
+            </svg>
+          </div>
+<pre class="calc">Hamming Distance Numerical (May 2024 Q3a):
+  C1  = 1 0 1 1 0 1 0 1
+  C2  = 0 1 1 1 1 0 1 0
+  XOR = 1 1 0 0 1 1 1 1   --> Count of 1s = 6
+  Hamming Distance d(C1, C2) = 6
+  (Can detect up to d−1 = 5 errors; correct up to ⌊(d−1)/2⌋ = 2 errors)</pre>
+        </div>
+        <div class="hook-box"><div class="box-lbl">How to Remember</div><strong>Go-Back-N</strong> = strict teacher (if you miss page 2, re-read pages 2, 3, 4, 5). <strong>Selective Repeat</strong> = smart friend (keeps pages 3–5, only asks for page 2).</div>
+      </div>
+
+      <div class="subq">
+        <div class="qtext">(b) Explain Pure ALOHA, Slotted ALOHA, and CSMA/CD protocol. <em>(5 Marks)</em></div>
+        <div class="ans-box">
+          <div class="box-lbl">Exam-Ready Answer</div>
+          <ul>
+            <li><strong>Pure ALOHA:</strong> Station transmits whenever it has data. Vulnerable time = <code>2 × T<sub>fr</sub></code>. Throughput: <code>S = G × e<sup>−2G</sup></code> (max <strong>18.4%</strong> at G = 0.5).</li>
+            <li><strong>Slotted ALOHA:</strong> Time divided into slots of length <code>T<sub>fr</sub></code>; stations send only at slot start. Vulnerable time = <code>T<sub>fr</sub></code>. Throughput: <code>S = G × e<sup>−G</sup></code> (max <strong>36.8%</strong> at G = 1).</li>
+            <li><strong>CSMA/CD (Carrier Sense Multiple Access / Collision Detection):</strong> "Listen before talking" (sense carrier). If idle, transmit and keep listening. If collision is detected, abort immediately, send a <strong>jam signal</strong>, and wait a random <strong>binary exponential backoff</strong> time before retrying. Used in wired Ethernet.</li>
+          </ul>
+<pre class="calc">Quick Slotted ALOHA Numerical (May 2024 Q6 style):
+  Frame = 400 bits, Channel = 400 Kbps  -->  T_fr = 400 / 400,000 = 1 ms (0.001 s)
+  If total offered load = 2000 frames/sec:
+  G = 2000 × 0.001 = 2.0   -->   S = G·e^(−G) = 2 × e^(−2) ≈ 0.2707 (27.1% ≈ 271 fps)</pre>
+        </div>
+        <div class="hook-box"><div class="box-lbl">How to Remember</div>Slotted ALOHA <strong>doubles</strong> Pure ALOHA's max efficiency: <strong>18.4% → 36.8%</strong> because cutting the collision window in half doubles survival!</div>
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="qcard" id="q4">
+      <div class="qhead"><span class="qnum">Q4</span><span class="badge marks">15 Marks (5 + 5 + 5)</span><span class="badge mod">Module 3</span><span class="badge rep">Repeated 3/3</span><span class="badge high">HIGH</span></div>
+
+      <div class="subq">
+        <div class="qtext">(a) ISP Address Allocation Numerical: Starting block <code>150.80.0.0/16</code>. Distribute to: (i) 200 medium businesses (128 addresses each), (ii) 400 small businesses (16 each), (iii) 2000 households (4 each). Give sub-blocks, slash notation, and remaining addresses. <em>(5 Marks)</em></div>
+        <div class="ans-box">
+          <div class="box-lbl">Exam-Ready Answer</div>
+          <p>Total addresses in <code>/16</code> = 2<sup>32−16</sup> = <strong>65,536</strong>.</p>
+          <div class="table-wrap" style="margin:8px 0;">
+            <table>
+              <thead><tr><th>Group</th><th>Size &amp; Prefix</th><th>Total IPs</th><th>Start → End Range</th></tr></thead>
+              <tbody>
+                <tr><td><strong>1. 200 Medium Biz</strong></td><td>128 (2<sup>7</sup>) → <strong>/25</strong></td><td>25,600</td><td><code>150.80.0.0</code> → <code>150.80.99.255</code></td></tr>
+                <tr><td><strong>2. 400 Small Biz</strong></td><td>16 (2<sup>4</sup>) → <strong>/28</strong></td><td>6,400</td><td><code>150.80.100.0</code> → <code>150.80.124.255</code></td></tr>
+                <tr><td><strong>3. 2000 Households</strong></td><td>4 (2<sup>2</sup>) → <strong>/30</strong></td><td>8,000</td><td><code>150.80.125.0</code> → <code>150.80.156.63</code></td></tr>
+                <tr><td><strong>Remaining Free</strong></td><td>—</td><td><strong>25,536</strong></td><td><code>150.80.156.64</code> → <code>150.80.255.255</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Check:</strong> 25,600 + 6,400 + 8,000 = <strong>40,000 allocated</strong>. Remaining = 65,536 − 40,000 = <strong>25,536 addresses</strong>.</p>
+        </div>
+        <div class="hook-box"><div class="box-lbl">How to Remember</div>Always allocate the <strong>largest group first</strong>. Divide IP count by 256 to get how many third-octet jumps it takes (e.g. <code>25,600 / 256 = 100</code> → octets 0 to 99!).</div>
+      </div>
+
+      <div class="subq">
+        <div class="qtext">(b) Explain the problems associated with Distance Vector Routing and how to solve them. <em>(5 Marks)</em></div>
+        <div class="ans-box">
+          <div class="box-lbl">Exam-Ready Answer</div>
+          <p><strong>Main Problem — Count-to-Infinity (Two-Node / Three-Node Instability):</strong> When a link fails, neighbors keep advertising stale routes back to the router that lost the link, slowly incrementing hop counts toward infinity (16 in RIP).</p>
+          <div class="diagram">
+            <svg viewBox="0 0 600 84" width="600" height="84" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="90" cy="40" r="18" fill="#171e2b" stroke="#38bdf8" stroke-width="2"/><text x="90" y="45" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">X</text>
+              <line x1="108" y1="40" x2="252" y2="40" stroke="#ff6b6b" stroke-width="2" stroke-dasharray="5 4"/>
+              <text x="180" y="30" fill="#ff6b6b" font-size="11" font-weight="700" text-anchor="middle">✕ Link Down</text>
+              <circle cx="270" cy="40" r="18" fill="#171e2b" stroke="#fbbf24" stroke-width="2"/><text x="270" y="45" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">A</text>
+              <line x1="288" y1="40" x2="452" y2="40" stroke="#34d399" stroke-width="2"/>
+              <circle cx="470" cy="40" r="18" fill="#171e2b" stroke="#34d399" stroke-width="2"/><text x="470" y="45" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">B</text>
+              <text x="370" y="28" fill="#fbbf24" font-size="10.5" text-anchor="middle">B says "I reach X in 2!" (via A)</text>
+              <text x="370" y="64" fill="#98a2b3" font-size="10.5" text-anchor="middle">A updates to 3 → B updates to 4 → ... → ∞ (loop!)</text>
+            </svg>
+          </div>
+          <ul>
+            <li><strong>Defining Infinity:</strong> Cap max hops at a small number (e.g., <strong>16</strong> in RIP means unreachable).</li>
+            <li><strong>Split Horizon:</strong> Do <em>not</em> advertise a route back out the same interface you learned it from.</li>
+            <li><strong>Poison Reverse:</strong> Advertise a learned route back to its origin with metric = <strong>infinity (16)</strong>.</li>
+            <li><strong>Triggered Updates:</strong> Send updates immediately upon topology change rather than waiting for the 30-second timer.</li>
+          </ul>
+        </div>
+        <div class="hook-box"><div class="box-lbl">How to Remember</div>It's like gossip: B heard from A that X is nearby, then tells A "Hey, I know a way to X!" Fixes = <strong>S-P-D-T</strong> (Split Horizon, Poison Reverse, Define Infinity, Triggered Updates).</div>
+      </div>
+
+      <div class="subq">
+        <div class="qtext">(c) Differentiate between IPv4 and IPv6, and BOOTP vs DHCP. <em>(5 Marks)</em></div>
+        <div class="ans-box">
+          <div class="box-lbl">Exam-Ready Answer</div>
+          <ul>
+            <li><strong>IPv4 vs IPv6:</strong> Address size <strong>32-bit</strong> (dotted decimal) vs <strong>128-bit</strong> (hexadecimal, colon-separated); Header <strong>20–60 bytes</strong> (variable) vs <strong>40 bytes</strong> (fixed); Checksum present vs removed; Broadcast supported vs replaced by Multicast/Anycast; Manual/DHCP vs SLAAC/DHCPv6. <strong>Transition methods:</strong> Dual Stack, Tunneling, Header Translation.</li>
+            <li><strong>BOOTP vs DHCP:</strong> BOOTP uses <em>static</em> manual IP-to-MAC mapping (fixed, no expiry). DHCP extends BOOTP with <strong>dynamic</strong> IP assignment from a pool with a <strong>lease timer</strong> via <strong>DORA</strong> (Discover → Offer → Request → Acknowledge).</li>
+          </ul>
+        </div>
+        <div class="hook-box"><div class="box-lbl">How to Remember</div>DHCP handshake = <strong>D-O-R-A</strong> (Client <em>Discovers</em>, Server <em>Offers</em>, Client <em>Requests</em>, Server <em>Acknowledges</em>).</div>
+      </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="qcard" id="q5">
+      <div class="qhead"><span class="qnum">Q5</span><span class="badge marks">15 Marks (10 + 5)</span><span class="badge mod">Module 4</span><span class="badge rep">Repeated 3/3</span><span class="badge high">HIGH</span></div>
+
+      <div class="subq">
+        <div class="qtext">(a) Compare TCP, UDP, and SCTP in tabular form and draw the TCP &amp; UDP header formats. <em>(10 Marks)</em></div>
+        <div class="ans-box">
+          <div class="box-lbl">Exam-Ready Answer</div>
+          <div class="table-wrap" style="margin-bottom:10px;">
+            <table>
+              <thead><tr><th>Feature</th><th>TCP</th><th>UDP</th><th>SCTP</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Connection</strong></td><td>Connection-oriented</td><td>Connectionless</td><td>Connection-oriented (4-way)</td></tr>
+                <tr><td><strong>Reliability</strong></td><td>Reliable (ACKs, retry)</td><td>Unreliable</td><td>Reliable</td></tr>
+                <tr><td><strong>Data Orientation</strong></td><td>Byte-stream</td><td>Datagram/message</td><td>Message-oriented</td></tr>
+                <tr><td><strong>Header Size</strong></td><td>20–60 bytes</td><td>8 bytes (fixed)</td><td>12 bytes common + chunks</td></tr>
+                <tr><td><strong>Special Feature</strong></td><td>Flow &amp; congestion control</td><td>Lowest overhead / fast</td><td>Multi-streaming &amp; Multi-homing</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="diagram">
+            <svg viewBox="0 0 680 185" width="680" height="185" xmlns="http://www.w3.org/2000/svg">
+              <text x="190" y="16" fill="#38bdf8" font-size="12" font-weight="700" text-anchor="middle">TCP Header (20–60 Bytes)</text>
+              <rect x="20" y="24" width="170" height="24" fill="#111827" stroke="#38bdf8"/><text x="105" y="40" fill="#fff" font-size="10.5" text-anchor="middle">Source Port (16 bits)</text>
+              <rect x="190" y="24" width="170" height="24" fill="#111827" stroke="#38bdf8"/><text x="275" y="40" fill="#fff" font-size="10.5" text-anchor="middle">Dest Port (16 bits)</text>
+              <rect x="20" y="48" width="340" height="24" fill="#111827" stroke="#38bdf8"/><text x="190" y="64" fill="#fff" font-size="10.5" text-anchor="middle">Sequence Number (32 bits)</text>
+              <rect x="20" y="72" width="340" height="24" fill="#111827" stroke="#38bdf8"/><text x="190" y="88" fill="#fff" font-size="10.5" text-anchor="middle">Acknowledgement Number (32 bits)</text>
+              <rect x="20" y="96" width="68" height="24" fill="#171e2b" stroke="#38bdf8"/><text x="54" y="112" fill="#e2e8f0" font-size="9" text-anchor="middle">HLEN (4)</text>
+              <rect x="88" y="96" width="46" height="24" fill="#171e2b" stroke="#38bdf8"/><text x="111" y="112" fill="#98a2b3" font-size="8.5" text-anchor="middle">Res (6)</text>
+              <rect x="134" y="96" width="88" height="24" fill="#1c1630" stroke="#a78bfa"/><text x="178" y="112" fill="#ddd6fe" font-size="8.5" text-anchor="middle">URG ACK PSH RST SYN FIN</text>
+              <rect x="222" y="96" width="138" height="24" fill="#111827" stroke="#38bdf8"/><text x="291" y="112" fill="#fff" font-size="10" text-anchor="middle">Window Size (16 bits)</text>
+              <rect x="20" y="120" width="170" height="24" fill="#111827" stroke="#38bdf8"/><text x="105" y="136" fill="#fff" font-size="10.5" text-anchor="middle">Checksum (16 bits)</text>
+              <rect x="190" y="120" width="170" height="24" fill="#111827" stroke="#38bdf8"/><text x="275" y="136" fill="#fff" font-size="10.5" text-anchor="middle">Urgent Pointer (16 bits)</text>
+              <rect x="20" y="144" width="340" height="24" fill="#0d111a" stroke="#64748b" stroke-dasharray="4 3"/><text x="190" y="160" fill="#98a2b3" font-size="10" text-anchor="middle">Options + Padding (0–40 bytes)</text>
+
+              <text x="530" y="16" fill="#34d399" font-size="12" font-weight="700" text-anchor="middle">UDP Header (Fixed 8 Bytes)</text>
+              <rect x="400" y="24" width="130" height="32" fill="#0d2219" stroke="#34d399"/><text x="465" y="44" fill="#fff" font-size="10.5" text-anchor="middle">Source Port (16)</text>
+              <rect x="530" y="24" width="130" height="32" fill="#0d2219" stroke="#34d399"/><text x="595" y="44" fill="#fff" font-size="10.5" text-anchor="middle">Dest Port (16)</text>
+              <rect x="400" y="56" width="130" height="32" fill="#0d2219" stroke="#34d399"/><text x="465" y="76" fill="#fff" font-size="10.5" text-anchor="middle">Length (16)</text>
+              <rect x="530" y="56" width="130" height="32" fill="#0d2219" stroke="#34d399"/><text x="595" y="76" fill="#fff" font-size="10.5" text-anchor="middle">Checksum (16)</text>
+              <text x="530" y="122" fill="#98a2b3" font-size="11" text-anchor="middle">Only 4 fields! Fast for DNS,</text>
+              <text x="530" y="138" fill="#98a2b3" font-size="11" text-anchor="middle">VoIP, video streaming, gaming.</text>
+            </svg>
+          </div>
+        </div>
+        <div class="hook-box"><div class="box-lbl">How to Remember</div>TCP = Registered Speed Post (tracking, signature, retries). UDP = Postcard (cheap, fast, no delivery proof). SCTP = Best of both + multiple lanes (multi-streaming) &amp; backup roads (multi-homing).</div>
+      </div>
+
+      <div class="subq">
+        <div class="qtext">(b) Explain Leaky Bucket and Token Bucket traffic-shaping algorithms with diagram. Plus: if <code>cwnd = 3000</code>, <code>rwnd = 5000</code>, and 2000 bytes are unacknowledged, how many more bytes can TCP send? <em>(5 Marks)</em></div>
+        <div class="ans-box">
+          <div class="box-lbl">Exam-Ready Answer</div>
+          <div class="diagram">
+            <svg viewBox="0 0 660 135" width="660" height="135" xmlns="http://www.w3.org/2000/svg">
+              <text x="160" y="18" fill="#fbbf24" font-size="12" font-weight="700" text-anchor="middle">Leaky Bucket (Constant Output)</text>
+              <text x="160" y="34" fill="#98a2b3" font-size="10" text-anchor="middle">Bursty packets in ↓</text>
+              <polygon points="105,44 215,44 195,94 125,94" fill="#1f1808" stroke="#fbbf24" stroke-width="2"/>
+              <text x="160" y="72" fill="#fbbf24" font-size="10.5" font-weight="700" text-anchor="middle">Queue / Buffer</text>
+              <line x1="160" y1="94" x2="160" y2="118" stroke="#34d399" stroke-width="2.5"/>
+              <text x="160" y="130" fill="#34d399" font-size="10" text-anchor="middle">Smooth fixed rate out</text>
+
+              <text x="490" y="18" fill="#38bdf8" font-size="12" font-weight="700" text-anchor="middle">Token Bucket (Allows Controlled Bursts)</text>
+              <text x="490" y="34" fill="#98a2b3" font-size="10" text-anchor="middle">Tokens added at rate r ↓</text>
+              <rect x="435" y="44" width="110" height="48" rx="6" fill="#091d2b" stroke="#38bdf8" stroke-width="2"/>
+              <circle cx="458" cy="70" r="8" fill="#fbbf24"/><circle cx="482" cy="70" r="8" fill="#fbbf24"/><circle cx="506" cy="70" r="8" fill="#fbbf24"/><circle cx="526" cy="70" r="8" fill="#fbbf24"/>
+              <text x="490" y="110" fill="#e2e8f0" font-size="10" text-anchor="middle">Packet grabs token → sent!</text>
+              <text x="490" y="126" fill="#38bdf8" font-size="10" text-anchor="middle">Idle host saves tokens for bursts</text>
+            </svg>
+          </div>
+          <ul>
+            <li><strong>Leaky Bucket:</strong> Smooths bursty traffic into a rigid, constant output rate. Excess packets overflow and are dropped.</li>
+            <li><strong>Token Bucket:</strong> Generates tokens at fixed rate; each byte/packet needs a token to leave. Unlike Leaky Bucket, it <strong>allows bursts</strong> using saved tokens.</li>
+          </ul>
+<pre class="calc">TCP Window Numerical (Dec 2023 Q5b):
+  Effective Window = min(cwnd, rwnd) = min(3000, 5000) = 3000 bytes
+  Bytes still allowed = Effective Window − Unacked = 3000 − 2000 = 1000 bytes</pre>
+        </div>
+        <div class="hook-box"><div class="box-lbl">How to Remember</div><strong>Leaky Bucket</strong> = strict water drip (never faster than 1 drop/sec). <strong>Token Bucket</strong> = arcade tokens (if you wait without playing, you stack coins and can play a burst later!).</div>
+      </div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="qcard" id="q6">
+      <div class="qhead"><span class="qnum">Q6</span><span class="badge marks">15 Marks (5 + 5 + 5)</span><span class="badge mod">Module 5</span><span class="badge rep">Repeated 3/3</span><span class="badge high">HIGH</span></div>
+
+      <div class="subq">
+        <div class="qtext">(a) Explain WWW and HTTP request methods &amp; status code classes. <em>(5 Marks)</em></div>
+        <div class="ans-box">
+          <div class="box-lbl">Exam-Ready Answer</div>
+          <p><strong>WWW (World Wide Web):</strong> Distributed client-server system of linked hypertext documents accessed via <strong>URL</strong>, rendered by browsers, and transferred over <strong>HTTP/HTTPS</strong> (Port 80 / 443).</p>
+          <ul>
+            <li><strong>HTTP Methods:</strong> <code>GET</code> (retrieve resource), <code>POST</code> (submit/create data), <code>PUT</code> (replace resource), <code>DELETE</code> (remove resource), <code>HEAD</code> (headers only).</li>
+            <li><strong>Status Codes:</strong> <code>1xx</code> Informational · <code>2xx</code> Success (<code>200 OK</code>) · <code>3xx</code> Redirection (<code>301</code>) · <code>4xx</code> Client Error (<code>404 Not Found</code>) · <code>5xx</code> Server Error (<code>500</code>).</li>
+          </ul>
+        </div>
+        <div class="hook-box"><div class="box-lbl">How to Remember</div>HTTP codes: <strong>1</strong>=Info, <strong>2</strong>=Cool (OK), <strong>3</strong>=Moved, <strong>4</strong>=<em>You</em> messed up (404), <strong>5</strong>=<em>Server</em> messed up (500).</div>
+      </div>
+
+      <div class="subq">
+        <div class="qtext">(b) Explain the protocols used for sending and receiving Email (SMTP, POP3, IMAP) and FTP's two connections. <em>(5 Marks)</em></div>
+        <div class="ans-box">
+          <div class="box-lbl">Exam-Ready Answer</div>
+          <ul>
+            <li><strong>SMTP (Port 25):</strong> Push protocol used to <em>send</em> emails from client → mail server and server → server.</li>
+            <li><strong>POP3 (Port 110):</strong> Pull protocol that downloads mail to the client and usually deletes it from the server (simple, single-device).</li>
+            <li><strong>IMAP (Port 143):</strong> Pull protocol that keeps emails synced on the server inside folders across multiple devices.</li>
+            <li><strong>FTP Two Connections:</strong> (1) <strong>Control Connection (Port 21)</strong> — stays open for the entire session (login, commands); (2) <strong>Data Connection (Port 20)</strong> — opens/closes per file transfer.</li>
+          </ul>
+        </div>
+        <div class="hook-box"><div class="box-lbl">How to Remember</div><strong>S</strong>MTP = <strong>S</strong>end. <strong>P</strong>OP3 = <strong>P</strong>ull &amp; drop (locally). <strong>I</strong>MAP = <strong>I</strong>n-sync everywhere. FTP: 21 = talk (commands), 20 = truck (file data).</div>
+      </div>
+
+      <div class="subq">
+        <div class="qtext">(c) Differentiate between Packet-Filter Firewall and Proxy Firewall. <em>(5 Marks)</em></div>
+        <div class="ans-box">
+          <div class="box-lbl">Exam-Ready Answer</div>
+          <div class="diagram">
+            <svg viewBox="0 0 640 96" width="640" height="96" xmlns="http://www.w3.org/2000/svg">
+              <text x="160" y="16" fill="#38bdf8" font-size="11.5" font-weight="700" text-anchor="middle">Packet-Filter Firewall (L3/L4)</text>
+              <rect x="20" y="34" width="76" height="36" rx="5" fill="#141820" stroke="#64748b"/><text x="58" y="56" fill="#fff" font-size="10.5" text-anchor="middle">Client</text>
+              <line x1="96" y1="52" x2="128" y2="52" stroke="#38bdf8" stroke-width="2"/>
+              <rect x="128" y="28" width="70" height="48" rx="5" fill="#091d2b" stroke="#38bdf8"/><text x="163" y="49" fill="#38bdf8" font-size="9.5" font-weight="700" text-anchor="middle">IP/Port</text><text x="163" y="63" fill="#38bdf8" font-size="9.5" font-weight="700" text-anchor="middle">Rules</text>
+              <line x1="198" y1="52" x2="230" y2="52" stroke="#38bdf8" stroke-width="2"/>
+              <rect x="230" y="34" width="76" height="36" rx="5" fill="#141820" stroke="#64748b"/><text x="268" y="56" fill="#fff" font-size="10.5" text-anchor="middle">Server</text>
+
+              <text x="480" y="16" fill="#34d399" font-size="11.5" font-weight="700" text-anchor="middle">Proxy Firewall (L7 App Layer)</text>
+              <rect x="340" y="34" width="76" height="36" rx="5" fill="#141820" stroke="#64748b"/><text x="378" y="56" fill="#fff" font-size="10.5" text-anchor="middle">Client</text>
+              <line x1="416" y1="52" x2="444" y2="52" stroke="#34d399" stroke-width="2"/>
+              <rect x="444" y="28" width="78" height="48" rx="5" fill="#0d2219" stroke="#34d399"/><text x="483" y="49" fill="#34d399" font-size="9.5" font-weight="700" text-anchor="middle">Proxy</text><text x="483" y="63" fill="#34d399" font-size="9" text-anchor="middle">Inspects msg</text>
+              <line x1="522" y1="52" x2="550" y2="52" stroke="#34d399" stroke-width="2"/>
+              <rect x="550" y="34" width="76" height="36" rx="5" fill="#141820" stroke="#64748b"/><text x="588" y="56" fill="#fff" font-size="10.5" text-anchor="middle">Server</text>
+            </svg>
+          </div>
+          <ul>
+            <li><strong>Packet-Filter Firewall:</strong> Operates at <strong>Network/Transport layer (L3–L4)</strong>. Inspects only headers (Source/Dest IP, Port, Protocol). Very fast &amp; cheap, but cannot read message contents.</li>
+            <li><strong>Proxy Firewall (Application Gateway):</strong> Operates at <strong>Application layer (L7)</strong>. Terminates the connection, inspects full payload, hides internal IPs, and blocks malicious requests. More secure, slightly slower.</li>
+          </ul>
+        </div>
+        <div class="hook-box"><div class="box-lbl">How to Remember</div>Packet-filter = guard checking <strong>ID card only</strong> (fast). Proxy = guard opening and <strong>reading the parcel inside</strong> (safer, slower).</div>
+      </div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="qcard" id="q7">
+      <div class="qhead"><span class="qnum">Q7</span><span class="badge marks">15 Marks (Any 3 × 5)</span><span class="badge mod">Mixed Modules</span><span class="badge rep">Repeated 3/3</span><span class="badge high">HIGH</span></div>
+      <div class="qtext">Write short notes on any three of the following:</div>
+
+      <div class="subq">
+        <div class="qtext">(i) Virtual LAN (VLAN) <span class="badge med">MEDIUM</span> <span class="badge rep">1/3</span></div>
+        <div class="ans-box">
+          <div class="box-lbl">Exam-Ready Answer</div>
+          <p>A <strong>VLAN</strong> logically groups devices on the same physical switch into separate broadcast domains (like separate LANs) using software configuration (IEEE <code>802.1Q</code> tag).</p>
+          <ul>
+            <li><strong>Benefits:</strong> Cuts broadcast traffic, improves security (e.g., HR vs Guest), lowers cost (no extra switches needed), and makes moving staff easy.</li>
+          </ul>
+        </div>
+        <div class="hook-box"><div class="box-lbl">How to Remember</div>One physical building, separate office rooms with keycard locks = VLAN.</div>
+      </div>
+
+      <div class="subq">
+        <div class="qtext">(ii) TELNET &amp; SNMP <span class="badge med">MEDIUM</span> <span class="badge rep">2/3</span></div>
+        <div class="ans-box">
+          <div class="box-lbl">Exam-Ready Answer</div>
+          <ul>
+            <li><strong>TELNET (Port 23):</strong> Client-server protocol for remote terminal login over TCP. Uses <strong>NVT (Network Virtual Terminal)</strong> to standardize character formats. <em>Major flaw:</em> sends passwords in plaintext (replaced by SSH, Port 22).</li>
+            <li><strong>SNMP (Simple Network Management Protocol, UDP 161/162):</strong> Monitors &amp; manages network devices (routers/switches). Components: <strong>Manager</strong>, <strong>Agent</strong>, and <strong>MIB</strong> (Management Information Base).</li>
+          </ul>
+        </div>
+        <div class="hook-box"><div class="box-lbl">How to Remember</div>TELNET = remote keyboard (unsafe plaintext). SNMP = doctor checking router heart-rate &amp; temperature logs (MIB).</div>
+      </div>
+
+      <div class="subq">
+        <div class="qtext">(iii) Basic Concepts of Cryptography (Symmetric vs Asymmetric) <span class="badge med">MEDIUM</span> <span class="badge rep">2/3</span></div>
+        <div class="ans-box">
+          <div class="box-lbl">Exam-Ready Answer</div>
+          <p><strong>Cryptography</strong> secures data via encryption (plaintext → ciphertext) and decryption (ciphertext → plaintext).</p>
+          <ul>
+            <li><strong>Symmetric Key (Secret-key):</strong> Uses <em>one shared key</em> for both encrypting and decrypting (e.g., AES, DES). Very fast; key sharing is risky.</li>
+            <li><strong>Asymmetric Key (Public-key):</strong> Uses a <em>key pair</em> — public key encrypts, private key decrypts (e.g., RSA). Solves key distribution; slower.</li>
+          </ul>
+        </div>
+        <div class="hook-box"><div class="box-lbl">How to Remember</div>Symmetric = house padlock (same key locks &amp; unlocks). Asymmetric = mailbox slot (anyone drops mail with Public Key; only you open it with Private Key).</div>
+      </div>
+
+      <div class="subq">
+        <div class="qtext">(iv) Bluetooth (Piconet &amp; Scatternet) <span class="badge low">LOW</span> <span class="badge rep">0/3</span></div>
+        <div class="ans-box">
+          <div class="box-lbl">Exam-Ready Answer</div>
+          <p><strong>Bluetooth (IEEE 802.15.1):</strong> Short-range (~10 m) wireless PAN technology operating in the <strong>2.4 GHz ISM band</strong> using FHSS to avoid interference.</p>
+          <ul>
+            <li><strong>Piconet:</strong> Up to <strong>8 active devices</strong> (1 Master + 7 Slaves) sharing one channel.</li>
+            <li><strong>Scatternet:</strong> Two or more interconnected piconets (a slave in one acts as master/slave in another).</li>
+          </ul>
+        </div>
+        <div class="hook-box"><div class="box-lbl">How to Remember</div><strong>Pico</strong>net = 1 Master + max 7 Slaves. Multiple linked piconets = <strong>Scatter</strong>net.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHEAT SHEET -->
+  <section id="cheat">
+    <h2 class="sec-title">Last-Hour Rapid Cheat Sheet <span class="tag">Memorize Before Entering</span></h2>
+    <div class="cheat-grid">
+      <div class="cheat-card">
+        <h3>IPv4 Address Classes (First Octet)</h3>
+        <ul>
+          <li><strong>Class A:</strong> <code>0 – 127</code> (Default <code>/8</code>)</li>
+          <li><strong>Class B:</strong> <code>128 – 191</code> (Default <code>/16</code>)</li>
+          <li><strong>Class C:</strong> <code>192 – 223</code> (Default <code>/24</code>)</li>
+          <li><strong>Class D:</strong> <code>224 – 239</code> (Multicast)</li>
+          <li><strong>Class E:</strong> <code>240 – 255</code> (Reserved)</li>
+        </ul>
+      </div>
+      <div class="cheat-card">
+        <h3>Must-Know Port Numbers</h3>
+        <ul>
+          <li><strong>FTP:</strong> 20 (Data), 21 (Control)</li>
+          <li><strong>SSH / TELNET:</strong> 22 / 23</li>
+          <li><strong>SMTP / DNS:</strong> 25 / 53</li>
+          <li><strong>DHCP:</strong> 67 (Server), 68 (Client)</li>
+          <li><strong>HTTP / HTTPS:</strong> 80 / 443</li>
+          <li><strong>POP3 / IMAP:</strong> 110 / 143</li>
+          <li><strong>SNMP:</strong> 161 / 162</li>
+        </ul>
+      </div>
+      <div class="cheat-card">
+        <h3>Key Numerical Formulas</h3>
+        <ul>
+          <li><strong>Mesh links:</strong> <code>n(n − 1) / 2</code></li>
+          <li><strong>Min Hamming Dist:</strong> Detect <em>s</em> → <code>s + 1</code>; Correct <em>t</em> → <code>2t + 1</code></li>
+          <li><strong>Pure / Slotted ALOHA:</strong> <code>G·e<sup>−2G</sup></code> / <code>G·e<sup>−G</sup></code></li>
+          <li><strong>CSMA/CD L<sub>min</sub>:</strong> <code>2 × T<sub>p</sub> × Bandwidth</code></li>
+          <li><strong>CIDR hosts:</strong> <code>2<sup>32 − prefix</sup></code> (usable = −2)</li>
+          <li><strong>TCP sendable:</strong> <code>min(cwnd, rwnd) − unacked</code></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    PCC-CS-602 Computer Networks · J.C. Bose University (YMCA) · Mapped strictly to uploaded syllabus + Dec 2023, May 2024 &amp; May 2025 PYQs.<br>
+    Exam Hall Strategy: Always draw diagrams, attempt every Part A question (even 2 lines!), and answer Q2, Q3, Q5, Q6 or Q7 for the cleanest 35–50+ mark path.
+  </footer>
+
+</div>
+</body>
+</html>
