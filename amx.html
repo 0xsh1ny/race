@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BCA-23-107 Mathematics – Model Paper</title>
+<style>
+:root{color-scheme:dark;--bg:#000;--card:#0b0b0d;--line:#222;--tx:#e8e8ea;--mu:#9a9aa3;--ac:#5eead4;--h:#ff6b6b;--m:#fbbf24;--l:#4ade80}
+*{box-sizing:border-box}
+body{background:#000;color:var(--tx);font:16px/1.6 system-ui,Segoe UI,Roboto,sans-serif;margin:0;padding:16px;max-width:860px;margin-inline:auto}
+h1{font-size:1.6rem;margin:.2em 0;color:var(--ac)}h2{color:var(--ac);border-bottom:1px solid var(--line);padding-bottom:6px;margin-top:2em}
+h3{margin:0 0 6px;font-size:1.05rem}
+.sub{color:var(--mu);margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}
+.tag{display:inline-block;font-size:.72rem;padding:2px 8px;border-radius:99px;border:1px solid;margin-right:4px;font-weight:600}
+.H{color:var(--h)}.M{color:var(--m)}.L{color:var(--l)}.F{color:var(--ac)}
+.ans{border-left:3px solid var(--ac);padding-left:10px;margin:8px 0}
+.rem{background:#0f1a17;border:1px dashed #1f5f55;border-radius:8px;padding:8px 10px;margin-top:8px;color:#b6f5e9;font-size:.94rem}
+.rem b,.ans b{color:#fff}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left}th{background:#111;color:var(--ac)}
+.w{overflow-x:auto}.c{text-align:center}
+svg{max-width:100%;height:auto;display:block;margin:8px auto}
+svg text{fill:#e8e8ea;font:13px system-ui}svg .n{fill:#000;stroke:#5eead4;stroke-width:1.5}svg .e{stroke:#5eead4;stroke-width:1.5;fill:none}
+code{background:#151518;padding:1px 5px;border-radius:4px}
+@media print{body{background:#fff;color:#000}}
+</style></head><body>
+<h1>Mathematics (BCA-23-107) – Model Paper</h1>
+<p class="sub">BCA 1st Sem · Time 3 h · Max 75 · Part A: 10 × 1.5 (all) · Part B: attempt any 4 of 6 (15 each). Built from the Unit I–IV syllabus + Dec 2023 (DS), Dec 2024 and Dec 2023 Reappear papers.</p>
+
+<div class="card"><b>Tag key:</b>
+<span class="tag F" style="border-color:#5eead4">Asked n/3 = papers it appeared in</span>
+<span class="tag H" style="border-color:#ff6b6b">HIGH = prepare first</span>
+<span class="tag M" style="border-color:#fbbf24">MEDIUM</span>
+<span class="tag L" style="border-color:#4ade80">LOW = skip if short on time</span>
+<p class="sub" style="margin:8px 0 0">Note: the Dec 2023 Reappear paper (BCA-17-103) was an older syllabus (calculus, determinants). Only its Sets/Relations questions overlap with your syllabus, so only those are counted.</p></div>
+
+<h2>1. Syllabus → PYQ Frequency &amp; Weightage Matrix</h2>
+<div class="w"><table>
+<tr><th>Unit</th><th>Topic</th><th class="c">Dec23 Reap.</th><th class="c">Dec23 DS</th><th class="c">Dec24</th><th class="c">Freq</th><th>Priority</th></tr>
+<tr><td>I</td><td>Set operations, Venn counting</td><td class="c">✓</td><td class="c">✓</td><td class="c">✓</td><td class="c">3/3</td><td class="H">HIGH</td></tr>
+<tr><td>I</td><td>Relations (reflexive, symmetric, transitive, equivalence, partial order)</td><td class="c">✓</td><td class="c">✓</td><td class="c">✓</td><td class="c">3/3</td><td class="H">HIGH</td></tr>
+<tr><td>I</td><td>Lattice, distributive lattice, Hasse diagram</td><td class="c">✓</td><td class="c">✓✓</td><td class="c">✓✓✓</td><td class="c">3/3</td><td class="H">HIGH</td></tr>
+<tr><td>I</td><td>Functions: inverse / composition</td><td class="c">–</td><td class="c">✓</td><td class="c">✓</td><td class="c">2/3</td><td class="M">MEDIUM</td></tr>
+<tr><td>I</td><td>Cartesian product</td><td class="c">–</td><td class="c">–</td><td class="c">✓</td><td class="c">1/3</td><td class="L">LOW</td></tr>
+<tr><td>II</td><td>Truth tables / logical equivalence</td><td class="c">–</td><td class="c">✓</td><td class="c">✓</td><td class="c">2/3</td><td class="H">HIGH</td></tr>
+<tr><td>II</td><td>Normal forms CNF/DNF/PCNF/PDNF</td><td class="c">–</td><td class="c">✓✓</td><td class="c">✓</td><td class="c">2/3</td><td class="H">HIGH</td></tr>
+<tr><td>II</td><td>Tautology / contradiction</td><td class="c">–</td><td class="c">✓</td><td class="c">✓</td><td class="c">2/3</td><td class="M">MEDIUM</td></tr>
+<tr><td>II</td><td>Predicate logic, quantifiers</td><td class="c">–</td><td class="c">✓</td><td class="c">–</td><td class="c">1/3</td><td class="M">MEDIUM</td></tr>
+<tr><td>II</td><td>Inference &amp; deduction</td><td class="c">–</td><td class="c">–</td><td class="c">✓</td><td class="c">1/3</td><td class="M">MEDIUM</td></tr>
+<tr><td>II</td><td>Mathematical induction</td><td class="c">–</td><td class="c">✓</td><td class="c">–</td><td class="c">1/3</td><td class="M">MEDIUM</td></tr>
+<tr><td>II</td><td>Boolean algebra (dual, reduce products)</td><td class="c">–</td><td class="c">–</td><td class="c">✓</td><td class="c">1/3</td><td class="L">LOW</td></tr>
+<tr><td>III</td><td>Recurrence: homogeneous solution, roots</td><td class="c">–</td><td class="c">✓✓✓</td><td class="c">✓✓✓</td><td class="c">2/3</td><td class="H">HIGH</td></tr>
+<tr><td>III</td><td>Generating functions</td><td class="c">–</td><td class="c">✓</td><td class="c">–</td><td class="c">1/3</td><td class="M">MEDIUM</td></tr>
+<tr><td>IV</td><td>Chomsky hierarchy / grammar</td><td class="c">–</td><td class="c">✓</td><td class="c">✓</td><td class="c">2/3</td><td class="H">HIGH</td></tr>
+<tr><td>IV</td><td>Turing machine</td><td class="c">–</td><td class="c">✓</td><td class="c">✓</td><td class="c">2/3</td><td class="H">HIGH</td></tr>
+<tr><td>IV</td><td>Mealy / Moore machines</td><td class="c">–</td><td class="c">✓</td><td class="c">✓✓</td><td class="c">2/3</td><td class="H">HIGH</td></tr>
+<tr><td>IV</td><td>NFA → DFA</td><td class="c">–</td><td class="c">–</td><td class="c">✓</td><td class="c">1/3</td><td class="M">MEDIUM</td></tr>
+<tr><td>IV</td><td>Regular expressions</td><td class="c">–</td><td class="c">✓</td><td class="c">–</td><td class="c">1/3</td><td class="M">MEDIUM</td></tr>
+</table></div>
+<p class="sub">Weightage pattern: Unit I ≈ 25–30%, Unit II ≈ 25%, Unit III ≈ 20%, Unit IV ≈ 25–30%. Every Part B pair is built from these units, so cover all four.</p>
+
+<h2>2. Part A – Short Answers (10 × 1.5 = 15)</h2>
+
+<div class="card"><h3>Q1(a) Define lattice; write properties of a distributive lattice. <span class="tag F">Asked 3/3</span><span class="tag H">HIGH</span></h3>
+<div class="ans">A <b>lattice</b> is a poset in which every pair a, b has a least upper bound (join a∨b) and a greatest lower bound (meet a∧b). Example: divisors of 12 under "divides".<br>
+<b>Distributive:</b> a∧(b∨c) = (a∧b)∨(a∧c) and a∨(b∧c) = (a∨b)∧(a∨c) for all a, b, c. Equivalently, it has no sublattice of the form N5 (pentagon) or M3 (diamond).</div>
+<div class="rem">🧠 Lattice = every pair has a Join and a Meet. Distributive = "no pentagon, no diamond".</div></div>
+
+<div class="card"><h3>Q1(b) Antisymmetric vs asymmetric relation. <span class="tag F">Asked 1/3</span><span class="tag M">MEDIUM</span></h3>
+<div class="ans"><b>Antisymmetric:</b> (aRb and bRa) ⇒ a = b; loops (a,a) are allowed. <b>Asymmetric:</b> aRb ⇒ not bRa; no loops at all.<br>Example: ≤ is antisymmetric but not asymmetric; &lt; is both.</div>
+<div class="rem">🧠 Asymmetric = antisymmetric + irreflexive.</div></div>
+
+<div class="card"><h3>Q1(c) If f(x)=2x+1, find f[f(x)]. <span class="tag F">Asked 1/3 (as 3x²−8x+1)</span><span class="tag M">MEDIUM</span></h3>
+<div class="ans">f[f(x)] = 2·f(x)+1 = 2(2x+1)+1 = <b>4x+3</b>. Method: put the whole f(x) wherever x appears.</div>
+<div class="rem">🧠 Composition = "function inside function"; substitute, then simplify.</div></div>
+
+<div class="card"><h3>Q1(d) Tautology vs contradiction; how to test. <span class="tag F">Asked 2/3</span><span class="tag M">MEDIUM</span></h3>
+<div class="ans"><b>Tautology:</b> always true (P∨¬P). <b>Contradiction:</b> always false (P∧¬P). <b>Contingency:</b> sometimes true, sometimes false.<br><b>Test:</b> build the truth table. Final column all T → tautology, all F → contradiction, mixed → contingency.</div>
+<div class="rem">🧠 T-T-T-T tautology · F-F-F-F contradiction · mix contingency.</div></div>
+
+<div class="card"><h3>Q1(e) CNF vs DNF. <span class="tag F">Asked 2/3 (with PCNF/PDNF)</span><span class="tag M">MEDIUM</span></h3>
+<div class="ans"><b>CNF:</b> AND of ORs, e.g. (P∨Q)∧(¬P∨R). <b>DNF:</b> OR of ANDs, e.g. (P∧Q)∨(¬P∧R).</div>
+<div class="rem">🧠 CNF = Conjunction of clauses (∧ outside). DNF = Disjunction of terms (∨ outside).</div></div>
+
+<div class="card"><h3>Q1(f) Define inference and deduction. <span class="tag F">Asked 1/3</span><span class="tag M">MEDIUM</span></h3>
+<div class="ans"><b>Inference:</b> drawing a conclusion Q from premises P1…Pn by valid rules (e.g. Modus Ponens: P, P→Q ⊢ Q). <b>Deduction:</b> the step-by-step proof using these rules and equivalences to reach the conclusion.<br>Example: "If it rains, the road is wet. It rains. ∴ The road is wet."</div>
+<div class="rem">🧠 Inference = the rule. Deduction = the chain of rules.</div></div>
+
+<div class="card"><h3>Q1(g) Find a₄ if aₙ = 2aₙ₋₁ + 3, a₀ = 6. <span class="tag F">Asked 1/3</span><span class="tag H">HIGH (numerical, easy marks)</span></h3>
+<div class="ans">a₁ = 2(6)+3 = 15 · a₂ = 2(15)+3 = 33 · a₃ = 2(33)+3 = 69 · a₄ = 2(69)+3 = <b>141</b>.</div>
+<div class="rem">🧠 Just plug the previous term in, one step at a time.</div></div>
+
+<div class="card"><h3>Q1(h) Explain generating functions. <span class="tag F">Asked 1/3</span><span class="tag M">MEDIUM</span></h3>
+<div class="ans">The generating function of a sequence a₀,a₁,a₂,… is G(x) = Σ aₙxⁿ. Example: 1,1,1,… has G(x) = 1/(1−x). Used to solve recurrences: multiply the relation by xⁿ, sum over n, solve for G(x), then expand in partial fractions to read off aₙ.</div>
+<div class="rem">🧠 A power series that "stores" the whole sequence as coefficients.</div></div>
+
+<div class="card"><h3>Q1(i) Explain regular expressions. <span class="tag F">Asked 1/3</span><span class="tag M">MEDIUM</span></h3>
+<div class="ans">An algebraic notation for regular languages using union (+), concatenation and Kleene star (*). Example: (a+b)*ab = all strings over {a,b} ending in "ab". By Kleene's theorem, regular expressions and finite automata are equivalent.</div>
+<div class="rem">🧠 + = OR, * = zero or more, writing side by side = followed by.</div></div>
+
+<div class="card"><h3>Q1(j) Basic structure of a Turing machine. <span class="tag F">Asked 2/3</span><span class="tag H">HIGH</span></h3>
+<div class="ans">A TM has an infinite tape, a read/write head and a finite control. Formally a 7-tuple (Q, Σ, Γ, δ, q₀, B, F): states, input alphabet, tape alphabet, transition δ: Q×Γ → Q×Γ×{L,R}, start state, blank symbol, final states.</div>
+<div class="rem">🧠 Remember "Q Σ Γ δ q₀ B F".</div></div>
+
+<h2>3. Part B – Long Answers (attempt any 4 × 15)</h2>
+
+<h3 style="margin-top:1em;color:#fff">Q2 – Sets &amp; Relations <span class="tag F">3/3</span><span class="tag H">HIGH</span></h3>
+<div class="card"><h3>(a) Of 500 car owners, 400 own car A, 200 own car B, 50 own both. Justify the data. (7)</h3>
+<div class="ans"><b>Formula:</b> n(A∪B) = n(A)+n(B)−n(A∩B) = 400+200−50 = <b>550</b>.<br>But the total number of owners is only 500, and n(A∪B) cannot exceed 500. Since 550 &gt; 500, the data is <b>inconsistent (incorrect)</b>.</div>
+<div class="rem">🧠 Union can never exceed the total. If it does, the data is wrong. (Same method as the "65 people / cricket / tennis" question: tennis = 65−40+10 = 35 if everyone plays at least one.)</div></div>
+
+<div class="card"><h3>(b) R = {(4,5),(5,4),(7,6),(6,7),(5,5),(6,6)} on A={4,5,6,7}: check the properties. (8)</h3>
+<div class="ans">
+<b>Reflexive? No.</b> (4,4) and (7,7) are missing.<br>
+<b>Symmetric? Yes.</b> (4,5)↔(5,4), (7,6)↔(6,7), and (5,5), (6,6) are self-paired.<br>
+<b>Transitive? No.</b> (4,5),(5,4) ∈ R but (4,4) ∉ R.<br>
+<b>Antisymmetric? No.</b> (4,5) and (5,4) are both in R with 4≠5.</div>
+<div class="rem">🧠 Checklist: Reflexive → all (a,a)? · Symmetric → every pair flips? · Transitive → chain a→b→c gives a→c? · Antisymmetric → no two-way pair between different elements.</div></div>
+
+<h3 style="margin-top:1em;color:#fff">Q3 – Propositional &amp; Predicate Logic <span class="tag F">2/3</span><span class="tag H">HIGH</span></h3>
+<div class="card"><h3>(a) Prove P→Q ≡ ¬P ∨ Q using a truth table. (7)</h3>
+<div class="w"><table><tr><th>P</th><th>Q</th><th>¬P</th><th>P→Q</th><th>¬P∨Q</th></tr>
+<tr><td>T</td><td>T</td><td>F</td><td>T</td><td>T</td></tr><tr><td>T</td><td>F</td><td>F</td><td>F</td><td>F</td></tr>
+<tr><td>F</td><td>T</td><td>T</td><td>T</td><td>T</td></tr><tr><td>F</td><td>F</td><td>T</td><td>T</td><td>T</td></tr></table></div>
+<div class="ans">The columns P→Q and ¬P∨Q are identical in every row, hence P→Q ≡ ¬P∨Q. ∎</div>
+<div class="rem">🧠 "P→Q is false ONLY when P is true and Q is false." Both columns have exactly one F, in row 2.</div></div>
+
+<div class="card"><h3>(b) What is predicate logic? Difference between universal and existential quantifier, with examples. (8)</h3>
+<div class="ans"><b>Predicate logic</b> extends propositional logic with predicates P(x) (statements containing variables) and quantifiers, so we can talk about "all" or "some" objects.</div>
+<div class="w"><table><tr><th></th><th>Universal ∀</th><th>Existential ∃</th></tr>
+<tr><td>Meaning</td><td>"for all x"</td><td>"there exists some x"</td></tr>
+<tr><td>True when</td><td>P(x) holds for every x</td><td>P(x) holds for at least one x</td></tr>
+<tr><td>Example</td><td>∀x (x² ≥ 0): true</td><td>∃x (x² = 4): true (x = 2)</td></tr>
+<tr><td>False example</td><td>∀x (x &gt; 2): false</td><td>∃x (x² = −1) over reals: false</td></tr></table></div>
+<div class="ans"><b>Negation rules:</b> ¬∀x P(x) ≡ ∃x ¬P(x) and ¬∃x P(x) ≡ ∀x ¬P(x).</div>
+<div class="rem">🧠 ∀ looks like an upside-down "A" for All; ∃ is a backwards "E" for Exists. To negate, flip the quantifier and negate the predicate.</div></div>
+
+<h3 style="margin-top:1em;color:#fff">Q4 – Recurrence Relations <span class="tag F">2/3 (3 questions per paper!)</span><span class="tag H">HIGH</span></h3>
+<div class="card"><h3>(a) Find the homogeneous solution of 4Fₙ − 20Fₙ₋₁ + 17Fₙ₋₂ − 4Fₙ₋₃ = 0. (7)</h3>
+<div class="ans">
+<b>Step 1 – Characteristic equation:</b> 4r³ − 20r² + 17r − 4 = 0.<br>
+<b>Step 2 – Find a root by trial:</b> r = 4 gives 256 − 320 + 68 − 4 = 0 ✓.<br>
+<b>Step 3 – Factor:</b> (r−4)(4r²−4r+1) = (r−4)(2r−1)² = 0.<br>
+<b>Roots:</b> r = 4 and r = ½ (repeated twice).<br>
+<b>Solution:</b> Fₙ = A·4ⁿ + (B + Cn)(½)ⁿ.</div>
+<div class="rem">🧠 Recipe: Characteristic eq → roots → write the form. A repeated root r (twice) gives (B + Cn)rⁿ.</div></div>
+
+<div class="card"><h3>(b) What is a linear recurrence relation? Which cases arise while finding roots? (8)</h3>
+<div class="ans">A <b>linear homogeneous recurrence with constant coefficients</b> has the form c₀aₙ + c₁aₙ₋₁ + … + c_k aₙ₋ₖ = 0. Substituting aₙ = rⁿ gives the characteristic equation.</div>
+<div class="w"><table><tr><th>Roots</th><th>Form of solution</th></tr>
+<tr><td>Distinct real r₁, r₂, …</td><td>aₙ = A·r₁ⁿ + B·r₂ⁿ + …</td></tr>
+<tr><td>Repeated root r (multiplicity m)</td><td>aₙ = (A₀ + A₁n + … + A_{m−1}n^{m−1})rⁿ</td></tr>
+<tr><td>Complex α ± iβ</td><td>aₙ = ρⁿ(A cos nθ + B sin nθ), ρ = √(α²+β²)</td></tr></table></div>
+<div class="ans">Total solution = homogeneous solution + particular solution (when the right-hand side is non-zero); constants are found from the initial conditions.</div>
+<div class="rem">🧠 Three cases: Distinct, Repeated, Complex. Total = Homogeneous + Particular.</div></div>
+
+<h3 style="margin-top:1em;color:#fff">Q5 – Turing Machine &amp; Finite Automata <span class="tag F">2/3</span><span class="tag H">HIGH</span></h3>
+<div class="card"><h3>(a) What is a Turing machine? Explain with an example and real-life implications. (7)</h3>
+<div class="ans">A Turing machine is a mathematical model of computation: a finite control reads and writes symbols on an infinite tape, moving left or right (7-tuple as in Q1(j)).</div>
+<svg viewBox="0 0 300 90" width="320" role="img" aria-label="Turing machine tape"><g><rect class="n" x="30" y="40" width="40" height="30"/><rect class="n" x="70" y="40" width="40" height="30"/><rect class="n" x="110" y="40" width="40" height="30"/><rect class="n" x="150" y="40" width="40" height="30"/><rect class="n" x="190" y="40" width="40" height="30"/></g>
+<text x="46" y="61">1</text><text x="86" y="61">1</text><text x="126" y="61">1</text><text x="168" y="61">B</text><text x="208" y="61">B</text>
+<path class="e" d="M50 5v25M43 24l7 8 7-8"/><text x="64" y="16">head (state q₀)</text><text x="238" y="61">…</text></svg>
+<div class="ans"><b>Example – add 1 to a unary number (111 → 1111):</b><br>
+δ(q₀,1) = (q₀,1,R) · move right over the 1s<br>
+δ(q₀,B) = (q_h,1,R) · write a 1 on the first blank and halt.<br>
+<b>Real-life implications:</b> it is the theoretical model of every modern computer (Church–Turing thesis); it proves some problems are undecidable (halting problem); it underpins complexity theory (P vs NP) and the limits of compilers and software verification.</div>
+<div class="rem">🧠 "Tape + Head + Rules". If a TM can't do it, no computer can.</div></div>
+
+<div class="card"><h3>(b) Difference between Mealy and Moore machines; explain finite automata. (8)</h3>
+<div class="w"><table><tr><th></th><th>Mealy</th><th>Moore</th></tr>
+<tr><td>Output depends on</td><td>Current state + input</td><td>Current state only</td></tr>
+<tr><td>Output attached to</td><td>Transitions</td><td>States</td></tr>
+<tr><td>Output function</td><td>λ: Q×Σ → Δ</td><td>λ: Q → Δ</td></tr>
+<tr><td>Output length for n inputs</td><td>n</td><td>n+1</td></tr>
+<tr><td>States needed</td><td>Usually fewer</td><td>Usually more</td></tr></table></div>
+<div class="ans"><b>Finite automaton:</b> a 5-tuple (Q, Σ, δ, q₀, F) that accepts or rejects strings. <b>DFA:</b> exactly one move per state and symbol. <b>NFA:</b> several (or zero) moves allowed. Both accept exactly the regular languages.<br>
+<b>Mealy → Moore:</b> split each state by the different outputs on the transitions entering it, making states of the form (q, output).</div>
+<div class="rem">🧠 Moore = output sits On the state ("M-O"). Mealy = output on the edge. Moore always has one extra output at the start.</div></div>
+
+<h3 style="margin-top:1em;color:#fff">Q6 – Lattices/Hasse &amp; Normal Forms <span class="tag F">3/3 and 2/3</span><span class="tag H">HIGH</span></h3>
+<div class="card"><h3>(a) Draw Hasse diagrams of D₂₄ and D₃₀ under divisibility. (8)</h3>
+<div class="ans"><b>D₂₄</b> = {1,2,3,4,6,8,12,24}, <b>D₃₀</b> = {1,2,3,5,6,10,15,30}. Draw a line only for "covering" pairs (a divides b with no element between). Smaller elements sit lower, no arrows, no self-loops, no transitive lines.</div>
+<svg viewBox="0 0 470 220" width="560" role="img" aria-label="Hasse diagrams of D24 and D30">
+<g class="e"><path d="M110 200L70 155M110 200L150 155M70 155L60 110M70 155L140 110M150 155L140 110M60 110L60 65M60 110L140 65M140 110L140 65M60 65L100 20M140 65L100 20"/>
+<path d="M360 200L300 130M360 200L360 130M360 200L420 130M300 130L300 70M300 130L360 70M360 130L300 70M360 130L420 70M420 130L360 70M420 130L420 70M300 70L360 20M360 70L360 20M420 70L360 20"/></g>
+<g class="n"><circle cx="110" cy="200" r="13"/><circle cx="70" cy="155" r="13"/><circle cx="150" cy="155" r="13"/><circle cx="60" cy="110" r="13"/><circle cx="140" cy="110" r="13"/><circle cx="60" cy="65" r="13"/><circle cx="140" cy="65" r="13"/><circle cx="100" cy="20" r="13"/>
+<circle cx="360" cy="200" r="13"/><circle cx="300" cy="130" r="13"/><circle cx="360" cy="130" r="13"/><circle cx="420" cy="130" r="13"/><circle cx="300" cy="70" r="13"/><circle cx="360" cy="70" r="13"/><circle cx="420" cy="70" r="13"/><circle cx="360" cy="20" r="13"/></g>
+<text x="105" y="205">1</text><text x="65" y="160">2</text><text x="145" y="160">3</text><text x="55" y="115">4</text><text x="135" y="115">6</text><text x="55" y="70">8</text><text x="132" y="70">12</text><text x="93" y="25">24</text>
+<text x="355" y="205">1</text><text x="295" y="135">2</text><text x="355" y="135">3</text><text x="415" y="135">5</text><text x="295" y="75">6</text><text x="350" y="75">10</text><text x="410" y="75">15</text><text x="352" y="25">30</text>
+<text x="60" y="215" style="fill:#5eead4">D₂₄</text><text x="320" y="215" style="fill:#5eead4">D₃₀ (cube = B₃)</text></svg>
+<div class="rem">🧠 Level = number of prime factors (with repeats): 1 at the bottom, then primes, then products. D₃₀ has 3 distinct primes → a cube, a Boolean algebra. D₂₄ = 2³·3 → a 4-level shape with 8 divisors.</div></div>
+
+<div class="card"><h3>(b) Explain PCNF and PDNF with an example. (7)</h3>
+<div class="ans"><b>PDNF</b> (principal DNF): OR of <b>minterms</b>, where each minterm is an AND containing every variable (or its negation). Taken from the <b>T</b> rows. <b>PCNF</b> (principal CNF): AND of <b>maxterms</b>, each an OR containing every variable. Taken from the <b>F</b> rows (negate the variables of that row).<br>
+<b>Example: P→Q.</b> True rows: (T,T), (F,T), (F,F). False row: (T,F).<br>
+<b>PDNF</b> = (P∧Q) ∨ (¬P∧Q) ∨ (¬P∧¬Q)<br>
+<b>PCNF</b> = (¬P ∨ Q)</div>
+<div class="rem">🧠 PDNF → read True rows with AND-terms. PCNF → read False rows, flip the variables, join with OR. "D = Do True, C = Complement False".</div></div>
+
+<h3 style="margin-top:1em;color:#fff">Q7 – NFA→DFA &amp; Grammars <span class="tag F">2/3</span><span class="tag H">HIGH</span></h3>
+<div class="card"><h3>(a) Convert the NFA (q₁ loops on a,b; q₁–a→q₂; q₂–b→q_f; q_f final) to a DFA. (8)</h3>
+<div class="ans">This NFA accepts strings ending in <b>ab</b>. Use the subset construction, starting from {q₁}:</div>
+<div class="w"><table><tr><th>DFA state</th><th>on a</th><th>on b</th></tr>
+<tr><td>→ {q₁}</td><td>{q₁,q₂}</td><td>{q₁}</td></tr>
+<tr><td>{q₁,q₂}</td><td>{q₁,q₂}</td><td>{q₁,q_f}</td></tr>
+<tr><td>* {q₁,q_f}</td><td>{q₁,q₂}</td><td>{q₁}</td></tr></table></div>
+<div class="ans">Final states = any subset containing q_f, i.e. {q₁,q_f}. Only 3 reachable states are needed (≤ 2ⁿ).</div>
+<div class="rem">🧠 Subset construction: start with {start}; for each symbol take the union of NFA moves; repeat until no new subsets appear; mark any subset containing a final state as final.</div></div>
+
+<div class="card"><h3>(b) Explain grammar and the Chomsky hierarchy of grammars. (8)</h3>
+<div class="ans">A <b>grammar</b> is G = (V, T, P, S): variables, terminals, production rules, start symbol. It generates a language.</div>
+<svg viewBox="0 0 320 200" width="340" role="img" aria-label="Chomsky hierarchy nested ovals">
+<ellipse class="e" cx="160" cy="100" rx="150" ry="92"/><ellipse class="e" cx="160" cy="110" rx="115" ry="68"/><ellipse class="e" cx="160" cy="120" rx="78" ry="44"/><ellipse class="e" cx="160" cy="130" rx="42" ry="20"/>
+<text x="95" y="20">Type 0 · Unrestricted</text><text x="92" y="58">Type 1 · Context-sensitive</text><text x="100" y="95">Type 2 · Context-free</text><text x="125" y="134">Type 3</text></svg>
+<div class="w"><table><tr><th>Type</th><th>Grammar</th><th>Rule form</th><th>Machine</th><th>Example</th></tr>
+<tr><td>0</td><td>Unrestricted</td><td>α → β</td><td>Turing machine</td><td>any computable language</td></tr>
+<tr><td>1</td><td>Context-sensitive</td><td>|α| ≤ |β|</td><td>Linear-bounded</td><td>aⁿbⁿcⁿ</td></tr>
+<tr><td>2</td><td>Context-free</td><td>A → γ</td><td>Pushdown automaton</td><td>S → aSb | ab (aⁿbⁿ)</td></tr>
+<tr><td>3</td><td>Regular</td><td>A → aB | a</td><td>Finite automaton</td><td>S → aS | b (a*b)</td></tr></table></div>
+<div class="rem">🧠 Each type is a subset of the one below: Type 3 ⊂ 2 ⊂ 1 ⊂ 0. Machines in order: <b>T</b>uring, <b>L</b>inear-bounded, <b>P</b>ushdown, <b>F</b>inite ("The Lazy Pro Fails").</div></div>
+
+<h2>4. Bonus – Likely Extra Questions</h2>
+<div class="card"><h3>Mathematical induction: show n³ + 2n is divisible by 3 for all n ≥ 1. <span class="tag F">Asked 1/3</span><span class="tag M">MEDIUM</span></h3>
+<div class="ans"><b>Heads-up:</b> the Dec 2023 paper printed "n³+3n", but n = 1 gives 4, which is not divisible by 3. It is a typo; the standard version is n³ + 2n. If you get "n³+3n" in the exam, mention it and solve n³+2n.<br>
+<b>Base:</b> n = 1: 1+2 = 3 ✓.<br>
+<b>Assume:</b> k³ + 2k = 3m.<br>
+<b>Step:</b> (k+1)³ + 2(k+1) = k³ + 3k² + 3k + 1 + 2k + 2 = (k³ + 2k) + 3(k² + k + 1) = 3m + 3(k²+k+1), divisible by 3. ∎</div>
+<div class="rem">🧠 Induction = Base case · Assume for k · Prove for k+1 using the assumption.</div></div>
+
+<div class="card"><h3>Inverse of f(x) = (4x−3)/5. <span class="tag F">Asked 1/3</span><span class="tag M">MEDIUM</span></h3>
+<div class="ans">Let y = (4x−3)/5 ⇒ 5y = 4x − 3 ⇒ x = (5y+3)/4. Hence <b>f⁻¹(x) = (5x+3)/4</b>. (f is one-one and onto, so the inverse exists.)</div>
+<div class="rem">🧠 Write y = f(x), solve for x, then rename y as x.</div></div>
+
+<div class="card"><h3>Study order (if time is short)</h3>
+<div class="ans">1️⃣ Recurrence (Q4) · Hasse &amp; lattices (Q6a) · Relations (Q2b) · Chomsky/TM/Mealy-Moore<br>2️⃣ Truth tables · PCNF/PDNF · Venn counting<br>3️⃣ Predicate logic · NFA→DFA · induction · generating functions<br>4️⃣ Boolean duals · Cartesian product (LOW)</div></div>
+<p class="sub">Good luck! Attempt 4 Part B questions, and pick the ones from HIGH rows first.</p>
+</body></html>
