@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BSC-103E Mathematics-I — 8-Hour Survival Guide (J.C. Bose University YMCA)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Utilitarian · Technical Exam Survival Guide · Answer-first compact hero · Syllabus matrix → 8-hr plan → Linear Algebra (M3-M5) → Calculus (M1-M2) → Part-A bank → Formula sheet → Sources · Inter + JetBrains Mono · AMOLED Black (#000000) high-contrast palette · 0px image radius · Single emphasis numeral (60+/75) · 8-hr yield SVG chart + Geometric Calculus SVG diagram */
+
+:root {
+  --paper: #000000;
+  --ink: #FFFFFF;
+  --ink2: #D8DEE9;
+  --mute: #9BA6B5;
+  --hair: #242933;
+  --accent: #38BDF8;
+  --accent-text: #7DD3FC;
+  --accent-2: #34D399;
+  --accent-2-text: #6EE7B7;
+  --warn: #FBBF24;
+  --high: #F87171;
+  --pad-x: clamp(20px, 8vw, 96px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  padding: 52px var(--pad-x) 84px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+main {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+/* Typography */
+h1 {
+  font-size: clamp(32px, 4.4vw, 52px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  margin: 0 0 18px;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.deck {
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--ink2);
+  max-width: 68ch;
+  margin: 0 0 36px;
+}
+
+h2 {
+  font-size: clamp(23px, 2.6vw, 31px);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin: 0 0 16px;
+  text-wrap: pretty;
+}
+
+h3 {
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.32;
+  color: var(--ink);
+  margin: 28px 0 10px;
+}
+
+p {
+  margin: 0 0 14px;
+  color: var(--ink2);
+  max-width: 68ch;
+}
+
+strong { color: var(--ink); font-weight: 600; }
+
+a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.sec {
+  margin-top: 64px;
+  padding-top: 28px;
+  border-top: 1px solid var(--hair);
+}
+
+/* Hero split (answer-first + single emphasis numeral) */
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(240px, 1fr);
+  gap: 32px;
+  align-items: end;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--hair);
+}
+
+.hero-stat {
+  border-left: 2px solid var(--accent);
+  padding-left: 20px;
+}
+
+.hero-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: clamp(44px, 5vw, 64px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--accent-text);
+  margin: 0 0 8px;
+}
+
+.hero-stat-desc {
+  font-size: 14px;
+  line-height: 1.48;
+  color: var(--ink2);
+  margin: 0;
+}
+
+/* Open multi-column strip for 8-hour clock */
+.clock-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 28px;
+  margin-top: 24px;
+}
+
+.clock-item {
+  border-top: 1px solid var(--hair);
+  padding-top: 14px;
+}
+
+.clock-time {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-text);
+  margin-bottom: 6px;
+}
+
+.clock-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.clock-desc {
+  font-size: 14px;
+  color: var(--ink2);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Priority tags (inline semantic text, AAA contrast on #000000) */
+.tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.tag-high { color: var(--high); }
+.tag-med { color: var(--warn); }
+.tag-low { color: var(--mute); }
+.tag-go { color: var(--accent-2-text); }
+
+/* Open tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 20px 0 12px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+  line-height: 1.48;
+}
+
+th {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: left;
+  color: var(--mute);
+  padding: 10px 12px 10px 0;
+  border-bottom: 2px solid var(--hair);
+  vertical-align: bottom;
+}
+
+td {
+  padding: 12px 12px 12px 0;
+  border-bottom: 1px solid var(--hair);
+  color: var(--ink2);
+  vertical-align: top;
+}
+
+td.num, th.num {
+  font-family: 'JetBrains Mono', monospace;
+  white-space: nowrap;
+  text-align: right;
+  padding-right: 0;
+  padding-left: 12px;
+}
+
+/* Worked PYQ Problem Blocks (open canvas, hairline left track only) */
+.pyq-block {
+  margin: 28px 0 36px;
+  padding-left: 20px;
+  border-left: 2px solid var(--hair);
+}
+
+.pyq-block.high-track {
+  border-left-color: var(--accent);
+}
+
+.pyq-q {
+  font-size: 16.5px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 12px;
+  max-width: 72ch;
+}
+
+.pyq-meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px;
+  color: var(--accent-2-text);
+  margin-bottom: 8px;
+}
+
+.step-list {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+  counter-reset: step;
+}
+
+.step-list li {
+  position: relative;
+  padding-left: 34px;
+  margin-bottom: 11px;
+  color: var(--ink2);
+  max-width: 72ch;
+}
+
+.step-list li::before {
+  counter-increment: step;
+  content: counter(step) ".";
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--accent-text);
+}
+
+/* Math formatting (semantic HTML, zero raw LaTeX) */
+.math {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.eq-line {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ink);
+  margin: 10px 0;
+  padding: 8px 0 8px 14px;
+  border-left: 2px solid var(--accent-2);
+  overflow-x: auto;
+}
+
+.ans-line {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent-2-text);
+  margin-top: 10px;
+}
+
+.mat {
+  display: inline-grid;
+  vertical-align: middle;
+  border-left: 1.5px solid var(--ink);
+  border-right: 1.5px solid var(--ink);
+  padding: 2px 7px;
+  margin: 0 4px;
+  gap: 2px 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13.5px;
+  line-height: 1.35;
+  text-align: right;
+  color: var(--ink);
+}
+.mat-2 { grid-template-columns: repeat(2, auto); }
+.mat-3 { grid-template-columns: repeat(3, auto); }
+.mat-4 { grid-template-columns: repeat(4, auto); }
+
+/* Figures & SVGs */
+figure {
+  margin: 28px 0 12px;
+  padding: 0;
+}
+
+.fig-title {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+  margin: 0 0 14px;
+  max-width: 68ch;
+}
+
+figcaption {
+  font-size: 13px;
+  color: var(--mute);
+  margin-top: 10px;
+  line-height: 1.45;
+}
+
+svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+svg .bar-group { transition: opacity 0.15s ease; }
+svg:hover .bar-group { opacity: 0.55; }
+svg .bar-group:hover { opacity: 1; }
+
+/* Full-bleed exam-hall checklist band (single band) */
+.band {
+  margin-top: 64px;
+  margin-inline: calc(-1 * var(--pad-x));
+  padding: 40px var(--pad-x);
+  background: #0A0D12;
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+}
+
+.band-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 40px;
+  margin-top: 18px;
+}
+
+.sources-list {
+  padding-left: 20px;
+  margin: 14px 0 0;
+  color: var(--ink2);
+  font-size: 14px;
+}
+
+.sources-list li {
+  margin-bottom: 8px;
+}
+
+@media screen and (max-width: 760px) {
+  .hero-grid, .clock-grid, .two-col {
+    grid-template-columns: 1fr;
+  }
+  .hero-stat {
+    border-left: none;
+    border-top: 2px solid var(--accent);
+    padding-left: 0;
+    padding-top: 14px;
+  }
+}
+
+@media print {
+  @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
+  :root { --pad-x: 4mm; }
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+  *:not(.img-wrap) { overflow: visible !important; }
+  * { white-space: normal !important; }
+  section, .sec, .sec-s { margin-top: 32px !important; }
+  table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 12px; }
+  thead { display: table-header-group; }
+  tfoot { display: table-row-group; }
+  th, td { overflow-wrap: break-word; padding: 6px 8px !important; }
+  img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
+  pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
+  tr, li, dt, dd, img, svg, figure, blockquote, pre, article, section > div > div, section > div:has(> h2:last-child, > h3:last-child) { break-inside: avoid; }
+  h1, h2, h3, h4, h5, h6, dt, :first-child:has(+ h2, + h3, + h4) { break-after: avoid; break-inside: avoid; }
+  p { orphans: 3; widows: 3; }
+  main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
+}
+</style>
+</head>
+<body>
+<main>
+
+  <header class="hero-grid">
+    <div>
+      <h1>BSC-103E is Mathematics-I (Calculus &amp; Linear Algebra) — clear it in 8 hours by locking down 4 mechanical templates</h1>
+      <p class="deck">
+        Official J.C. Bose University (YMCA) 1st-semester B.Tech paper (also cross-listed as <strong>BSCH-103E</strong> / <strong>MTU-149-V</strong>). The 75-mark, 3-hour paper has 10 compulsory short questions in Part-A (15 marks) and 6 long questions in Part-B where you attempt <strong>any 4</strong> (60 marks). You can skip Evolutes completely and still target 60+ marks.
+      </p>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-num">60+/75</div>
+      <p class="hero-stat-desc">
+        Linear Algebra (Modules 3, 4, 5) supplies 3.5 of the 6 Part-B questions and 6 of the 10 Part-A questions. Add one easy Calculus question (Beta/Gamma or Mean Value Theorem) to complete all 4 required Part-B answers.
+      </p>
+    </div>
+  </header>
+
+  <section class="sec">
+    <h2>Your 8-hour sprint clock prioritizes mechanical marks over heavy integration</h2>
+    <p>
+      Start with Linear Algebra while your focus is sharpest. Row-reduction, Cramer's Rule, Rank-Nullity, and Eigenvalue diagonalization follow fixed step-by-step recipes that award heavy method marks even if you slip on arithmetic. Protect a 90-minute sleep block before leaving—it cuts determinant sign errors in half.
+    </p>
+
+    <div class="clock-grid">
+      <div class="clock-item">
+        <div class="clock-time">12:30 AM – 2:00 AM (1.5 hr)</div>
+        <div class="clock-title">Module 3: Matrices &amp; Systems</div>
+        <p class="clock-desc">Master the β, μ consistency row-reduction, Cramer's Rule, and 4×4 echelon rank. Guaranteed 15–18 marks.</p>
+      </div>
+      <div class="clock-item">
+        <div class="clock-time">2:00 AM – 3:30 AM (1.5 hr)</div>
+        <div class="clock-title">Module 4: Vector Spaces &amp; Maps</div>
+        <p class="clock-desc">Master Linearity test, Kernel/Rank-Nullity, subspace basis, and matrix of T in bases B, B′. Guaranteed 15–18 marks.</p>
+      </div>
+      <div class="clock-item">
+        <div class="clock-time">3:30 AM – 5:00 AM (1.5 hr)</div>
+        <div class="clock-title">Module 5: Eigenvalues &amp; Gram-Schmidt</div>
+        <p class="clock-desc">Master orthogonal diagonalization of 3×3 symmetric matrices, Gram-Schmidt, and inner product axioms. Guaranteed 15–18 marks.</p>
+      </div>
+      <div class="clock-item">
+        <div class="clock-time">5:00 AM – 6:15 AM (1.25 hr)</div>
+        <div class="clock-title">Module 1 &amp; 2: High-Yield Calculus</div>
+        <p class="clock-desc">Memorize Beta-Gamma identities, Sphere volume cap, Lagrange MVT proof, and Maclaurin sin x inequality. Skip Evolutes.</p>
+      </div>
+      <div class="clock-item">
+        <div class="clock-time">6:15 AM – 7:45 AM (1.5 hr)</div>
+        <div class="clock-title">Mandatory 90-Minute Sleep Cycle</div>
+        <p class="clock-desc">One full REM cycle locks formulas into recall and prevents fatal arithmetic errors during 3×3 cofactor expansions.</p>
+      </div>
+      <div class="clock-item">
+        <div class="clock-time">7:45 AM – 8:30 AM (45 min)</div>
+        <div class="clock-title">Part-A Rapid-Fire &amp; Formula Skim</div>
+        <p class="clock-desc">Drill Table 2 (10 compulsory 1.5-mark questions) and Table 3 (Formula Sheet) right before entering the exam hall.</p>
+      </div>
+    </div>
+
+    <figure>
+      <div class="fig-title">Linear Algebra modules deliver 70% of the marks you need with the lowest risk of getting stuck</div>
+      <svg viewBox="0 0 700 320" width="100%" role="img" aria-label="Horizontal bar chart comparing estimated exam marks and study priority across the 5 modules of BSC-103E">
+        <!-- Gridlines -->
+        <line x1="210" y1="30" x2="210" y2="275" stroke="#242933" stroke-width="1"/>
+        <line x1="330" y1="30" x2="330" y2="275" stroke="#242933" stroke-width="1" stroke-dasharray="3,4"/>
+        <line x1="450" y1="30" x2="450" y2="275" stroke="#242933" stroke-width="1" stroke-dasharray="3,4"/>
+        <line x1="570" y1="30" x2="570" y2="275" stroke="#242933" stroke-width="1" stroke-dasharray="3,4"/>
+
+        <!-- Axis labels -->
+        <text x="210" y="298" fill="#9BA6B5" font-family="JetBrains Mono, monospace" font-size="13" text-anchor="middle">0</text>
+        <text x="330" y="298" fill="#9BA6B5" font-family="JetBrains Mono, monospace" font-size="13" text-anchor="middle">10</text>
+        <text x="450" y="298" fill="#9BA6B5" font-family="JetBrains Mono, monospace" font-size="13" text-anchor="middle">20</text>
+        <text x="570" y="298" fill="#9BA6B5" font-family="JetBrains Mono, monospace" font-size="13" text-anchor="middle">30 marks</text>
+
+        <!-- Bar 1: Module 3 -->
+        <g class="bar-group">
+          <title>Module 3 (Matrices): 23 marks appeared in Mar 2023 paper (Part-A 3m + Q4 15m + Q7a 5m)</title>
+          <text x="198" y="64" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="14" font-weight="600" text-anchor="end">M3 · Matrices &amp; Systems</text>
+          <rect x="210" y="46" width="276" height="24" fill="#38BDF8"/>
+          <text x="496" y="63" fill="#7DD3FC" font-family="JetBrains Mono, monospace" font-size="14" font-weight="600">23m (HIGH · Must Do)</text>
+        </g>
+
+        <!-- Bar 2: Module 4 -->
+        <g class="bar-group">
+          <title>Module 4 (Vector Spaces): 18 marks in Mar 2023 paper (Part-A 3m + Q5 15m) + heavy Dec 2025 Sessional</title>
+          <text x="198" y="114" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="14" font-weight="600" text-anchor="end">M4 · Vector Spaces</text>
+          <rect x="210" y="96" width="216" height="24" fill="#38BDF8"/>
+          <text x="436" y="113" fill="#7DD3FC" font-family="JetBrains Mono, monospace" font-size="14" font-weight="600">18m (HIGH · Must Do)</text>
+        </g>
+
+        <!-- Bar 3: Module 5 -->
+        <g class="bar-group">
+          <title>Module 5 (Eigenvalues &amp; Inner Products): 18 marks in Mar 2023 paper (Part-A 3m + Q6 15m)</title>
+          <text x="198" y="164" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="14" font-weight="600" text-anchor="end">M5 · Eigen &amp; Inner Prod.</text>
+          <rect x="210" y="146" width="216" height="24" fill="#38BDF8"/>
+          <text x="436" y="163" fill="#7DD3FC" font-family="JetBrains Mono, monospace" font-size="14" font-weight="600">18m (HIGH · Must Do)</text>
+        </g>
+
+        <!-- Bar 4: Module 1 -->
+        <g class="bar-group">
+          <title>Module 1 (Calculus I — Integrals, Beta/Gamma, Volumes, Evolutes): 23 marks in Mar 2023 (skip Evolute 5m)</title>
+          <text x="198" y="214" fill="#D8DEE9" font-family="Inter, sans-serif" font-size="14" text-anchor="end">M1 · Beta/Gamma &amp; Vol.</text>
+          <rect x="210" y="196" width="216" height="24" fill="#34D399"/>
+          <rect x="426" y="196" width="60" height="24" fill="#242933"/>
+          <text x="496" y="213" fill="#6EE7B7" font-family="JetBrains Mono, monospace" font-size="14">18m core + 5m skip</text>
+        </g>
+
+        <!-- Bar 5: Module 2 -->
+        <g class="bar-group">
+          <title>Module 2 (Calculus II — MVT, Maclaurin, L'Hospital, Maxima): 23 marks in Mar 2023</title>
+          <text x="198" y="264" fill="#D8DEE9" font-family="Inter, sans-serif" font-size="14" text-anchor="end">M2 · MVT &amp; Maclaurin</text>
+          <rect x="210" y="246" width="216" height="24" fill="#34D399"/>
+          <rect x="426" y="246" width="60" height="24" fill="#242933"/>
+          <text x="496" y="263" fill="#6EE7B7" font-family="JetBrains Mono, monospace" font-size="14">18m core + 5m backup</text>
+        </g>
+      </svg>
+      <figcaption>Total marks available on paper exceed 75 because Part-B offers 6 questions (90 marks) of which you attempt 4 (60 marks). Based on official J.C. Bose University BSC-103E March 2023 End-Semester paper and December 2025 Sessional Test 2.</figcaption>
+    </figure>
+  </section>
+
+  <section class="sec">
+    <h2>Syllabus-to-PYQ priority matrix: what to master and what to drop</h2>
+    <p>
+      Mapped directly from the official J.C. Bose University <code>BSC-103E</code> 5-module scheme against the March 2023 End-Semester Exam and December 2025 Sessional Test 2. Focus only on <strong>HIGH</strong> rows during your first 5.5 hours.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Module</th>
+            <th>Official Syllabus Topics</th>
+            <th>Verified YMCA PYQ Appearances</th>
+            <th>Priority</th>
+            <th>8-Hr Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>M3 · Matrices</strong><br><span class="math">(8 hrs)</span></td>
+            <td>Rank, linear systems consistency (λ/β, μ), Cramer's Rule, 3×3 inverse, Gauss / Gauss-Jordan elimination, determinants</td>
+            <td>Mar 2023: Part-A (a, b), Q4(a) 8m, Q4(b) 7m, Q7(a) 5m</td>
+            <td><span class="tag tag-high">HIGH</span></td>
+            <td><span class="tag tag-go">MUST DO</span></td>
+          </tr>
+          <tr>
+            <td><strong>M4 · Vector Spaces</strong><br><span class="math">(10 hrs)</span></td>
+            <td>Spanning/independence, basis &amp; dimension, linear maps, Kernel/Range, Rank-Nullity Theorem, matrix of linear map</td>
+            <td>Mar 2023: Part-A (c, d), Q5(a) 8m, Q5(b) 7m · Dec 2025 Sessional: Q1, Q3, Q4, Q5</td>
+            <td><span class="tag tag-high">HIGH</span></td>
+            <td><span class="tag tag-go">MUST DO</span></td>
+          </tr>
+          <tr>
+            <td><strong>M5 · Eigen &amp; Inner Prod.</strong><br><span class="math">(10 hrs)</span></td>
+            <td>Eigenvalues/eigenvectors, symmetric &amp; orthogonal matrices, orthogonal diagonalization, inner product spaces, Gram-Schmidt</td>
+            <td>Mar 2023: Part-A (e, f), Q6(a) 8m, Q6(b) 7m · Dec 2025 Sessional: Q2, Q6</td>
+            <td><span class="tag tag-high">HIGH</span></td>
+            <td><span class="tag tag-go">MUST DO</span></td>
+          </tr>
+          <tr>
+            <td><strong>M1 · Calculus I</strong><br><span class="math">(6 hrs)</span></td>
+            <td>Beta &amp; Gamma functions and properties, definite &amp; improper integrals, volumes/surface areas of revolution, evolutes &amp; involutes</td>
+            <td>Mar 2023: Part-A (i, j), Q2(a) 8m, Q2(b) 7m, Q7(b)(i) 5m (Evolute)</td>
+            <td><span class="tag tag-high">HIGH</span><br><span class="tag tag-low">LOW (Evolute)</span></td>
+            <td><span class="tag tag-go">DO BETA/VOL</span><br><span class="tag tag-low">SKIP EVOLUTE</span></td>
+          </tr>
+          <tr>
+            <td><strong>M2 · Calculus II</strong><br><span class="math">(6 hrs)</span></td>
+            <td>Rolle's &amp; Lagrange's MVT, Taylor's &amp; Maclaurin's theorems with remainders, L'Hospital's rule, maxima &amp; minima</td>
+            <td>Mar 2023: Part-A (g, h), Q3(a) 8m, Q3(b) 7m, Q7(b)(ii) 5m</td>
+            <td><span class="tag tag-med">MEDIUM-HIGH</span></td>
+            <td><span class="tag tag-go">DO MVT/MAC</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- MODULE 3 -->
+  <section class="sec">
+    <h2>Module 3 (HIGH · 15–20 marks): Matrices &amp; linear systems</h2>
+    <p>
+      Every YMCA M-1 paper features a <strong>β, μ consistency question</strong> (8 marks) and either <strong>Cramer's Rule</strong> or <strong>Rank by Echelon Form</strong> (5–7 marks). All numericals below are Python-SymPy verified.
+    </p>
+
+    <div class="pyq-block high-track">
+      <div class="pyq-meta">PYQ 1 · MARCH 2023 Q4(a) · 8 MARKS · CONSISTENCY WITH PARAMETERS</div>
+      <div class="pyq-q">Investigate for what values of β and μ the equations x + y + z = 6, x + 2y + 3z = 10, x + 2y + βz = μ have (i) no solution, (ii) unique solution, (iii) infinite solutions.</div>
+      <ol class="step-list">
+        <li>Write the augmented matrix <span class="math">[A | B]</span>:<br>
+          <span class="mat mat-4"><span>1</span><span>1</span><span>1</span><span>6</span><span>1</span><span>2</span><span>3</span><span>10</span><span>1</span><span>2</span><span>β</span><span>μ</span></span>
+        </li>
+        <li>Apply row operations <span class="math">R<sub>2</sub> → R<sub>2</sub> − R<sub>1</sub></span> and <span class="math">R<sub>3</sub> → R<sub>3</sub> − R<sub>1</sub></span>:<br>
+          <span class="mat mat-4"><span>1</span><span>1</span><span>1</span><span>6</span><span>0</span><span>1</span><span>2</span><span>4</span><span>0</span><span>1</span><span>β−1</span><span>μ−6</span></span>
+        </li>
+        <li>Eliminate column 2 in row 3 using <span class="math">R<sub>3</sub> → R<sub>3</sub> − R<sub>2</sub></span>:<br>
+          <span class="mat mat-4"><span>1</span><span>1</span><span>1</span><span>6</span><span>0</span><span>1</span><span>2</span><span>4</span><span>0</span><span>0</span><span>β−3</span><span>μ−10</span></span>
+        </li>
+        <li>Compare <span class="math">Rank(A)</span> and <span class="math">Rank([A|B])</span> against number of unknowns <span class="math">n = 3</span>:
+          <div class="eq-line">
+            (i) No solution: β = 3 and μ ≠ 10  → Rank(A) = 2 ≠ Rank([A|B]) = 3<br>
+            (ii) Unique solution: β ≠ 3 (any μ) → Rank(A) = Rank([A|B]) = 3 = n<br>
+            (iii) Infinite solutions: β = 3 and μ = 10 → Rank(A) = Rank([A|B]) = 2 &lt; 3
+          </div>
+        </li>
+      </ol>
+    </div>
+
+    <div class="pyq-block high-track">
+      <div class="pyq-meta">PYQ 2 · MARCH 2023 Q4(b) · 7 MARKS · CRAMER'S RULE</div>
+      <div class="pyq-q">Solve if consistent, using Cramer's Rule: x + y + z = 9, 2x − 3y + 4z = 13, 3x + 4y + 5z = 40.</div>
+      <ol class="step-list">
+        <li>Compute coefficient determinant <span class="math">D</span>:<br>
+          <span class="math">D = 1(−15 − 16) − 1(10 − 12) + 1(8 − (−9)) = −31 + 2 + 17 = −12 ≠ 0</span>. Since <span class="math">D ≠ 0</span>, the system is consistent with a unique solution.
+        </li>
+        <li>Replace column 1 with <span class="math">(9, 13, 40)<sup>T</sup></span> to get <span class="math">D<sub>x</sub></span>:<br>
+          <span class="math">D<sub>x</sub> = 9(−15 − 16) − 1(65 − 160) + 1(52 + 120) = −279 + 95 + 172 = −12</span>.
+        </li>
+        <li>Replace column 2 with <span class="math">(9, 13, 40)<sup>T</sup></span> to get <span class="math">D<sub>y</sub></span>:<br>
+          <span class="math">D<sub>y</sub> = 1(65 − 160) − 9(10 − 12) + 1(80 − 39) = −95 + 18 + 41 = −36</span>.
+        </li>
+        <li>Replace column 3 with <span class="math">(9, 13, 40)<sup>T</sup></span> to get <span class="math">D<sub>z</sub></span>:<br>
+          <span class="math">D<sub>z</sub> = 1(−120 − 52) − 1(80 − 39) + 9(8 + 9) = −172 − 41 + 153 = −60</span>.
+        </li>
+        <li>Divide by <span class="math">D = −12</span> and sanity-check in equation 1 (<span class="math">1 + 3 + 5 = 9</span> ✓):
+          <div class="ans-line">Answer: x = −12/−12 = 1, y = −36/−12 = 3, z = −60/−12 = 5.</div>
+        </li>
+      </ol>
+    </div>
+
+    <div class="pyq-block">
+      <div class="pyq-meta">PYQ 3 · MARCH 2023 Q7(a) · 5 MARKS · RANK OF A 4×4 MATRIX</div>
+      <div class="pyq-q">Find the rank of A = <span class="mat mat-4"><span>1</span><span>2</span><span>3</span><span>0</span><span>2</span><span>4</span><span>3</span><span>2</span><span>3</span><span>2</span><span>1</span><span>3</span><span>6</span><span>8</span><span>7</span><span>5</span></span>.</div>
+      <ol class="step-list">
+        <li>Zero out column 1 below row 1 (<span class="math">R<sub>2</sub> − 2R<sub>1</sub></span>, <span class="math">R<sub>3</sub> − 3R<sub>1</sub></span>, <span class="math">R<sub>4</sub> − 6R<sub>1</sub></span>):<br>
+          <span class="mat mat-4"><span>1</span><span>2</span><span>3</span><span>0</span><span>0</span><span>0</span><span>−3</span><span>2</span><span>0</span><span>−4</span><span>−8</span><span>3</span><span>0</span><span>−4</span><span>−11</span><span>5</span></span>
+        </li>
+        <li>Swap <span class="math">R<sub>2</sub> ↔ R<sub>3</sub></span> so pivot is non-zero, then do <span class="math">R<sub>4</sub> → R<sub>4</sub> − R<sub>2</sub></span>:<br>
+          <span class="mat mat-4"><span>1</span><span>2</span><span>3</span><span>0</span><span>0</span><span>−4</span><span>−8</span><span>3</span><span>0</span><span>0</span><span>−3</span><span>2</span><span>0</span><span>0</span><span>−3</span><span>2</span></span>
+        </li>
+        <li>Apply <span class="math">R<sub>4</sub> → R<sub>4</sub> − R<sub>3</sub></span>: row 4 becomes <span class="math">(0, 0, 0, 0)</span>. Three non-zero rows remain in echelon form.
+          <div class="ans-line">Answer: Rank(A) = 3.</div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- MODULE 4 -->
+  <section class="sec">
+    <h2>Module 4 (HIGH · 15–18 marks): Vector spaces &amp; linear maps</h2>
+    <p>
+      Module 4 is the easiest full 15-mark question on the paper. Every question tests one of three short algorithms: checking linearity + Rank-Nullity, finding a subspace basis, or writing the matrix <span class="math">[T]<sub>B</sub><sup>B′</sup></span>.
+    </p>
+
+    <div class="pyq-block high-track">
+      <div class="pyq-meta">PYQ 4 · MARCH 2023 Q5(a) · 8 MARKS · LINEARITY &amp; RANK-NULLITY</div>
+      <div class="pyq-q">Let T: ℝ³ → ℝ² be defined by T(x, y, z) = (x − y, 2z). Test whether T is linear. If so, find its rank and nullity.</div>
+      <ol class="step-list">
+        <li><strong>Linearity test:</strong> Let <span class="math">u = (x<sub>1</sub>, y<sub>1</sub>, z<sub>1</sub>)</span>, <span class="math">v = (x<sub>2</sub>, y<sub>2</sub>, z<sub>2</sub>)</span>, and scalars <span class="math">a, b ∈ ℝ</span>.<br>
+          <span class="math">T(au + bv) = ((ax<sub>1</sub>+bx<sub>2</sub>) − (ay<sub>1</sub>+by<sub>2</sub>), 2(az<sub>1</sub>+bz<sub>2</sub>)) = a(x<sub>1</sub>−y<sub>1</sub>, 2z<sub>1</sub>) + b(x<sub>2</sub>−y<sub>2</sub>, 2z<sub>2</sub>) = aT(u) + bT(v)</span>. Hence <strong>T is linear</strong>.
+        </li>
+        <li><strong>Kernel &amp; Nullity:</strong> Set <span class="math">T(x, y, z) = (0, 0)</span> ⇒ <span class="math">x − y = 0</span> and <span class="math">2z = 0</span> ⇒ <span class="math">x = y</span>, <span class="math">z = 0</span>.<br>
+          Every kernel vector has the form <span class="math">(y, y, 0) = y(1, 1, 0)</span>. Basis of Ker(T) is <span class="math">{(1, 1, 0)}</span>, so <strong>Nullity(T) = 1</strong>.
+        </li>
+        <li><strong>Rank &amp; Verification:</strong> By Rank-Nullity Theorem, <span class="math">Rank(T) + Nullity(T) = dim(ℝ³) = 3</span> ⇒ <strong>Rank(T) = 2</strong>. (Check: standard matrix <span class="mat mat-3"><span>1</span><span>−1</span><span>0</span><span>0</span><span>0</span><span>2</span></span> has 2 independent rows, so Rank = 2 ✓).
+          <div class="ans-line">Answer: T is linear · Rank(T) = 2 · Nullity(T) = 1.</div>
+        </li>
+      </ol>
+    </div>
+
+    <div class="pyq-block high-track">
+      <div class="pyq-meta">PYQ 5 · MARCH 2023 Q5(b) · 7 MARKS · MATRIX OF LINEAR TRANSFORMATION</div>
+      <div class="pyq-q">Let T: ℝ² → ℝ³ be T(x, y) = (x − y, x, 2x + y). Find the matrix of T relative to B = {(1, 0), (0, 1)} and B′ = {(1, 1, 0), (0, 1, 1), (2, 2, 3)}.</div>
+      <ol class="step-list">
+        <li>Apply <span class="math">T</span> to each vector of domain basis <span class="math">B</span>:<br>
+          <span class="math">T(1, 0) = (1, 1, 2)</span> and <span class="math">T(0, 1) = (−1, 0, 1)</span>.
+        </li>
+        <li>Express <span class="math">T(1, 0) = (1, 1, 2)</span> as <span class="math">a(1,1,0) + b(0,1,1) + c(2,2,3)</span>:<br>
+          Equations: <span class="math">a + 2c = 1</span>, <span class="math">a + b + 2c = 1</span> ⇒ <span class="math">b = 0</span>; and <span class="math">b + 3c = 2</span> ⇒ <span class="math">c = 2/3</span>, <span class="math">a = 1 − 4/3 = −1/3</span>.
+        </li>
+        <li>Express <span class="math">T(0, 1) = (−1, 0, 1)</span> as <span class="math">a(1,1,0) + b(0,1,1) + c(2,2,3)</span>:<br>
+          Equations: <span class="math">a + 2c = −1</span>, <span class="math">a + b + 2c = 0</span> ⇒ <span class="math">b = 1</span>; and <span class="math">b + 3c = 1</span> ⇒ <span class="math">c = 0</span>, <span class="math">a = −1</span>.
+        </li>
+        <li>Write the coordinate vectors as <strong>columns</strong> (never rows!):
+          <div class="eq-line">[T]<sub>B</sub><sup>B′</sup> = <span class="mat mat-2"><span>−1/3</span><span>−1</span><span>0</span><span>1</span><span>2/3</span><span>0</span></span></div>
+        </li>
+      </ol>
+    </div>
+
+    <div class="pyq-block">
+      <div class="pyq-meta">PYQ 6 · DEC 2025 SESSIONAL Q3 · 5 MARKS · SUBSPACE BASIS &amp; DIMENSION</div>
+      <div class="pyq-q">Find a basis and dimension of the subspace W = {(x, y, z) ∈ ℝ³ : x + y + z = 0}.</div>
+      <ol class="step-list">
+        <li>Solve the constraint for one variable: <span class="math">x = −y − z</span>, leaving two free parameters <span class="math">y = s</span>, <span class="math">z = t</span>.</li>
+        <li>Factor out <span class="math">s</span> and <span class="math">t</span>: <span class="math">(x, y, z) = (−s − t, s, t) = s(−1, 1, 0) + t(−1, 0, 1)</span>.</li>
+        <li>The two vectors are not scalar multiples of each other, so they are linearly independent and span <span class="math">W</span>.
+          <div class="ans-line">Answer: Basis = {(−1, 1, 0), (−1, 0, 1)} · dim(W) = 2.</div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- MODULE 5 -->
+  <section class="sec">
+    <h2>Module 5 (HIGH · 15–18 marks): Eigenvalues, diagonalization &amp; Gram-Schmidt</h2>
+    <p>
+      Orthogonal diagonalization of a 3×3 symmetric matrix (8 marks) and Gram-Schmidt / Inner Product verification (5–7 marks) are staple YMCA Part-B questions. Always check two instant invariants before computing eigenvectors: <strong>sum of eigenvalues = trace(A)</strong> and <strong>product of eigenvalues = det(A)</strong>.
+    </p>
+
+    <div class="pyq-block high-track">
+      <div class="pyq-meta">PYQ 7 · MARCH 2023 Q6(a) · 8 MARKS · ORTHOGONAL DIAGONALIZATION</div>
+      <div class="pyq-q">Diagonalise the symmetric matrix A = <span class="mat mat-3"><span>3</span><span>1</span><span>1</span><span>1</span><span>3</span><span>−1</span><span>1</span><span>−1</span><span>3</span></span> by an orthogonal transformation.</div>
+      <ol class="step-list">
+        <li><strong>Characteristic equation <span class="math">|A − λI| = 0</span>:</strong><br>
+          Use the 3×3 shortcut: <span class="math">λ³ − (Trace)λ² + (Sum of principal 2×2 minors)λ − det(A) = 0</span>.<br>
+          <span class="math">Trace = 3 + 3 + 3 = 9</span>; Principal minors = <span class="math">(9−1) + (9−1) + (9−1) = 24</span>; <span class="math">det(A) = 3(8) − 1(4) + 1(−4) = 16</span>.<br>
+          So <span class="math">λ³ − 9λ² + 24λ − 16 = 0</span> ⇒ <span class="math">(λ − 1)(λ − 4)² = 0</span> ⇒ <strong>λ = 1, 4, 4</strong>. (Check: <span class="math">1+4+4=9</span>, <span class="math">1×4×4=16</span> ✓).
+        </li>
+        <li><strong>Eigenvector for λ = 1:</strong> Solve <span class="math">(A − I)X = 0</span> ⇒ <span class="math">2x + y + z = 0</span>, <span class="math">x + 2y − z = 0</span> ⇒ <span class="math">v<sub>1</sub> = (1, −1, −1)<sup>T</sup></span>.<br>
+          Normalize: <span class="math">e<sub>1</sub> = (1/√3)(1, −1, −1)<sup>T</sup></span>.
+        </li>
+        <li><strong>Two orthogonal eigenvectors for repeated λ = 4:</strong> Solve <span class="math">(A − 4I)X = 0</span> ⇒ single equation <span class="math">−x + y + z = 0</span> ⇒ <span class="math">x = y + z</span>.<br>
+          Pick first vector <span class="math">u<sub>1</sub> = (1, 1, 0)<sup>T</sup></span> (setting <span class="math">y=1, z=0</span>). Pick raw second vector <span class="math">w = (1, 0, 1)<sup>T</sup></span> and orthogonalize against <span class="math">u<sub>1</sub></span>:<br>
+          <span class="math">u<sub>2</sub> = w − (⟨w, u<sub>1</sub>⟩ / ⟨u<sub>1</sub>, u<sub>1</sub>⟩)u<sub>1</sub> = (1, 0, 1) − (1/2)(1, 1, 0) = (1/2, −1/2, 1)<sup>T</sup></span> (or scaled <span class="math">(1, −1, 2)<sup>T</sup></span>). Check <span class="math">u<sub>1</sub>·u<sub>2</sub> = 0</span> ✓.
+        </li>
+        <li><strong>Normalize &amp; assemble orthogonal matrix P:</strong> <span class="math">e<sub>2</sub> = (1/√2)(1, 1, 0)<sup>T</sup></span>, <span class="math">e<sub>3</sub> = (1/√6)(1, −1, 2)<sup>T</sup></span>.
+          <div class="eq-line">
+            P = <span class="mat mat-3"><span>1/√3</span><span>1/√2</span><span>1/√6</span><span>−1/√3</span><span>1/√2</span><span>−1/√6</span><span>−1/√3</span><span>0</span><span>2/√6</span></span>  ⇒  D = P<sup>T</sup>AP = <span class="mat mat-3"><span>1</span><span>0</span><span>0</span><span>0</span><span>4</span><span>0</span><span>0</span><span>0</span><span>4</span></span>
+          </div>
+        </li>
+      </ol>
+    </div>
+
+    <div class="pyq-block high-track">
+      <div class="pyq-meta">PYQ 8 · DEC 2025 SESSIONAL Q2 · 5–7 MARKS · GRAM-SCHMIDT PROCESS</div>
+      <div class="pyq-q">Use the Gram-Schmidt process to obtain an orthogonal basis from v₁ = (1, 1, 0), v₂ = (0, 1, 0), v₃ = (1, 0, 1) in ℝ³.</div>
+      <ol class="step-list">
+        <li>Set <span class="math">u<sub>1</sub> = v<sub>1</sub> = (1, 1, 0)</span>. Norm squared: <span class="math">⟨u<sub>1</sub>, u<sub>1</sub>⟩ = 1² + 1² + 0² = 2</span>.</li>
+        <li>Compute <span class="math">u<sub>2</sub> = v<sub>2</sub> − (⟨v<sub>2</sub>, u<sub>1</sub>⟩ / ⟨u<sub>1</sub>, u<sub>1</sub>⟩)u<sub>1</sub></span>:<br>
+          <span class="math">⟨v<sub>2</sub>, u<sub>1</sub>⟩ = 0(1) + 1(1) + 0(0) = 1</span> ⇒ <span class="math">u<sub>2</sub> = (0, 1, 0) − (1/2)(1, 1, 0) = (−1/2, 1/2, 0)</span>. Norm squared: <span class="math">⟨u<sub>2</sub>, u<sub>2</sub>⟩ = 1/2</span>.
+        </li>
+        <li>Compute <span class="math">u<sub>3</sub> = v<sub>3</sub> − (⟨v<sub>3</sub>, u<sub>1</sub>⟩ / ⟨u<sub>1</sub>, u<sub>1</sub>⟩)u<sub>1</sub> − (⟨v<sub>3</sub>, u<sub>2</sub>⟩ / ⟨u<sub>2</sub>, u<sub>2</sub>⟩)u<sub>2</sub></span>:<br>
+          <span class="math">⟨v<sub>3</sub>, u<sub>1</sub>⟩ = 1</span>, <span class="math">⟨v<sub>3</sub>, u<sub>2</sub>⟩ = −1/2</span> ⇒ <span class="math">u<sub>3</sub> = (1, 0, 1) − (1/2)(1, 1, 0) − (−1)(−1/2, 1/2, 0) = (0, 0, 1)</span>.
+          <div class="ans-line">Orthogonal basis: {(1, 1, 0), (−1/2, 1/2, 0), (0, 0, 1)}. (Divide each by its length √2, 1/√2, 1 if asked for orthonormal.)</div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- MODULES 1 & 2 -->
+  <section class="sec">
+    <h2>Modules 1 &amp; 2 (HIGH · Pick 1 full 15-mark question): Calculus core</h2>
+    <p>
+      After solving 3 Linear Algebra questions in Part-B, you only need <strong>one</strong> Calculus question (either Q2 from Module 1 or Q3 from Module 2) to complete all 4 required Part-B answers. Memorize the 4 short proofs below—each takes under 8 lines in the exam hall.
+    </p>
+
+    <figure>
+      <div class="fig-title">Two geometric pictures lock in the setup for Sphere Volume (Q2a) and Lagrange's MVT (Q3a)</div>
+      <svg viewBox="0 0 700 250" width="100%" role="img" aria-label="Side-by-side geometric diagrams of a sphere cut by a plane at x equals a over 2, and Lagrange Mean Value Theorem showing parallel tangent and secant">
+        <!-- Left panel: Sphere Cap Volume -->
+        <g>
+          <text x="165" y="24" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="14" font-weight="600" text-anchor="middle">Sphere Cut at x = a/2 (Q2a)</text>
+          <!-- Axes -->
+          <line x1="40" y1="135" x2="295" y2="135" stroke="#9BA6B5" stroke-width="1.2"/>
+          <line x1="165" y1="42" x2="165" y2="225" stroke="#9BA6B5" stroke-width="1.2"/>
+          <!-- Circle radius 75 -->
+          <circle cx="165" cy="135" r="75" fill="none" stroke="#D8DEE9" stroke-width="2"/>
+          <!-- Shaded cap from x = 165 + 37.5 = 202.5 to 240 -->
+          <path d="M 202.5 70.05 A 75 75 0 0 1 202.5 199.95 Z" fill="#38BDF8" fill-opacity="0.32" stroke="#38BDF8" stroke-width="2"/>
+          <line x1="202.5" y1="55" x2="202.5" y2="215" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <text x="202" y="232" fill="#7DD3FC" font-family="JetBrains Mono, monospace" font-size="13" text-anchor="middle">x = a/2</text>
+          <text x="252" y="128" fill="#D8DEE9" font-family="JetBrains Mono, monospace" font-size="13">x = a</text>
+          <text x="220" y="139" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" text-anchor="middle">V₁</text>
+          <text x="128" y="139" fill="#D8DEE9" font-family="JetBrains Mono, monospace" font-size="13" text-anchor="middle">V₂</text>
+        </g>
+
+        <!-- Divider -->
+        <line x1="350" y1="20" x2="350" y2="235" stroke="#242933" stroke-width="1"/>
+
+        <!-- Right panel: Lagrange MVT -->
+        <g>
+          <text x="525" y="24" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="14" font-weight="600" text-anchor="middle">Lagrange MVT: Tangent ∥ Secant (Q3a)</text>
+          <!-- Axes -->
+          <line x1="385" y1="205" x2="670" y2="205" stroke="#9BA6B5" stroke-width="1.2"/>
+          <line x1="400" y1="45" x2="400" y2="220" stroke="#9BA6B5" stroke-width="1.2"/>
+          <!-- Curve -->
+          <path d="M 425 180 Q 515 55 645 95" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
+          <!-- Secant line AB -->
+          <line x1="425" y1="180" x2="645" y2="95" stroke="#38BDF8" stroke-width="1.8" stroke-dasharray="5,4"/>
+          <!-- Parallel tangent at c ≈ 528, y ≈ 108 -->
+          <line x1="455" y1="128" x2="605" y2="70" stroke="#34D399" stroke-width="2"/>
+          <!-- Points -->
+          <circle cx="425" cy="180" r="4" fill="#38BDF8"/>
+          <circle cx="645" cy="95" r="4" fill="#38BDF8"/>
+          <circle cx="525" cy="101" r="4.5" fill="#34D399"/>
+          <!-- Vertical drop lines -->
+          <line x1="425" y1="180" x2="425" y2="205" stroke="#242933" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="525" y1="101" x2="525" y2="205" stroke="#34D399" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="645" y1="95" x2="645" y2="205" stroke="#242933" stroke-width="1" stroke-dasharray="3,3"/>
+          <!-- Labels -->
+          <text x="425" y="224" fill="#D8DEE9" font-family="JetBrains Mono, monospace" font-size="13" text-anchor="middle">a</text>
+          <text x="525" y="224" fill="#6EE7B7" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" text-anchor="middle">c</text>
+          <text x="645" y="224" fill="#D8DEE9" font-family="JetBrains Mono, monospace" font-size="13" text-anchor="middle">b</text>
+          <text x="530" y="74" fill="#6EE7B7" font-family="JetBrains Mono, monospace" font-size="13">f′(c) = [f(b)−f(a)]/(b−a)</text>
+        </g>
+      </svg>
+      <figcaption>Drawing a quick sketch in the exam hall earns method marks even if you miss a factor in the final algebra.</figcaption>
+    </figure>
+
+    <div class="pyq-block high-track">
+      <div class="pyq-meta">PYQ 9 · MARCH 2023 Q2(a) · 8 MARKS · VOLUME OF REVOLUTION</div>
+      <div class="pyq-q">A sphere of radius a is divided into two parts by a plane at distance a/2 from the center. Show that the ratio of the volumes is 5 : 27.</div>
+      <ol class="step-list">
+        <li>Revolve the semicircle <span class="math">y² = a² − x²</span> around the x-axis. Smaller cap volume from <span class="math">x = a/2</span> to <span class="math">x = a</span>:<br>
+          <span class="math">V<sub>1</sub> = π ∫<sub>a/2</sub><sup>a</sup> (a² − x²) dx = π [a²x − x³/3]<sub>a/2</sub><sup>a</sup></span>.
+        </li>
+        <li>Substitute limits:<br>
+          <span class="math">V<sub>1</sub> = π [ (a³ − a³/3) − (a³/2 − a³/24) ] = π [ 2a³/3 − 11a³/24 ] = 5πa³ / 24</span>.
+        </li>
+        <li>Larger part: <span class="math">V<sub>2</sub> = (4/3)πa³ − 5πa³/24 = (32 − 5)πa³ / 24 = 27πa³ / 24</span>.
+          <div class="ans-line">Ratio V₁ : V₂ = (5πa³/24) : (27πa³/24) = 5 : 27. (Proved ✓)</div>
+        </li>
+      </ol>
+    </div>
+
+    <div class="pyq-block high-track">
+      <div class="pyq-meta">PYQ 10 · MARCH 2023 Q2(b) · 7 MARKS · BETA FUNCTION IDENTITIES</div>
+      <div class="pyq-q">Prove: (i) B(m+1, n)/m = B(m, n+1)/n = B(m, n)/(m+n) and (ii) B(m+1, n) + B(m, n+1) = B(m, n).</div>
+      <ol class="step-list">
+        <li>Use the master identity <span class="math">B(m, n) = Γ(m)Γ(n) / Γ(m + n)</span> and <span class="math">Γ(k + 1) = kΓ(k)</span>:
+          <div class="eq-line">
+            B(m+1, n) = [Γ(m+1)Γ(n)] / Γ(m+n+1) = [m·Γ(m)Γ(n)] / [(m+n)Γ(m+n)] = [m / (m+n)] · B(m, n)
+          </div>
+        </li>
+        <li>By symmetry, <span class="math">B(m, n+1) = [n / (m+n)] · B(m, n)</span>. Dividing the first by <span class="math">m</span> and the second by <span class="math">n</span> proves <strong>(i)</strong> immediately.</li>
+        <li>Add the two equations: <span class="math">B(m+1, n) + B(m, n+1) = [(m + n)/(m + n)] B(m, n) = B(m, n)</span>. Proves <strong>(ii)</strong> immediately ✓.</li>
+      </ol>
+    </div>
+
+    <div class="pyq-block">
+      <div class="pyq-meta">PYQ 11 · MARCH 2023 Q3(a) · 8 MARKS · LAGRANGE'S MEAN VALUE THEOREM</div>
+      <div class="pyq-q">State and prove Lagrange's Mean Value Theorem. Give its geometrical meaning.</div>
+      <ol class="step-list">
+        <li><strong>Statement:</strong> If <span class="math">f(x)</span> is (1) continuous on <span class="math">[a, b]</span> and (2) differentiable on <span class="math">(a, b)</span>, then there exists at least one <span class="math">c ∈ (a, b)</span> such that <span class="math">f′(c) = [f(b) − f(a)] / (b − a)</span>.</li>
+        <li><strong>Proof:</strong> Define <span class="math">φ(x) = f(x) + Ax</span>, choosing constant <span class="math">A</span> so that <span class="math">φ(a) = φ(b)</span> ⇒ <span class="math">f(a) + Aa = f(b) + Ab</span> ⇒ <span class="math">A = −[f(b) − f(a)] / (b − a)</span>.</li>
+        <li>Now <span class="math">φ(x)</span> satisfies all 3 conditions of Rolle's Theorem on <span class="math">[a, b]</span> (continuous, differentiable, <span class="math">φ(a) = φ(b)</span>). Therefore, there exists <span class="math">c ∈ (a, b)</span> with <span class="math">φ′(c) = 0</span> ⇒ <span class="math">f′(c) + A = 0</span> ⇒ <span class="math">f′(c) = −A = [f(b) − f(a)] / (b − a)</span>.</li>
+        <li><strong>Geometrical meaning:</strong> At <span class="math">x = c</span>, the tangent to the curve is parallel to the secant chord joining <span class="math">(a, f(a))</span> and <span class="math">(b, f(b))</span>.</li>
+      </ol>
+    </div>
+
+    <div class="pyq-block">
+      <div class="pyq-meta">PYQ 12 · MARCH 2023 Q3(b) · 7 MARKS · MACLAURIN INEQUALITY</div>
+      <div class="pyq-q">Using Maclaurin's theorem, prove that x − x³/6 &lt; sin x &lt; x − x³/6 + x⁵/120 for x &gt; 0.</div>
+      <ol class="step-list">
+        <li>Write Maclaurin's expansion of <span class="math">f(x) = sin x</span> with Lagrange's remainder <span class="math">R<sub>n</sub> = (x<sup>n</sup>/n!) f<sup>(n)</sup>(θx)</span> (<span class="math">0 &lt; θ &lt; 1</span>).</li>
+        <li>Expand up to <span class="math">n = 4</span>: <span class="math">sin x = x − x³/6 + (x⁴/24) sin(θx)</span>. Since <span class="math">x &gt; 0</span> and <span class="math">sin(θx) &gt; 0</span> (for <span class="math">0 &lt; θx &lt; π</span>; and for <span class="math">x ≥ π</span>, <span class="math">x − x³/6 &lt; −1 ≤ sin x</span> automatically), we get <strong>x − x³/6 &lt; sin x</strong>.</li>
+        <li>Expand up to <span class="math">n = 5</span>: <span class="math">sin x = x − x³/6 + (x⁵/120) cos(θx)</span>. Since <span class="math">cos(θx) &lt; 1</span> for <span class="math">θx &gt; 0</span>, we get <strong>sin x &lt; x − x³/6 + x⁵/120</strong> ✓.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- PART-A RAPID FIRE -->
+  <section class="sec">
+    <h2>Part-A rapid-fire bank: 10 compulsory 1.5-mark answers</h2>
+    <p>
+      Part-A is 15 free marks if you know the exact 2-line definitions and tricks. Every item below is directly from the verified March 2023 YMCA <code>BSC-103E</code> paper.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Q#</th>
+            <th>Verified Part-A Question</th>
+            <th>Exam-Ready 2-Line Answer (Python-Verified)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="num">1(a)</td>
+            <td>Find <span class="math">A⁻¹</span> for <span class="math">A = [[1,2,3],[2,−3,1],[3,1,−2]]</span></td>
+            <td><span class="math">|A| = 52</span>; <span class="math">A⁻¹ = (1/52) · [[5,7,11],[7,−11,5],[11,5,−7]]</span> (use <span class="math">adj(A)/|A|</span>).</td>
+          </tr>
+          <tr>
+            <td class="num">1(b)</td>
+            <td>Evaluate <span class="math">det([[1, a, a²−bc], [1, b, b²−ca], [1, c, c²−ab]])</span></td>
+            <td>Split col 3: <span class="math">det(1,a,a²) − det(1,a,bc)</span>. Multiply rows of 2nd det by <span class="math">a,b,c</span> and pull out <span class="math">abc</span> ⇒ both equal Vandermonde det ⇒ <strong>Answer = 0</strong>.</td>
+          </tr>
+          <tr>
+            <td class="num">1(c)</td>
+            <td>Define basis and dimension of a vector space</td>
+            <td><strong>Basis:</strong> linearly independent set that spans <span class="math">V</span> (e.g., <span class="math">{(1,0),(0,1)}</span> for <span class="math">ℝ²</span>). <strong>Dimension:</strong> number of vectors in a basis (<span class="math">dim(ℝ²) = 2</span>).</td>
+          </tr>
+          <tr>
+            <td class="num">1(d)</td>
+            <td>Test if <span class="math">T(x,y) = (x−2y, x−3, 2x−5y)</span> is linear</td>
+            <td>Shortcut: check <span class="math">T(0,0) = (0, −3, 0) ≠ (0,0,0)</span>. Since a linear map must send zero to zero, <strong>T is NOT linear</strong>.</td>
+          </tr>
+          <tr>
+            <td class="num">1(e)</td>
+            <td>If 2 and 3 are eigenvalues of A, find eigenvalues of <span class="math">A⁻¹</span> and <span class="math">A<sup>k</sup></span></td>
+            <td>Use <span class="math">Trace(A)</span> to get the 3rd eigenvalue <span class="math">λ<sub>3</sub></span>. Eigenvalues of <span class="math">A⁻¹</span> are <span class="math">1/λ<sub>i</sub></span>; eigenvalues of <span class="math">A<sup>k</sup></span> are <span class="math">λ<sub>i</sub><sup>k</sup></span>.</td>
+          </tr>
+          <tr>
+            <td class="num">1(f)</td>
+            <td>Define orthogonal matrix with 2 examples</td>
+            <td>Square matrix satisfying <span class="math">A<sup>T</sup>A = AA<sup>T</sup> = I</span> (i.e., <span class="math">A⁻¹ = A<sup>T</sup></span>). Examples: Identity <span class="math">I</span> and rotation matrix <span class="math">[[cos θ, −sin θ], [sin θ, cos θ]]</span>.</td>
+          </tr>
+          <tr>
+            <td class="num">1(g)</td>
+            <td>State Rolle's Theorem</td>
+            <td>If <span class="math">f</span> is continuous on <span class="math">[a,b]</span>, differentiable on <span class="math">(a,b)</span>, and <span class="math">f(a) = f(b)</span>, then ∃ <span class="math">c ∈ (a,b)</span> with <span class="math">f′(c) = 0</span>.</td>
+          </tr>
+          <tr>
+            <td class="num">1(h)</td>
+            <td>Indeterminate forms (L'Hospital's Rule)</td>
+            <td>For <span class="math">0/0</span> or <span class="math">∞/∞</span>: <span class="math">lim f(x)/g(x) = lim f′(x)/g′(x)</span>. For <span class="math">0⁰, 1<sup>∞</sup>, ∞⁰</span>: take <span class="math">ln y</span> first.</td>
+          </tr>
+          <tr>
+            <td class="num">1(i)</td>
+            <td>Evaluate improper integral <span class="math">∫<sub>0</sub><sup>3</sup> dx / √(9 − x²)</span></td>
+            <td><span class="math">lim<sub>t→3⁻</sub> [sin⁻¹(x/3)]<sub>0</sub><sup>t</sup> = sin⁻¹(1) − sin⁻¹(0) = π/2</span>.</td>
+          </tr>
+          <tr>
+            <td class="num">1(j)</td>
+            <td>Evaluate <span class="math">∫<sub>0</sub><sup>1</sup> x<sup>p</sup>(1 − x)<sup>q</sup> dx</span></td>
+            <td>Direct Beta definition: equals <span class="math">B(p + 1, q + 1) = Γ(p+1)Γ(q+1) / Γ(p+q+2) = p! q! / (p+q+1)!</span>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- FORMULA SHEET -->
+  <section class="sec">
+    <h2>Last-30-minute master formula sheet</h2>
+    <p>
+      Skim this table at 7:45 AM right after your 90-minute nap. Do not try to learn new topics in the final hour—just lock these formulas into short-term memory.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Topic</th>
+            <th>Formula / Rule to Memorize</th>
+            <th>Exam Trap to Avoid</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Beta &amp; Gamma</strong></td>
+            <td><span class="math">B(m,n) = ∫<sub>0</sub><sup>1</sup> x<sup>m−1</sup>(1−x)<sup>n−1</sup> dx = Γ(m)Γ(n)/Γ(m+n)</span> · <span class="math">Γ(n+1) = n!</span> · <span class="math">Γ(1/2) = √π</span></td>
+            <td>Exponents are <span class="math">m−1</span> and <span class="math">n−1</span>; add 1 to each power when converting to <span class="math">B(m,n)</span>.</td>
+          </tr>
+          <tr>
+            <td><strong>Volume of Revolution</strong></td>
+            <td>About x-axis: <span class="math">V = π ∫<sub>a</sub><sup>b</sup> y² dx</span> · About y-axis: <span class="math">V = π ∫<sub>c</sub><sup>d</sup> x² dy</span></td>
+            <td>Never forget the <span class="math">π</span> in front and squaring <span class="math">y</span>.</td>
+          </tr>
+          <tr>
+            <td><strong>Maclaurin Series</strong></td>
+            <td><span class="math">f(x) = f(0) + xf′(0) + (x²/2!)f″(0) + …</span> · <span class="math">e<sup>x</sup> = 1+x+x²/2!+…</span> · <span class="math">sin x = x−x³/3!+x⁵/5!</span></td>
+            <td>For inequalities, use Lagrange's remainder <span class="math">(x<sup>n</sup>/n!)f<sup>(n)</sup>(θx)</span>, not an infinite series.</td>
+          </tr>
+          <tr>
+            <td><strong>Rank-Nullity</strong></td>
+            <td>For <span class="math">T: V → W</span>: <span class="math">Rank(T) + Nullity(T) = dim(V)</span> (domain dimension!)</td>
+            <td>Always equate to <span class="math">dim(V)</span> (domain), never <span class="math">dim(W)</span> (codomain).</td>
+          </tr>
+          <tr>
+            <td><strong>Matrix of T</strong></td>
+            <td>Write <span class="math">T(b<sub>j</sub>)</span> in terms of <span class="math">B′</span>; stack coordinates as <strong>columns</strong></td>
+            <td>Stacking coordinates as rows gives the transpose—instant 50% penalty.</td>
+          </tr>
+          <tr>
+            <td><strong>Inner Product Axioms</strong></td>
+            <td>1. Linearity <span class="math">⟨au+bv, w⟩ = a⟨u,w⟩ + b⟨v,w⟩</span> · 2. Symmetry <span class="math">⟨u,v⟩ = ⟨v,u⟩</span> (conjugate in <span class="math">ℂ<sup>n</sup></span>) · 3. Positivity <span class="math">⟨u,u⟩ ≥ 0</span> (= 0 iff <span class="math">u=0</span>)</td>
+            <td>For <span class="math">ℂ<sup>n</sup></span> (Mar 2023 Q6b), standard inner product uses complex conjugate <span class="math">∑ a<sub>i</sub>b̄<sub>i</sub></span>.</td>
+          </tr>
+          <tr>
+            <td><strong>Gram-Schmidt</strong></td>
+            <td><span class="math">u<sub>k</sub> = v<sub>k</sub> − ∑<sub>j&lt;k</sub> (⟨v<sub>k</sub>, u<sub>j</sub>⟩ / ⟨u<sub>j</sub>, u<sub>j</sub>⟩) u<sub>j</sub></span> · Normalize at the end: <span class="math">e<sub>k</sub> = u<sub>k</sub> / ‖u<sub>k</sub>‖</span></td>
+            <td>Subtract projections onto previous <strong>u</strong> vectors, never original <strong>v</strong> vectors.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- EXAM HALL PLAYBOOK BAND -->
+  <section class="band">
+    <div class="band-inner">
+      <h2>Exam-hall execution rules (9:30 AM – 12:30 PM)</h2>
+      <div class="two-col">
+        <div>
+          <h3>Question selection order</h3>
+          <p>Spend the first 3 minutes scanning Part-B. Pick your <strong>4 cleanest questions</strong> right away: usually Q4 (Matrices), Q5 (Vector Spaces), Q6 (Eigenvalues/Inner Products), and either Q2 (Beta/Volume) or Q3 (MVT/Maclaurin). Attempt sub-parts (a) and (b) adjacent to each other as YMCA instructions require.</p>
+        </div>
+        <div>
+          <h3>Method-mark insurance</h3>
+          <p>Never leave a Part-A question blank—write the definition, formula, or <span class="math">|A − λI| = 0</span> setup for 0.5–1 mark each. In Part-B, box your intermediate invariants (<span class="math">Trace = ∑λ</span>, <span class="math">det(A) = ∏λ</span>, <span class="math">Rank + Nullity = dim(V)</span>) so examiners spot your correct steps immediately.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>
