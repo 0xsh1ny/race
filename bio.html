@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BSC-01 Biology — 75-Mark Model Paper &amp; Solutions (J.C. Bose University, YMCA)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/*
+ * Tier 3 Utilitarian · Solved 75-Mark University Model Paper · Full-width exam-sheet hero
+ * Section order: Exam Header & Rules -> Part A (10x1.5M Compulsory) -> Part B (Q2 Enzymes, Q3 Genetics, Q4 Metabolism, Q5 Cell/Models, Q6 Genetic Code/Growth, Q7 Proteins/Sterilization)
+ * Fonts: Space Grotesk (headings) + IBM Plex Sans (body) + IBM Plex Mono (marks/formulas)
+ * Palette: AMOLED Black (#000000) surface + Crisp White (#F5F7FA), Cyan (#38BDF8) primary accent, Emerald (#34D399) solution highlight, Amber (#FBBF24) marks/priority
+ * Image radius: 0px · Emphasis moment: 75M Paper Header · Signature element: Full YMCA Exam Blueprint + 3 Exam-Drawable SVGs
+ */
+
+:root {
+  --paper: #000000;
+  --ink: #F5F7FA;
+  --ink2: #D4DBE6;
+  --mute: #9AA5B4;
+  --hair: #232933;
+  --accent: #38BDF8;
+  --accent-text: #7DD3FC;
+  --accent-2: #34D399;
+  --accent-2-text: #6EE7B7;
+  --warn: #FBBF24;
+  --danger: #FB7185;
+  --pad-x: clamp(20px, 7vw, 96px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  padding: 48px var(--pad-x) 88px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.62;
+  font-size: 16px;
+}
+
+main {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+/* Typography */
+h1, h2, h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  color: var(--ink);
+  margin: 0;
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+
+h1 {
+  font-size: clamp(30px, 4.2vw, 46px);
+  line-height: 1.1;
+  font-weight: 700;
+}
+
+h2 {
+  font-size: clamp(22px, 2.6vw, 29px);
+  line-height: 1.22;
+  font-weight: 700;
+  padding-top: 22px;
+  border-top: 2px solid var(--hair);
+  margin-bottom: 14px;
+}
+
+h3 {
+  font-size: 18px;
+  line-height: 1.35;
+  font-weight: 700;
+  color: var(--ink);
+  margin-top: 28px;
+  margin-bottom: 10px;
+}
+
+p {
+  margin: 0 0 13px;
+  color: var(--ink2);
+  max-width: 74ch;
+}
+
+strong { color: var(--ink); font-weight: 600; }
+
+code, .mono {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 14px;
+  color: var(--accent-text);
+}
+
+.sec { margin-top: 60px; }
+.sec-s { margin-top: 40px; }
+
+/* Exam Paper Header */
+.exam-head {
+  border-top: 3px solid var(--accent);
+  border-bottom: 2px solid var(--hair);
+  padding: 24px 0 26px;
+}
+
+.univ-line {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13.5px;
+  color: var(--accent-text);
+  margin-bottom: 8px;
+}
+
+.exam-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--hair);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.exam-meta span strong {
+  color: var(--warn);
+}
+
+.instr-list {
+  margin: 16px 0 0;
+  padding-left: 20px;
+  font-size: 14.5px;
+  color: var(--mute);
+  max-width: 74ch;
+}
+
+.instr-list li { margin-bottom: 4px; }
+
+/* Question & Solution Blocks (Open Canvas, left hairlines only — 0 boxes) */
+.q-stem {
+  border-left: 3px solid var(--accent);
+  padding-left: 16px;
+  margin: 26px 0 14px;
+}
+
+.q-stem p {
+  color: var(--ink);
+  font-size: 16.5px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.marks {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--warn);
+  margin-left: 8px;
+  white-space: nowrap;
+}
+
+.tag-high {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-2);
+  margin-left: 8px;
+  white-space: nowrap;
+}
+
+.tag-med {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--warn);
+  margin-left: 8px;
+  white-space: nowrap;
+}
+
+.ans-block {
+  border-left: 2px solid var(--accent-2);
+  padding-left: 16px;
+  margin: 0 0 26px;
+}
+
+.ans-lead {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--accent-2-text);
+  margin-bottom: 8px;
+}
+
+.eq-line {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 14.5px;
+  color: var(--ink);
+  border-left: 2px solid var(--accent);
+  padding: 5px 0 5px 14px;
+  margin: 12px 0 16px;
+  line-height: 1.5;
+}
+
+ul, ol {
+  margin: 8px 0 16px;
+  padding-left: 22px;
+  max-width: 74ch;
+  color: var(--ink2);
+}
+
+li { margin-bottom: 6px; }
+
+/* Part A Two-Column Open Grid */
+.parta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 36px;
+  margin-top: 18px;
+}
+
+.parta-item {
+  border-top: 1px solid var(--hair);
+  padding-top: 12px;
+}
+
+.parta-q {
+  font-weight: 600;
+  color: var(--ink);
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+.parta-a {
+  font-size: 14.5px;
+  color: var(--ink2);
+  margin: 0;
+}
+
+/* Two-Column Parallel Text */
+.cols-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 36px;
+  margin: 12px 0 18px;
+}
+
+.cols-2 > div {
+  border-top: 1px solid var(--hair);
+  padding-top: 12px;
+}
+
+/* Tables (Max 3 open tables, no zebra stripes) */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 16px 0 24px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+  line-height: 1.48;
+  text-align: left;
+}
+
+th {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--mute);
+  border-bottom: 2px solid var(--hair);
+  padding: 9px 12px 9px 0;
+}
+
+td {
+  color: var(--ink2);
+  border-bottom: 1px solid var(--hair);
+  padding: 10px 12px 10px 0;
+  vertical-align: top;
+}
+
+td.num, th.num {
+  font-family: 'IBM Plex Mono', monospace;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Figures & Inline SVGs */
+figure {
+  margin: 22px 0 28px;
+  padding: 0;
+}
+
+.fig-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+figcaption {
+  font-size: 13px;
+  color: var(--mute);
+  margin-top: 8px;
+}
+
+svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media screen and (max-width: 820px) {
+  .parta-grid, .cols-2 { grid-template-columns: 1fr; }
+}
+
+@media print {
+  @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
+  :root { --pad-x: 4mm; }
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+  *:not(.img-wrap) { overflow: visible !important; }
+  * { white-space: normal !important; }
+  section, .sec, .sec-s { margin-top: 32px !important; }
+  table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 12px; }
+  thead { display: table-header-group; }
+  tfoot { display: table-row-group; }
+  th, td { overflow-wrap: break-word; padding: 6px 8px !important; }
+  img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
+  pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
+  tr, li, dt, dd, img, svg, figure, blockquote, pre, article, section > div > div, section > div:has(> h2:last-child, > h3:last-child) { break-inside: avoid; }
+  h1, h2, h3, h4, h5, h6, dt, :first-child:has(+ h2, + h3, + h4) { break-after: avoid; break-inside: avoid; }
+  p { orphans: 3; widows: 3; }
+  main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
+}
+</style>
+</head>
+<body>
+<main>
+
+<header class="exam-head">
+  <div class="univ-line">J.C. Bose University of Science &amp; Technology, YMCA, Faridabad · End-Semester Model Paper</div>
+  <h1>Biology (BSC-01) — 75-Mark Solved Model Paper</h1>
+  <div class="exam-meta">
+    <span>Subject Code: <strong>BSC-01</strong></span>
+    <span>Time Allowed: <strong>3 Hours</strong></span>
+    <span>Max. Marks: <strong>75</strong></span>
+    <span>Format: <strong>Part A (15M) + Part B (Any 4 × 15M = 60M)</strong></span>
+  </div>
+  <ol class="instr-list">
+    <li>It is compulsory to answer all ten questions (1.5 marks each) of Part A in short.</li>
+    <li>Answer any four questions from Part B in detail (15 marks each). All six Part B questions are solved below for full coverage.</li>
+    <li>Attempt sub-parts of the same question adjacent to each other and draw neat labeled diagrams wherever asked.</li>
+  </ol>
+</header>
+
+<!-- PART A -->
+<section class="sec-s">
+  <h2>Part A · Compulsory Short Answers (10 × 1.5 = 15 Marks)</h2>
+  <p>Aim for 2 to 3 crisp sentences per sub-part (12 to 15 minutes total in the exam hall). Include one concrete example or equation wherever possible.</p>
+
+  <div class="parta-grid">
+    <div class="parta-item">
+      <div class="parta-q">Q1 (a) Differentiate between Apoenzyme and Coenzyme. <span class="marks">[1.5M]</span> <span class="tag-high">HIGH</span></div>
+      <p class="parta-a">An <strong>apoenzyme</strong> is the inactive protein portion of a conjugated enzyme, whereas a <strong>coenzyme</strong> is an organic, non-protein helper molecule (often vitamin-derived, e.g., NAD<sup>+</sup> or FAD) that binds to the apoenzyme to form a catalytically active <strong>holoenzyme</strong>.</p>
+    </div>
+    <div class="parta-item">
+      <div class="parta-q">Q1 (b) Why is ATP known as the energy currency of the cell? <span class="marks">[1.5M]</span> <span class="tag-high">HIGH</span></div>
+      <p class="parta-a">ATP (Adenosine Triphosphate) stores chemical energy in its high-energy terminal phosphoanhydride bonds. Hydrolysis of ATP to ADP + P<sub>i</sub> releases <strong>−30.5 kJ/mol</strong> immediately, coupling exergonic catabolism to endergonic cellular work.</p>
+    </div>
+    <div class="parta-item">
+      <div class="parta-q">Q1 (c) Define Allele with a suitable example. <span class="marks">[1.5M]</span> <span class="tag-high">HIGH</span></div>
+      <p class="parta-a">Alleles are alternative forms of the same gene occupying the same locus on homologous chromosomes that control contrasting traits—for example, <code>T</code> (tall stem) and <code>t</code> (dwarf stem) in Mendel's pea plants.</p>
+    </div>
+    <div class="parta-item">
+      <div class="parta-q">Q1 (d) What is a Nucleosome? <span class="marks">[1.5M]</span> <span class="tag-high">HIGH</span></div>
+      <p class="parta-a">A nucleosome is the fundamental structural unit of eukaryotic chromatin, consisting of approximately <strong>146 base pairs of DNA</strong> wrapped ~1.65 turns around an octamer core of 8 histone proteins (two each of H2A, H2B, H3, and H4).</p>
+    </div>
+    <div class="parta-item">
+      <div class="parta-q">Q1 (e) State the main difference between Cellulose and Sucrose. <span class="marks">[1.5M]</span> <span class="tag-med">MED</span></div>
+      <p class="parta-a"><strong>Sucrose</strong> is a water-soluble disaccharide (Glucose + Fructose) used for energy transport, whereas <strong>Cellulose</strong> is an insoluble structural polysaccharide of β-1,4-linked glucose units forming plant cell walls.</p>
+    </div>
+    <div class="parta-item">
+      <div class="parta-q">Q1 (f) What is Brownian motion? Mention Robert Brown's observation. <span class="marks">[1.5M]</span> <span class="tag-high">HIGH</span></div>
+      <p class="parta-a">Brownian motion is the continuous, random zig-zag movement of microscopic particles suspended in a fluid caused by thermal collisions with solvent molecules. Botanist <strong>Robert Brown (1827)</strong> first observed this jittering motion in pollen grains suspended in water.</p>
+    </div>
+    <div class="parta-item">
+      <div class="parta-q">Q1 (g) What is meant by an exergonic reaction? <span class="marks">[1.5M]</span> <span class="tag-high">HIGH</span></div>
+      <p class="parta-a">An exergonic reaction is a thermodynamically spontaneous reaction that releases free energy into the surroundings (<code>ΔG &lt; 0</code>)—for example, cellular respiration (breakdown of glucose) or ATP hydrolysis.</p>
+    </div>
+    <div class="parta-item">
+      <div class="parta-q">Q1 (h) Name the three major domains of life. <span class="marks">[1.5M]</span> <span class="tag-med">MED</span></div>
+      <p class="parta-a">Based on 16S rRNA molecular taxonomy (Carl Woese), all living organisms are classified into three domains: <strong>Bacteria</strong>, <strong>Archaea</strong> (both prokaryotic), and <strong>Eukarya</strong> (eukaryotic plants, animals, fungi, and protists).</p>
+    </div>
+    <div class="parta-item">
+      <div class="parta-q">Q1 (i) Name three sterilization techniques used in microbiology. <span class="marks">[1.5M]</span> <span class="tag-high">HIGH</span></div>
+      <p class="parta-a">(1) <strong>Moist heat / Autoclaving</strong> (121°C, 15 psi, 15 min), (2) <strong>Dry heat / Hot air oven</strong> (160°C for 2 hours), and (3) <strong>Membrane filtration</strong> (0.22 µm pore size for heat-sensitive liquids) or UV/Gamma radiation.</p>
+    </div>
+    <div class="parta-item">
+      <div class="parta-q">Q1 (j) What is a single-gene disorder in humans? Give two examples. <span class="marks">[1.5M]</span> <span class="tag-med">MED</span></div>
+      <p class="parta-a">A single-gene (monogenic) disorder is a hereditary condition caused by a mutation in a single gene, following Mendelian inheritance—for example, <strong>Sickle cell anemia</strong> (autosomal recessive) and <strong>Hemophilia</strong> (X-linked recessive).</p>
+    </div>
+  </div>
+</section>
+
+<!-- PART B: Q2 -->
+<section class="sec">
+  <h2>Part B · Detailed Solutions (Attempt ANY 4 of 6 × 15 = 60 Marks)</h2>
+
+  <div class="q-stem">
+    <p>Q2 (a) What are enzymes? Discuss the six major classes of enzymes with examples, and explain the mechanisms of enzyme action. <span class="marks">[10M]</span> <span class="tag-high">HIGH · 6/6 PAPERS</span></p>
+  </div>
+  <div class="ans-block">
+    <div class="ans-lead">EXAM-READY SOLUTION · Q2 (a)</div>
+    <p><strong>Definition:</strong> Enzymes are biological catalysts—predominantly globular proteins (plus catalytic RNAs called <em>ribozymes</em>)—that accelerate biochemical reactions by 10<sup>6</sup> to 10<sup>12</sup> fold by lowering the <strong>activation energy (E<sub>a</sub>)</strong> without being consumed or shifting reaction equilibrium (<code>ΔG</code>).</p>
+    <p><strong>IUBMB Six Major Classes (Mnemonic: OTHLIL):</strong></p>
+    <ol>
+      <li><strong>Oxidoreductases:</strong> Catalyze oxidation-reduction reactions via electron or hydrogen transfer. <em>Example:</em> Lactate dehydrogenase, Catalase.</li>
+      <li><strong>Transferases:</strong> Transfer a functional group (phosphate, methyl, amino) from donor to acceptor. <em>Example:</em> Hexokinase.</li>
+      <li><strong>Hydrolases:</strong> Cleave covalent bonds by adding water (hydrolysis). <em>Example:</em> Amylase, Lipase, Pepsin.</li>
+      <li><strong>Lyases:</strong> Break C–C, C–O, or C–N bonds without hydrolysis or oxidation, often creating double bonds. <em>Example:</em> Aldolase, Decarboxylase.</li>
+      <li><strong>Isomerases:</strong> Catalyze intramolecular atomic rearrangements to form isomers. <em>Example:</em> Phosphoglucose isomerase.</li>
+      <li><strong>Ligases (Synthetases):</strong> Join two molecules covalently coupled to ATP hydrolysis. <em>Example:</em> DNA ligase.</li>
+    </ol>
+    <p><strong>Mechanisms of Enzyme Action:</strong> Catalysis proceeds via formation of a transient enzyme-substrate complex: <code>E + S ⇌ ES → EP → E + P</code>. Two classical models explain active-site binding:</p>
+    <ul>
+      <li><strong>Lock-and-Key Model (Emil Fischer, 1894):</strong> Proposes that the enzyme's active site has a rigid, pre-formed 3D geometry complementary to a specific substrate, like a key fitting its lock. Explains specificity well but cannot explain transition-state stabilization.</li>
+      <li><strong>Induced-Fit Model (Daniel Koshland, 1958):</strong> Proposes that the active site is flexible; substrate binding induces a conformational shift in the enzyme that wraps tightly around the substrate, straining its bonds toward the transition state and lowering E<sub>a</sub> (e.g., Hexokinase).</li>
+    </ul>
+
+    <figure>
+      <div class="fig-title">Induced fit reshapes the active site around the substrate to stabilize the transition state</div>
+      <svg viewBox="0 0 720 215" width="100%" role="img" aria-label="Comparison schematic of Lock-and-Key versus Induced-Fit enzyme binding">
+        <!-- Left: Lock and Key -->
+        <text x="175" y="24" fill="#7DD3FC" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="700" text-anchor="middle">Lock-and-Key (Rigid Active Site)</text>
+        <!-- Enzyme E -->
+        <path d="M 35 65 L 115 65 L 115 95 L 90 112 L 115 129 L 115 160 L 35 160 Z" fill="#000000" stroke="#38BDF8" stroke-width="2.5"/>
+        <text x="68" y="118" fill="#F5F7FA" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600" text-anchor="middle">E</text>
+        <!-- Substrate S -->
+        <polygon points="138,95 162,95 162,129 138,129 120,112" fill="#000000" stroke="#FBBF24" stroke-width="2.5"/>
+        <text x="148" y="117" fill="#FBBF24" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" text-anchor="middle">S</text>
+        <!-- Arrow -->
+        <line x1="176" y1="112" x2="206" y2="112" stroke="#9AA5B4" stroke-width="2"/>
+        <polygon points="206,107 215,112 206,117" fill="#9AA5B4"/>
+        <!-- ES Complex -->
+        <path d="M 225 65 L 305 65 L 305 95 L 280 112 L 305 129 L 305 160 L 225 160 Z" fill="#000000" stroke="#38BDF8" stroke-width="2.5"/>
+        <polygon points="305,95 327,95 327,129 305,129 283,112" fill="#000000" stroke="#34D399" stroke-width="2.5"/>
+        <text x="275" y="188" fill="#6EE7B7" font-family="IBM Plex Mono, monospace" font-size="13" text-anchor="middle">Exact rigid fit (ES)</text>
+
+        <!-- Divider -->
+        <line x1="360" y1="20" x2="360" y2="195" stroke="#232933" stroke-width="1.5" stroke-dasharray="4,4"/>
+
+        <!-- Right: Induced Fit -->
+        <text x="540" y="24" fill="#6EE7B7" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="700" text-anchor="middle">Induced-Fit (Flexible Active Site)</text>
+        <!-- Open flexible E -->
+        <path d="M 395 65 L 475 65 C 455 95, 455 130, 475 160 L 395 160 Z" fill="#000000" stroke="#34D399" stroke-width="2.5"/>
+        <text x="428" y="118" fill="#F5F7FA" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600" text-anchor="middle">E</text>
+        <!-- Substrate S (diamond) -->
+        <polygon points="512,92 536,112 512,132 488,112" fill="#000000" stroke="#FBBF24" stroke-width="2.5"/>
+        <text x="512" y="117" fill="#FBBF24" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" text-anchor="middle">S</text>
+        <!-- Arrow -->
+        <line x1="548" y1="112" x2="578" y2="112" stroke="#9AA5B4" stroke-width="2"/>
+        <polygon points="578,107 587,112 578,117" fill="#9AA5B4"/>
+        <!-- Molded ES -->
+        <path d="M 596 65 L 676 65 L 676 90 L 652 112 L 676 134 L 676 160 L 596 160 Z" fill="#000000" stroke="#34D399" stroke-width="2.5"/>
+        <polygon points="676,92 699,112 676,132 655,112" fill="#000000" stroke="#FBBF24" stroke-width="2.5"/>
+        <text x="646" y="188" fill="#6EE7B7" font-family="IBM Plex Mono, monospace" font-size="13" text-anchor="middle">Conformation adapts</text>
+      </svg>
+      <figcaption>Exam diagram for Q2(a): contrast rigid pre-formed complementarity with flexible conformational molding.</figcaption>
+    </figure>
+  </div>
+
+  <div class="q-stem">
+    <p>Q2 (b) Define V<sub>max</sub> and K<sub>m</sub>. How do these parameters help in understanding enzyme kinetics? <span class="marks">[5M]</span> <span class="tag-high">HIGH · JULY 2025</span></p>
+  </div>
+  <div class="ans-block">
+    <div class="ans-lead">EXAM-READY SOLUTION · Q2 (b)</div>
+    <div class="eq-line">Michaelis-Menten Equation: v = (V<sub>max</sub> · [S]) / (K<sub>m</sub> + [S])</div>
+    <ul>
+      <li><strong>V<sub>max</sub> (Maximum Velocity):</strong> The limiting rate of an enzyme-catalyzed reaction when substrate concentration <code>[S]</code> is saturating and every active site is occupied (<code>[ES] = [E]<sub>total</sub></code>). It reflects the enzyme's maximum catalytic capacity (<code>V<sub>max</sub> = k<sub>cat</sub>[E]<sub>total</sub></code>).</li>
+      <li><strong>K<sub>m</sub> (Michaelis Constant):</strong> The substrate concentration <code>[S]</code> at which the reaction velocity equals exactly <strong>half of V<sub>max</sub></strong> (<code>v = V<sub>max</sub> / 2</code>).</li>
+      <li><strong>Kinetic Significance:</strong> <strong>K<sub>m</sub> inversely measures enzyme-substrate affinity</strong>—a <em>low K<sub>m</sub></em> means high affinity (enzyme reaches half-max speed at very low substrate levels, e.g., Hexokinase for glucose), whereas a <em>high K<sub>m</sub></em> means low affinity. Comparing V<sub>max</sub> and K<sub>m</sub> also reveals inhibition mechanisms (competitive inhibitors increase apparent K<sub>m</sub> without changing V<sub>max</sub>; non-competitive inhibitors lower V<sub>max</sub> without changing K<sub>m</sub>).</li>
+    </ul>
+  </div>
+
+  <!-- Q3 -->
+  <div class="q-stem">
+    <p>Q3 What are Mendelian laws of genetics? Discuss all three laws in detail with suitable examples and crosses. <span class="marks">[15M]</span> <span class="tag-high">HIGH · 6/6 PAPERS</span></p>
+  </div>
+  <div class="ans-block">
+    <div class="ans-lead">EXAM-READY SOLUTION · Q3</div>
+    <p>Gregor Johann Mendel (1865) established the mathematical foundations of inheritance using hybridization experiments on garden pea (<em>Pisum sativum</em>), chosen for its short life cycle, true-breeding varieties, and 7 contrasting traits.</p>
+    <ol>
+      <li><strong>First Law — Law of Dominance:</strong> In a cross between two pure-breeding parents differing in a single contrasting trait (e.g., homozygous Tall <code>TT</code> × homozygous Dwarf <code>tt</code>), only one allele—the <strong>dominant allele (T)</strong>—is expressed in the F<sub>1</sub> hybrid (<code>Tt</code>, 100% Tall), while the <strong>recessive allele (t)</strong> remains masked.</li>
+      <li><strong>Second Law — Law of Segregation (Purity of Gametes):</strong> During meiosis (gamete formation), the two alleles of a gene separate cleanly without blending so that each gamete carries only one allele. Self-pollinating F<sub>1</sub> hybrids (<code>Tt × Tt</code>) yields F<sub>2</sub> genotypes <code>1 TT : 2 Tt : 1 tt</code>, giving a <strong>Phenotypic ratio of 3 Tall : 1 Dwarf</strong> and a <strong>Genotypic ratio of 1 : 2 : 1</strong>.</li>
+      <li><strong>Third Law — Law of Independent Assortment:</strong> When two or more pairs of contrasting traits are studied simultaneously, the alleles of different genes segregate independently during gamete formation (when located on different chromosomes). Crossing pure Round-Yellow (<code>RRYY</code>) with Wrinkled-Green (<code>rryy</code>) gives all Round-Yellow F<sub>1</sub> (<code>RrYy</code>). Selfing F<sub>1</sub> (<code>RrYy × RrYy</code>) produces 4 gametes (<code>RY, Ry, rY, ry</code>) and 16 combinations in the F<sub>2</sub> ratio <strong>9 : 3 : 3 : 1</strong>.</li>
+    </ol>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Gametes (RrYy × RrYy)</th>
+            <th>RY</th>
+            <th>Ry</th>
+            <th>rY</th>
+            <th>ry</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>RY</strong></td>
+            <td>RRYY (Round-Yellow)</td>
+            <td>RRYy (Round-Yellow)</td>
+            <td>RrYY (Round-Yellow)</td>
+            <td>RrYy (Round-Yellow)</td>
+          </tr>
+          <tr>
+            <td><strong>Ry</strong></td>
+            <td>RRYy (Round-Yellow)</td>
+            <td>RRyy (Round-Green)</td>
+            <td>RrYy (Round-Yellow)</td>
+            <td>Rryy (Round-Green)</td>
+          </tr>
+          <tr>
+            <td><strong>rY</strong></td>
+            <td>RrYY (Round-Yellow)</td>
+            <td>RrYy (Round-Yellow)</td>
+            <td>rrYY (Wrinkled-Yellow)</td>
+            <td>rrYy (Wrinkled-Yellow)</td>
+          </tr>
+          <tr>
+            <td><strong>ry</strong></td>
+            <td>RrYy (Round-Yellow)</td>
+            <td>Rryy (Round-Green)</td>
+            <td>rrYy (Wrinkled-Yellow)</td>
+            <td>rryy (Wrinkled-Green)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>F<sub>2</sub> Phenotypic Summary:</strong> 9 Round-Yellow : 3 Round-Green : 3 Wrinkled-Yellow : 1 Wrinkled-Green. <em>Exception note:</em> Genes closely linked on the same chromosome violate independent assortment unless separated by crossing over.</p>
+  </div>
+
+  <!-- Q4 -->
+  <div class="q-stem">
+    <p>Q4 (a) Describe the process of Glycolysis. State its major steps, key regulatory enzymes, and net gain of energy molecules. <span class="marks">[10M]</span> <span class="tag-high">HIGH · 6/6 PAPERS</span></p>
+  </div>
+  <div class="ans-block">
+    <div class="ans-lead">EXAM-READY SOLUTION · Q4 (a)</div>
+    <p><strong>Overview:</strong> Glycolysis (Embden–Meyerhof–Parnas pathway) is a universal, oxygen-independent (anaerobic) 10-step pathway occurring in the <strong>cytoplasm</strong> that oxidizes one 6-carbon <strong>Glucose</strong> molecule into two 3-carbon <strong>Pyruvate</strong> molecules.</p>
+    <div class="cols-2">
+      <div>
+        <p><strong>Phase 1: Preparatory / Investment (Steps 1–5)</strong></p>
+        <ol>
+          <li>Glucose → Glucose-6-P (<em>Hexokinase</em>*, −1 ATP)</li>
+          <li>Glucose-6-P ⇌ Fructose-6-P (<em>Phosphoglucose isomerase</em>)</li>
+          <li>Fructose-6-P → Fructose-1,6-BP (<em>Phosphofructokinase-1 / PFK-1</em>*, −1 ATP)</li>
+          <li>Fructose-1,6-BP ⇌ DHAP + Glyceraldehyde-3-P (<em>Aldolase</em>)</li>
+          <li>DHAP ⇌ Glyceraldehyde-3-P (<em>Triose phosphate isomerase</em> → <strong>2 G3P</strong>)</li>
+        </ol>
+      </div>
+      <div>
+        <p><strong>Phase 2: Payoff (Steps 6–10 · ×2 per glucose)</strong></p>
+        <ol start="6">
+          <li>2 G3P → 2 1,3-Bisphosphoglycerate (<em>G3P dehydrogenase</em>, <strong>+2 NADH</strong>)</li>
+          <li>→ 2 3-Phosphoglycerate (<em>Phosphoglycerate kinase</em>, <strong>+2 ATP</strong>)</li>
+          <li>→ 2 2-Phosphoglycerate (<em>Phosphoglycerate mutase</em>)</li>
+          <li>→ 2 Phosphoenolpyruvate / PEP (<em>Enolase</em>, −2 H<sub>2</sub>O)</li>
+          <li>2 PEP → <strong>2 Pyruvate</strong> (<em>Pyruvate kinase</em>*, <strong>+2 ATP</strong>)</li>
+        </ol>
+      </div>
+    </div>
+    <div class="eq-line">
+      Key Irreversible Regulatory Enzymes (*): Hexokinase (Step 1), PFK-1 (Step 3 — rate-limiting), Pyruvate Kinase (Step 10)<br>
+      Net Gain per Glucose = 2 Pyruvate + 2 ATP (4 produced − 2 invested) + 2 NADH + 2 H<sub>2</sub>O
+    </div>
+  </div>
+
+  <div class="q-stem">
+    <p>Q4 (b) What is the Krebs cycle? Outline its major steps and energy yield. <span class="marks">[5M]</span> <span class="tag-high">HIGH · 6/6 PAPERS</span></p>
+  </div>
+  <div class="ans-block">
+    <div class="ans-lead">EXAM-READY SOLUTION · Q4 (b)</div>
+    <p>The <strong>Krebs Cycle</strong> (Citric Acid / TCA cycle) takes place in the <strong>mitochondrial matrix</strong> under aerobic conditions. First, Pyruvate (3C) converts to <strong>Acetyl-CoA (2C)</strong> (+1 NADH, +1 CO<sub>2</sub>). Acetyl-CoA then condenses with Oxaloacetate (4C) through 8 steps back to Oxaloacetate.</p>
+    <figure>
+      <div class="fig-title">Each turn of the Krebs cycle oxidizes one Acetyl-CoA into 2 CO₂, 3 NADH, 1 FADH₂, and 1 GTP</div>
+      <svg viewBox="0 0 720 265" width="100%" role="img" aria-label="Circular diagram of the Krebs (TCA) cycle showing intermediates and energy outputs">
+        <!-- Main cycle ring -->
+        <circle cx="360" cy="145" r="88" fill="none" stroke="#34D399" stroke-width="2.5" stroke-dasharray="8,4"/>
+        <!-- Center label -->
+        <text x="360" y="138" fill="#6EE7B7" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="700" text-anchor="middle">Krebs / TCA</text>
+        <text x="360" y="158" fill="#9AA5B4" font-family="IBM Plex Mono, monospace" font-size="13" text-anchor="middle">Mito. Matrix</text>
+
+        <!-- Top entry: Acetyl-CoA -->
+        <text x="360" y="24" fill="#FBBF24" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600" text-anchor="middle">Acetyl-CoA (2C)</text>
+        <line x1="360" y1="30" x2="360" y2="52" stroke="#FBBF24" stroke-width="2"/>
+        <polygon points="355,48 360,56 365,48" fill="#FBBF24"/>
+
+        <!-- 8 Intermediates placed cleanly around circle -->
+        <text x="458" y="72" fill="#F5F7FA" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600" text-anchor="start">1. Citrate (6C)</text>
+        <text x="468" y="128" fill="#D4DBE6" font-family="IBM Plex Sans, sans-serif" font-size="13.5" text-anchor="start">2. Isocitrate (6C)</text>
+        <text x="468" y="172" fill="#7DD3FC" font-family="IBM Plex Mono, monospace" font-size="13" text-anchor="start">→ +NADH, +CO₂</text>
+        <text x="454" y="218" fill="#F5F7FA" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600" text-anchor="start">3. α-Ketoglutarate (5C)</text>
+
+        <text x="360" y="254" fill="#FBBF24" font-family="IBM Plex Mono, monospace" font-size="13" text-anchor="middle">4. Succinyl-CoA → 5. Succinate (+NADH, +CO₂, +GTP)</text>
+
+        <text x="262" y="218" fill="#F5F7FA" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600" text-anchor="end">6. Fumarate (4C)</text>
+        <text x="252" y="172" fill="#7DD3FC" font-family="IBM Plex Mono, monospace" font-size="13" text-anchor="end">+FADH₂ ←</text>
+        <text x="252" y="128" fill="#D4DBE6" font-family="IBM Plex Sans, sans-serif" font-size="13.5" text-anchor="end">7. Malate (4C)</text>
+        <text x="262" y="72" fill="#F5F7FA" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600" text-anchor="end">8. Oxaloacetate (4C) (+NADH)</text>
+      </svg>
+      <figcaption>Per Acetyl-CoA: 3 NADH + 1 FADH₂ + 1 GTP (ATP) + 2 CO₂. Double all values per Glucose molecule (2 Acetyl-CoA).</figcaption>
+    </figure>
+  </div>
+
+  <!-- Q5 -->
+  <div class="q-stem">
+    <p>Q5 (a) Differentiate between Prokaryotic and Eukaryotic cells with neat labeled diagrams. <span class="marks">[10M]</span> <span class="tag-high">HIGH · 6/6 PAPERS</span></p>
+  </div>
+  <div class="ans-block">
+    <div class="ans-lead">EXAM-READY SOLUTION · Q5 (a)</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>Prokaryotic Cell (Bacteria, Archaea)</th>
+            <th>Eukaryotic Cell (Plants, Animals, Fungi)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Cell Size</strong></td>
+            <td>Small: typically 0.5 – 5 µm</td>
+            <td>Large: typically 10 – 100 µm</td>
+          </tr>
+          <tr>
+            <td><strong>Nucleus</strong></td>
+            <td>Absent; genetic material lies in an unbound <strong>nucleoid</strong></td>
+            <td>True double-membrane-bound nucleus with nucleolus</td>
+          </tr>
+          <tr>
+            <td><strong>DNA &amp; Histones</strong></td>
+            <td>Single circular DNA without histones; plasmids often present</td>
+            <td>Multiple linear chromosomes wrapped around histone proteins</td>
+          </tr>
+          <tr>
+            <td><strong>Membrane Organelles</strong></td>
+            <td>Absent (no mitochondria, ER, Golgi, lysosomes)</td>
+            <td>Present (mitochondria, ER, Golgi, lysosomes, chloroplasts in plants)</td>
+          </tr>
+          <tr>
+            <td><strong>Ribosomes</strong></td>
+            <td><strong>70S</strong> (50S + 30S subunits)</td>
+            <td><strong>80S</strong> (60S + 40S) in cytoplasm; 70S inside mitochondria</td>
+          </tr>
+          <tr>
+            <td><strong>Cell Division</strong></td>
+            <td>Binary fission (no mitotic spindle)</td>
+            <td>Mitosis (somatic cells) and Meiosis (germ cells)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <figure>
+      <div class="fig-title">Eukaryotic cells compartmentalize DNA and respiration inside membrane-bound organelles</div>
+      <svg viewBox="0 0 720 225" width="100%" role="img" aria-label="Side-by-side labeled schematic of Prokaryotic and Eukaryotic cells">
+        <!-- Left: Prokaryote -->
+        <text x="170" y="24" fill="#7DD3FC" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="700" text-anchor="middle">Prokaryotic Cell (e.g., E. coli)</text>
+        <!-- Capsule / Wall -->
+        <rect x="48" y="58" width="210" height="106" rx="53" fill="#000000" stroke="#38BDF8" stroke-width="2.5"/>
+        <rect x="57" y="67" width="192" height="88" rx="44" fill="none" stroke="#9AA5B4" stroke-width="1.2" stroke-dasharray="4,3"/>
+        <!-- Nucleoid tangle -->
+        <path d="M 108 108 C 122 86, 152 134, 168 106 C 180 88, 198 128, 182 132 C 162 136, 134 90, 114 126" fill="none" stroke="#34D399" stroke-width="2.2"/>
+        <!-- Plasmid -->
+        <circle cx="218" cy="112" r="12" fill="none" stroke="#FBBF24" stroke-width="2"/>
+        <!-- 70S Ribosomes -->
+        <circle cx="90" cy="96" r="3" fill="#D4DBE6"/>
+        <circle cx="96" cy="128" r="3" fill="#D4DBE6"/>
+        <circle cx="204" cy="88" r="3" fill="#D4DBE6"/>
+        <!-- Flagellum -->
+        <path d="M 258 111 Q 282 90, 300 112 T 335 110" fill="none" stroke="#38BDF8" stroke-width="2.2"/>
+        <!-- Labels -->
+        <text x="150" y="192" fill="#6EE7B7" font-family="IBM Plex Mono, monospace" font-size="12.5" text-anchor="middle">Nucleoid (naked DNA)</text>
+        <text x="298" y="142" fill="#7DD3FC" font-family="IBM Plex Mono, monospace" font-size="12.5" text-anchor="middle">Flagellum</text>
+        <text x="220" y="212" fill="#FBBF24" font-family="IBM Plex Mono, monospace" font-size="12.5" text-anchor="middle">Plasmid · 70S Ribosomes</text>
+
+        <!-- Divider -->
+        <line x1="362" y1="20" x2="362" y2="210" stroke="#232933" stroke-width="1.5" stroke-dasharray="4,4"/>
+
+        <!-- Right: Eukaryote -->
+        <text x="540" y="24" fill="#6EE7B7" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="700" text-anchor="middle">Eukaryotic Cell (Animal)</text>
+        <!-- Plasma membrane -->
+        <ellipse cx="535" cy="114" rx="135" ry="68" fill="#000000" stroke="#34D399" stroke-width="2.5"/>
+        <!-- Nucleus -->
+        <circle cx="515" cy="112" r="32" fill="#000000" stroke="#38BDF8" stroke-width="2.2"/>
+        <circle cx="515" cy="112" r="10" fill="#38BDF8"/>
+        <!-- Mitochondrion -->
+        <ellipse cx="606" cy="96" rx="26" ry="13" fill="#000000" stroke="#FBBF24" stroke-width="2"/>
+        <path d="M 588 96 Q 596 89, 604 96 T 622 96" fill="none" stroke="#FBBF24" stroke-width="1.4"/>
+        <!-- Golgi / ER arcs -->
+        <path d="M 442 94 Q 456 112, 442 132" fill="none" stroke="#FB7185" stroke-width="2"/>
+        <path d="M 452 98 Q 466 112, 452 128" fill="none" stroke="#FB7185" stroke-width="2"/>
+        <!-- Labels -->
+        <text x="515" y="202" fill="#7DD3FC" font-family="IBM Plex Mono, monospace" font-size="12.5" text-anchor="middle">Nucleus + Nucleolus</text>
+        <text x="645" y="138" fill="#FBBF24" font-family="IBM Plex Mono, monospace" font-size="12.5" text-anchor="middle">Mitochondria</text>
+        <text x="424" y="162" fill="#FB7185" font-family="IBM Plex Mono, monospace" font-size="12.5" text-anchor="middle">ER / Golgi</text>
+      </svg>
+      <figcaption>Exam diagram for Q5(a): label Nucleoid, Plasmid, Flagellum, and 70S ribosomes on the left; Nucleus, Mitochondria, ER/Golgi, and 80S ribosomes on the right.</figcaption>
+    </figure>
+  </div>
+
+  <div class="q-stem">
+    <p>Q5 (b) Define Model Organisms. Enlist five key characteristics that make them suitable for biological research, with examples. <span class="marks">[5M]</span> <span class="tag-high">HIGH · 6/6 PAPERS</span></p>
+  </div>
+  <div class="ans-block">
+    <div class="ans-lead">EXAM-READY SOLUTION · Q5 (b)</div>
+    <p><strong>Definition:</strong> Model organisms are non-human species widely studied in laboratories to uncover fundamental biological principles (genetics, metabolism, disease mechanisms) that generalize to other organisms, including humans.</p>
+    <p><strong>Five Key Characteristics:</strong> (1) <strong>Short generation time</strong> (e.g., <em>E. coli</em> doubles in 20 minutes), (2) <strong>Small, well-sequenced genome</strong> easy to manipulate genetically, (3) <strong>High number of progeny</strong> for statistical genetics, (4) <strong>Low cost &amp; easy lab maintenance</strong>, and (5) <strong>Evolutionary conservation</strong> of key genes and pathways.</p>
+    <p><strong>Examples:</strong> <em>Escherichia coli</em> (bacteria), <em>Saccharomyces cerevisiae</em> (yeast), <em>Drosophila melanogaster</em> (fruit fly), <em>Arabidopsis thaliana</em> (plant), and <em>Mus musculus</em> (mouse).</p>
+  </div>
+
+  <!-- Q6 -->
+  <div class="q-stem">
+    <p>Q6 (a) What is a genetic code? Describe its salient characteristics with examples. <span class="marks">[10M]</span> <span class="tag-high">HIGH · 6/6 PAPERS</span></p>
+  </div>
+  <div class="ans-block">
+    <div class="ans-lead">EXAM-READY SOLUTION · Q6 (a)</div>
+    <p><strong>Definition:</strong> The genetic code is the set of biochemical rules by which nucleotide triplets (<strong>codons</strong>) in mRNA specify the linear sequence of amino acids during protein synthesis (translation). Four RNA bases (A, U, G, C) in groups of three yield <strong>4<sup>3</sup> = 64 codons</strong>: 61 sense codons encoding 20 amino acids and 3 stop codons (<code>UAA, UAG, UGA</code>).</p>
+    <ol>
+      <li><strong>Triplet Nature:</strong> Each codon consists of 3 sequential bases (e.g., <code>AUG</code> = Methionine, <code>UUU</code> = Phenylalanine).</li>
+      <li><strong>Degeneracy (Redundancy):</strong> Multiple codons can encode the same amino acid (e.g., Leucine has 6 codons; Serine has 6; only Met <code>AUG</code> and Trp <code>UGG</code> are unique), cushioning the organism against point mutations.</li>
+      <li><strong>Unambiguous / Specific:</strong> A given codon always specifies only one particular amino acid—never two different ones.</li>
+      <li><strong>Universal:</strong> Virtually identical across bacteria, plants, and humans (with rare minor exceptions in mitochondrial DNA).</li>
+      <li><strong>Non-overlapping:</strong> Each nucleotide belongs to only one codon (<code>AUG-GCU-UUC</code> is read in non-overlapping blocks of 3).</li>
+      <li><strong>Commaless:</strong> Translated continuously from start to stop codon with zero punctuation spaces; inserting or deleting 1 base causes a frameshift mutation.</li>
+      <li><strong>Polarity &amp; Initiation/Termination:</strong> Always read in the <code>5' → 3'</code> direction; starts at <code>AUG</code> (Methionine) and terminates at <code>UAA</code>, <code>UAG</code>, or <code>UGA</code>.</li>
+    </ol>
+  </div>
+
+  <div class="q-stem">
+    <p>Q6 (b) Discuss the different phases in bacterial growth kinetics with a graphical curve. <span class="marks">[5M]</span> <span class="tag-high">HIGH · 5/6 PAPERS</span></p>
+  </div>
+  <div class="ans-block">
+    <div class="ans-lead">EXAM-READY SOLUTION · Q6 (b)</div>
+    <p>When bacteria are inoculated into a closed batch culture with fixed nutrients, plotting <code>Log₁₀(viable cell count)</code> against time reveals four distinct phases:</p>
+    <ol>
+      <li><strong>Lag Phase:</strong> Cells adapt to the new medium and synthesize required enzymes/RNA; cell size increases, but cell number remains constant (no division yet).</li>
+      <li><strong>Log (Exponential) Phase:</strong> Cells divide at their maximum constant rate via binary fission (population doubles every generation time <code>g</code>). Best phase for metabolic and antibiotic susceptibility studies.</li>
+      <li><strong>Stationary Phase:</strong> Essential nutrients become depleted and toxic wastes accumulate; the rate of new cell division equals the rate of cell death, producing a flat plateau.</li>
+      <li><strong>Death (Decline) Phase:</strong> Nutrient exhaustion and toxicity cause cell death to exceed division; viable cell count drops exponentially.</li>
+    </ol>
+  </div>
+
+  <!-- Q7 -->
+  <div class="q-stem">
+    <p>Q7 (a) What are Proteins? Enlist their major biological roles and discuss the hierarchical structure of proteins. <span class="marks">[10M]</span> <span class="tag-med">MED · DEC 2024 (15M)</span></p>
+  </div>
+  <div class="ans-block">
+    <div class="ans-lead">EXAM-READY SOLUTION · Q7 (a)</div>
+    <p><strong>Definition:</strong> Proteins are unbranched biopolymers made of <strong>20 standard L-amino acids</strong> joined by covalent <strong>peptide bonds</strong> (<code>–CO–NH–</code>).</p>
+    <p><strong>Four Key Roles:</strong> (1) <em>Enzymes</em> (catalyze metabolism, e.g., Pepsin, DNA polymerase), (2) <em>Transporters</em> (Hemoglobin transports O<sub>2</sub>; ion channels), (3) <em>Receptors</em> (cell-surface signaling, e.g., Insulin receptor), and (4) <em>Structural Elements</em> (Collagen in tendons/skin, Keratin in hair/nails).</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Level</th>
+            <th>Structural Description</th>
+            <th>Stabilizing Bonds</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Primary (1°)</strong></td>
+            <td>Linear amino acid sequence from N-terminus to C-terminus</td>
+            <td>Covalent peptide bonds</td>
+            <td>Insulin A &amp; B chains</td>
+          </tr>
+          <tr>
+            <td><strong>Secondary (2°)</strong></td>
+            <td>Local repeating conformations: <strong>α-helix</strong> &amp; <strong>β-pleated sheet</strong></td>
+            <td>Backbone hydrogen bonds</td>
+            <td>α-Keratin, Silk fibroin</td>
+          </tr>
+          <tr>
+            <td><strong>Tertiary (3°)</strong></td>
+            <td>Complete 3D folding of a single polypeptide chain</td>
+            <td>Disulfide bridges, ionic, H-bonds, hydrophobic interactions</td>
+            <td>Myoglobin, Lysozyme</td>
+          </tr>
+          <tr>
+            <td><strong>Quaternary (4°)</strong></td>
+            <td>Spatial assembly of two or more folded polypeptide subunits</td>
+            <td>Non-covalent interactions &amp; inter-chain disulfide bonds</td>
+            <td>Hemoglobin (2α + 2β)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="q-stem">
+    <p>Q7 (b) Explain the physical and chemical methods of sterilization used in microbiology. <span class="marks">[5M]</span> <span class="tag-high">HIGH · 5/6 PAPERS</span></p>
+  </div>
+  <div class="ans-block">
+    <div class="ans-lead">EXAM-READY SOLUTION · Q7 (b)</div>
+    <p><strong>Sterilization</strong> is the complete elimination or killing of all viable microbes, including resistant bacterial spores.</p>
+    <ul>
+      <li><strong>Physical Methods:</strong> (1) <em>Moist Heat (Autoclaving)</em> at <code>121°C, 15 psi for 15–20 min</code>—coagulates proteins; used for culture media and surgical instruments. (2) <em>Dry Heat (Hot Air Oven)</em> at <code>160°C for 2 hours</code>—oxidizes cell components; used for glassware. (3) <em>Filtration</em> through <code>0.22 µm</code> membrane filters for heat-labile solutions (vaccines, antibiotics). (4) <em>Radiation</em>—UV (260 nm) for laminar hood surfaces; Gamma rays for disposable syringes.</li>
+      <li><strong>Chemical Methods:</strong> (1) <em>Ethylene Oxide (EtO) gas</em> for heat-sensitive medical plastics, (2) <em>Glutaraldehyde (2%)</em> cold sterilant for endoscopes, and (3) <em>70% Ethanol / Isopropanol</em> and halogens (Chlorine, Iodine) for surface and skin disinfection.</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+</body>
+</html>
