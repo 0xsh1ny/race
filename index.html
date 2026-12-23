@@ -1,10 +1,665 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>My Notes</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Paper Plane — Mankachar 3D</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #1b2438;
+    touch-action: none;
+  }
+
+  #canvas-container {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  #canvas-container canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+</style>
 </head>
 <body>
-  <h1>It works!</h1>
-  <p>My GitHub Pages site is live.</p>
+  <div id="canvas-container"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  // =========================================================================
+  // 1. EXACT WEB MERCATOR PROJECTION FOR MANKACHAR (25.5353°N, 89.8628°E)
+  // =========================================================================
+  const MANKACHAR_LAT = 25.5353;
+  const MANKACHAR_LON = 89.8628;
+  const ZOOM = 17;
+  const N_TILES = Math.pow(2, ZOOM);
+  const GRID_R = 4; // 9x9 Zoom-17 tiles (~2.5 km x 2.5 km high-res satellite + real roads)
+  const TILE_SIZE = 160;
+  const WORLD_HALF = (GRID_R + 0.5) * TILE_SIZE;
+
+  function latLonToTileFloat(lat, lon) {
+    const x = ((lon + 180) / 360) * N_TILES;
+    const rad = (lat * Math.PI) / 180;
+    const y = (1 - Math.log(Math.tan(rad) + 1 / Math.cos(rad)) / Math.PI) / 2 * N_TILES;
+    return { x, y };
+  }
+
+  const centerTileF = latLonToTileFloat(MANKACHAR_LAT, MANKACHAR_LON);
+  const CX = Math.floor(centerTileF.x);
+  const CY = Math.floor(centerTileF.y);
+
+  function latLonToWorld(lat, lon) {
+    const tf = latLonToTileFloat(lat, lon);
+    return new THREE.Vector3(
+      (tf.x - (CX + 0.5)) * TILE_SIZE,
+      0,
+      (tf.y - (CY + 0.5)) * TILE_SIZE
+    );
+  }
+
+  // =========================================================================
+  // 2. SUBTLE AMBIENT WIND AUDIO (STARTS QUIETLY ON FIRST INTERACTION)
+  // =========================================================================
+  const audio = {
+    ctx: null,
+    windGain: null,
+    windFilter: null,
+    init() {
+      if (this.ctx) {
+        if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+        return;
+      }
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        this.ctx = new AC();
+        const sr = this.ctx.sampleRate;
+        const buf = this.ctx.createBuffer(1, sr * 3, sr);
+        const d = buf.getChannelData(0);
+        let b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0;
+        for (let i = 0; i < d.length; i++) {
+          const w = Math.random() * 2 - 1;
+          b0 = 0.99886*b0 + w*0.0555179; b1 = 0.99332*b1 + w*0.0750759;
+          b2 = 0.96900*b2 + w*0.1538520; b3 = 0.86650*b3 + w*0.3104856;
+          b4 = 0.55000*b4 + w*0.5329522; b5 = -0.7616*b5 - w*0.0168980;
+          d[i] = (b0+b1+b2+b3+b4+b5+b6+w*0.5362)*0.04; b6 = w*0.115926;
+        }
+        const src = this.ctx.createBufferSource();
+        src.buffer = buf;
+        src.loop = true;
+        this.windFilter = this.ctx.createBiquadFilter();
+        this.windFilter.type = 'bandpass';
+        this.windFilter.frequency.value = 320;
+        this.windFilter.Q.value = 1.4;
+        this.windGain = this.ctx.createGain();
+        this.windGain.gain.value = 0.14;
+        src.connect(this.windFilter);
+        this.windFilter.connect(this.windGain);
+        this.windGain.connect(this.ctx.destination);
+        src.start();
+      } catch (e) {}
+    },
+    update(speed) {
+      if (!this.ctx || !this.windFilter) return;
+      const now = this.ctx.currentTime;
+      const s = Math.min(1.5, Math.max(0.3, (speed - 6) / 18));
+      this.windFilter.frequency.setTargetAtTime(220 + s * 360, now, 0.12);
+      this.windGain.gain.setTargetAtTime(0.08 + s * 0.12, now, 0.12);
+    }
+  };
+
+  // =========================================================================
+  // 3. THREE.JS SCENE — ALWAYS DUSK ATMOSPHERIC SKY & LIGHTING
+  // =========================================================================
+  const container = document.getElementById('canvas-container');
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.Fog(0xc49582, 340, 760);
+
+  const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.2, 2600);
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.18;
+  container.appendChild(renderer.domElement);
+
+  // Dusk Atmospheric Scattering Sky Dome
+  const sunDir = new THREE.Vector3(-0.72, 0.14, 0.68).normalize();
+  const skyDome = new THREE.Mesh(
+    new THREE.SphereGeometry(1700, 32, 20),
+    new THREE.ShaderMaterial({
+      side: THREE.BackSide,
+      depthWrite: false,
+      fog: false,
+      uniforms: {
+        uTopColor: { value: new THREE.Color('#16213e') },
+        uMidColor: { value: new THREE.Color('#4a5578') },
+        uHorizonColor: { value: new THREE.Color('#d88f70') },
+        uSunDir: { value: sunDir },
+        uSunColor: { value: new THREE.Color('#ffb884') }
+      },
+      vertexShader: `
+        varying vec3 vDir;
+        void main() {
+          vDir = normalize(position);
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `,
+      fragmentShader: `
+        uniform vec3 uTopColor;
+        uniform vec3 uMidColor;
+        uniform vec3 uHorizonColor;
+        uniform vec3 uSunDir;
+        uniform vec3 uSunColor;
+        varying vec3 vDir;
+        void main() {
+          vec3 d = normalize(vDir);
+          float h = clamp(d.y, 0.0, 1.0);
+          vec3 col = mix(uHorizonColor, uMidColor, pow(h, 0.38));
+          col = mix(col, uTopColor, pow(h, 1.3));
+          float sd = max(dot(d, normalize(uSunDir)), 0.0);
+          col += uSunColor * pow(sd, 10.0) * 0.32;
+          col += uSunColor * pow(sd, 180.0) * 1.15;
+          gl_FragColor = vec4(col, 1.0);
+        }
+      `
+    })
+  );
+  scene.add(skyDome);
+
+  const hemiLight = new THREE.HemisphereLight(0xf0d2dc, 0x454f5a, 1.02);
+  scene.add(hemiLight);
+
+  const sunLight = new THREE.DirectionalLight(0xffc796, 1.35);
+  sunLight.castShadow = true;
+  sunLight.shadow.mapSize.width = 2048;
+  sunLight.shadow.mapSize.height = 2048;
+  sunLight.shadow.camera.near = 20;
+  sunLight.shadow.camera.far = 700;
+  const dCam = 180;
+  sunLight.shadow.camera.left = -dCam;
+  sunLight.shadow.camera.right = dCam;
+  sunLight.shadow.camera.top = dCam;
+  sunLight.shadow.camera.bottom = -dCam;
+  sunLight.shadow.bias = -0.0005;
+  scene.add(sunLight);
+  scene.add(sunLight.target);
+
+  // =========================================================================
+  // 4. INFINITE STREAMING ZOOM-17 SATELLITE + ROAD IMAGERY (ZERO VISIBLE EDGES)
+  // =========================================================================
+  const mapGroup = new THREE.Group();
+  scene.add(mapGroup);
+
+  const STREAM_R = 5; // 11x11 live tiles dynamically streaming around the plane!
+  const tileGeo = new THREE.PlaneGeometry(TILE_SIZE, TILE_SIZE);
+  const loadedTiles = new Map();
+  let lastCenterDX = null;
+  let lastCenterDY = null;
+
+  function createFallbackTex() {
+    const c = document.createElement('canvas');
+    c.width = 64; c.height = 64;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#3b4a3e';
+    ctx.fillRect(0, 0, 64, 64);
+    return new THREE.CanvasTexture(c);
+  }
+  const fallbackTex = createFallbackTex();
+
+  function createStreamingTile(dx, dy) {
+    const tx = CX + dx;
+    const ty = CY + dy;
+    const mat = new THREE.MeshStandardMaterial({
+      map: fallbackTex,
+      roughness: 0.92,
+      metalness: 0.02
+    });
+    const mesh = new THREE.Mesh(tileGeo, mat);
+    mesh.rotation.x = -Math.PI * 0.5;
+    mesh.position.set(dx * TILE_SIZE, 0, dy * TILE_SIZE);
+    mesh.receiveShadow = true;
+    mapGroup.add(mesh);
+
+    const satUrl = `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${ZOOM}/${ty}/${tx}`;
+    const roadUrl = `https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/${ZOOM}/${ty}/${tx}`;
+
+    const canvas = document.createElement('canvas');
+    canvas.width = 256;
+    canvas.height = 256;
+    const ctx = canvas.getContext('2d');
+    let satImg = null;
+    let roadImg = null;
+
+    function redraw() {
+      if (!satImg) return;
+      ctx.clearRect(0, 0, 256, 256);
+      ctx.save();
+      ctx.filter = 'contrast(1.12) saturate(1.12) brightness(1.08)';
+      ctx.drawImage(satImg, 0, 0, 256, 256);
+      ctx.restore();
+      if (roadImg) {
+        ctx.save();
+        ctx.globalAlpha = 0.55;
+        ctx.drawImage(roadImg, 0, 0, 256, 256);
+        ctx.restore();
+      }
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.needsUpdate = true;
+      tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+      mat.map = tex;
+      mat.needsUpdate = true;
+    }
+
+    const sImg = new Image();
+    sImg.crossOrigin = 'anonymous';
+    sImg.onload = () => { satImg = sImg; redraw(); };
+    sImg.src = satUrl;
+
+    const rImg = new Image();
+    rImg.crossOrigin = 'anonymous';
+    rImg.onload = () => { roadImg = rImg; redraw(); };
+    rImg.src = roadUrl;
+
+    return { mesh, mat };
+  }
+
+  function updateStreamingTiles(wx, wz) {
+    const cdx = Math.round(wx / TILE_SIZE);
+    const cdy = Math.round(wz / TILE_SIZE);
+    if (cdx === lastCenterDX && cdy === lastCenterDY) return;
+    lastCenterDX = cdx;
+    lastCenterDY = cdy;
+
+    const needed = new Set();
+    for (let dy = cdy - STREAM_R; dy <= cdy + STREAM_R; dy++) {
+      for (let dx = cdx - STREAM_R; dx <= cdx + STREAM_R; dx++) {
+        const key = dx + ',' + dy;
+        needed.add(key);
+        if (!loadedTiles.has(key)) {
+          loadedTiles.set(key, createStreamingTile(dx, dy));
+        }
+      }
+    }
+    for (const [key, rec] of loadedTiles.entries()) {
+      if (!needed.has(key)) {
+        mapGroup.remove(rec.mesh);
+        if (rec.mat.map && rec.mat.map !== fallbackTex) rec.mat.map.dispose();
+        rec.mat.dispose();
+        loadedTiles.delete(key);
+      }
+    }
+  }
+
+  // Far base plane following the plane beneath fog so horizon seam never appears
+  const baseHorizonPlane = new THREE.Mesh(
+    new THREE.PlaneGeometry(3200, 3200),
+    new THREE.MeshBasicMaterial({ color: 0x4b534d })
+  );
+  baseHorizonPlane.rotation.x = -Math.PI * 0.5;
+  baseHorizonPlane.position.y = -0.45;
+  scene.add(baseHorizonPlane);
+
+  // =========================================================================
+  // 5. REALISTIC FOLDED 3D PAPER AIRPLANE
+  // =========================================================================
+  const planeGroup = new THREE.Group();
+  planeGroup.scale.setScalar(1.48);
+  scene.add(planeGroup);
+
+  const verts = [
+    [0.0,  0.03, -1.25], [0.0, -0.03, -0.35], [0.0, -0.28,  0.88], [0.0,  0.05,  0.90],
+    [-0.22, 0.07, 0.90], [ 0.22, 0.07, 0.90], [-0.94, 0.14, 0.84], [ 0.94, 0.14, 0.84],
+    [-1.00, 0.25, 0.78], [ 1.00, 0.25, 0.78]
+  ];
+  const indices = [0,2,4, 0,5,2, 0,4,6, 0,7,5, 0,6,8, 0,9,7];
+  const planeGeom = new THREE.BufferGeometry();
+  const pArr = new Float32Array(verts.length * 3);
+  const uvArr = new Float32Array(verts.length * 2);
+  for (let i = 0; i < verts.length; i++) {
+    pArr[i*3] = verts[i][0]; pArr[i*3+1] = verts[i][1]; pArr[i*3+2] = verts[i][2];
+    uvArr[i*2] = (verts[i][0] + 1.05) / 2.1; uvArr[i*2+1] = (verts[i][2] + 1.3) / 2.25;
+  }
+  planeGeom.setAttribute('position', new THREE.BufferAttribute(pArr, 3));
+  planeGeom.setAttribute('uv', new THREE.BufferAttribute(uvArr, 2));
+  planeGeom.setIndex(indices);
+  planeGeom.computeVertexNormals();
+
+  const paperCanvas = document.createElement('canvas');
+  paperCanvas.width = 256; paperCanvas.height = 256;
+  const pctx = paperCanvas.getContext('2d');
+  pctx.fillStyle = '#fdfaf2'; pctx.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 1600; i++) {
+    pctx.fillStyle = `rgba(90,80,70,${Math.random() * 0.035})`;
+    pctx.fillRect(Math.random() * 256, Math.random() * 256, 2, 1);
+  }
+  const planeMesh = new THREE.Mesh(
+    planeGeom,
+    new THREE.MeshStandardMaterial({
+      color: 0xffffff,
+      map: new THREE.CanvasTexture(paperCanvas),
+      roughness: 0.62,
+      metalness: 0.02,
+      emissive: 0x30241c,
+      emissiveIntensity: 0.16,
+      side: THREE.DoubleSide
+    })
+  );
+  planeMesh.castShadow = true;
+  planeGroup.add(planeMesh);
+
+  const foldPairs = [0,2, 0,4, 0,5, 0,6, 0,7, 0,8, 0,9, 2,4, 2,5, 4,6, 5,7, 6,8, 7,9];
+  const fArr = new Float32Array(foldPairs.length * 3);
+  for (let i = 0; i < foldPairs.length; i++) {
+    const v = verts[foldPairs[i]];
+    fArr[i*3] = v[0]; fArr[i*3+1] = v[1]; fArr[i*3+2] = v[2];
+  }
+  const fGeom = new THREE.BufferGeometry();
+  fGeom.setAttribute('position', new THREE.BufferAttribute(fArr, 3));
+  planeGroup.add(new THREE.LineSegments(fGeom, new THREE.LineBasicMaterial({ color: 0x4a433d, transparent: true, opacity: 0.45 })));
+
+  // Delicate dusk-lit wingtip trails
+  const TRAIL_LEN = 32;
+  function createTrail() {
+    const geom = new THREE.BufferGeometry();
+    geom.setAttribute('position', new THREE.BufferAttribute(new Float32Array(TRAIL_LEN * 3), 3));
+    const line = new THREE.Line(geom, new THREE.LineBasicMaterial({ color: 0xffe4cc, transparent: true, opacity: 0.32 }));
+    line.frustumCulled = false;
+    scene.add(line);
+    return { line, pts: [] };
+  }
+  const leftTrail = createTrail(), rightTrail = createTrail();
+  function updateTrails(pL, pR) {
+    leftTrail.pts.unshift(pL.clone()); rightTrail.pts.unshift(pR.clone());
+    if (leftTrail.pts.length > TRAIL_LEN) leftTrail.pts.pop();
+    if (rightTrail.pts.length > TRAIL_LEN) rightTrail.pts.pop();
+    [leftTrail, rightTrail].forEach(tr => {
+      const arr = tr.line.geometry.attributes.position.array;
+      for (let i = 0; i < TRAIL_LEN; i++) {
+        const pt = tr.pts[Math.min(i, tr.pts.length - 1)] || pL;
+        arr[i*3] = pt.x; arr[i*3+1] = pt.y; arr[i*3+2] = pt.z;
+      }
+      tr.line.geometry.attributes.position.needsUpdate = true;
+    });
+  }
+
+  // Soft dusk clouds high above Mankachar
+  const clouds = [];
+  const cloudMat = new THREE.MeshLambertMaterial({ color: 0xdfbaa8, transparent: true, opacity: 0.48 });
+  for (let i = 0; i < 14; i++) {
+    const cg = new THREE.Group();
+    for (let p = 0; p < 3; p++) {
+      const geo = new THREE.DodecahedronGeometry(9 + Math.random() * 8, 1);
+      geo.scale(2.0, 0.38, 1.15);
+      const m = new THREE.Mesh(geo, cloudMat);
+      m.position.set((p - 1) * 10, (Math.random() - 0.5) * 1.4, (Math.random() - 0.5) * 5);
+      cg.add(m);
+    }
+    cg.position.set((Math.random() - 0.5) * 1200, 145 + Math.random() * 55, (Math.random() - 0.5) * 1200);
+    scene.add(cg);
+    clouds.push(cg);
+  }
+
+  // =========================================================================
+  // 6. ALWAYS-ON AUTOPILOT LOOP OVER MANKACHAR + SEAMLESS MANUAL CONTROL
+  // =========================================================================
+  const routeGPS = [
+    [25.5353, 89.8628, 22],
+    [25.5384, 89.8640, 23],
+    [25.5410, 89.8668, 24],
+    [25.5382, 89.8700, 23],
+    [25.5332, 89.8692, 22],
+    [25.5300, 89.8658, 21],
+    [25.5308, 89.8598, 22],
+    [25.5348, 89.8582, 23]
+  ];
+
+  const circuitCurve = new THREE.CatmullRomCurve3(
+    routeGPS.map(([lat, lon, alt]) => {
+      const p = latLonToWorld(lat, lon);
+      return new THREE.Vector3(p.x, alt, p.z);
+    }),
+    true,
+    'catmullrom',
+    0.5
+  );
+
+  const CIRCUIT_SAMPLES = 220;
+  const circuitSamples = [];
+  for (let i = 0; i < CIRCUIT_SAMPLES; i++) {
+    const t = i / CIRCUIT_SAMPLES;
+    circuitSamples.push({ t, pt: circuitCurve.getPointAt(t) });
+  }
+
+  const startPt = circuitCurve.getPointAt(0);
+  const nextPt = circuitCurve.getPointAt(0.015);
+  const initDir = new THREE.Vector3().subVectors(nextPt, startPt).normalize();
+
+  const plane = {
+    pos: startPt.clone(),
+    vel: new THREE.Vector3(),
+    speed: 20.0,
+    pitch: 0,
+    yaw: Math.atan2(-initDir.x, -initDir.z),
+    roll: 0,
+    pitchVel: 0,
+    rollVel: 0,
+    wobblePhase: 0
+  };
+
+  // Controls: WASD / Arrow Keys + Click/Touch Drag anywhere (zero on-screen UI)
+  const keys = {};
+  const input = { smoothX: 0, smoothY: 0 };
+  let manualIdleTime = 99;
+  let dragging = false, dragOx = 0, dragOy = 0, dragCx = 0, dragCy = 0;
+
+  window.addEventListener('keydown', (e) => {
+    const c = e.code;
+    if (c === 'ArrowUp' || c === 'ArrowDown' || c === 'ArrowLeft' || c === 'ArrowRight') e.preventDefault();
+    keys[c] = true;
+    audio.init();
+  });
+  window.addEventListener('keyup', (e) => { keys[e.code] = false; });
+  window.addEventListener('blur', () => {
+    Object.keys(keys).forEach(k => { keys[k] = false; });
+    dragging = false;
+  });
+
+  renderer.domElement.addEventListener('mousedown', (e) => {
+    window.focus();
+    audio.init();
+    dragging = true;
+    dragOx = dragCx = e.clientX;
+    dragOy = dragCy = e.clientY;
+  });
+  window.addEventListener('mousemove', (e) => {
+    if (!dragging) return;
+    dragCx = e.clientX; dragCy = e.clientY;
+  });
+  window.addEventListener('mouseup', () => { dragging = false; });
+
+  renderer.domElement.addEventListener('touchstart', (e) => {
+    audio.init();
+    const t = e.touches[0];
+    dragging = true;
+    dragOx = dragCx = t.clientX;
+    dragOy = dragCy = t.clientY;
+  }, { passive: true });
+  renderer.domElement.addEventListener('touchmove', (e) => {
+    if (!dragging) return;
+    const t = e.touches[0];
+    dragCx = t.clientX; dragCy = t.clientY;
+  }, { passive: true });
+  window.addEventListener('touchend', () => { dragging = false; });
+
+  function wrapAngle(a) {
+    while (a > Math.PI) a -= Math.PI * 2;
+    while (a < -Math.PI) a += Math.PI * 2;
+    return a;
+  }
+
+  function updatePhysics(dt) {
+    let tx = 0, ty = 0;
+    if (keys['KeyA'] || keys['ArrowLeft']) tx -= 1;
+    if (keys['KeyD'] || keys['ArrowRight']) tx += 1;
+    if (keys['KeyW'] || keys['ArrowUp']) ty += 1;
+    if (keys['KeyS'] || keys['ArrowDown']) ty -= 1;
+    if (dragging) {
+      tx += Math.max(-1, Math.min(1, (dragCx - dragOx) / 50));
+      ty += Math.max(-1, Math.min(1, -(dragCy - dragOy) / 50));
+    }
+    tx = Math.max(-1, Math.min(1, tx));
+    ty = Math.max(-1, Math.min(1, ty));
+
+    if (Math.abs(tx) > 0.05 || Math.abs(ty) > 0.05) manualIdleTime = 0;
+    else manualIdleTime += dt;
+
+    const r = 1 - Math.exp(-8.0 * dt);
+    input.smoothX += (tx - input.smoothX) * r;
+    input.smoothY += (ty - input.smoothY) * r;
+
+    const p = plane.pos;
+    let desiredRoll = -input.smoothX * 0.85;
+    let desiredPitch = input.smoothY * 0.55;
+
+    // Always-on autopilot smoothly resumes 1.2s after manual input stops
+    if (manualIdleTime > 1.2) {
+      let bestIdx = 0, bestD = Infinity;
+      for (let i = 0; i < CIRCUIT_SAMPLES; i++) {
+        const sp = circuitSamples[i].pt;
+        const d = (p.x - sp.x) * (p.x - sp.x) + (p.z - sp.z) * (p.z - sp.z);
+        if (d < bestD) { bestD = d; bestIdx = i; }
+      }
+      const lookPt = circuitCurve.getPointAt((circuitSamples[bestIdx].t + 0.032) % 1.0);
+      const desiredYaw = Math.atan2(-(lookPt.x - p.x), -(lookPt.z - p.z));
+      const yawErr = wrapAngle(desiredYaw - plane.yaw);
+      desiredRoll = Math.max(-0.76, Math.min(0.76, yawErr * 1.12));
+      desiredPitch = Math.max(-0.32, Math.min(0.35, (lookPt.y - p.y) * 0.06));
+    }
+
+    plane.rollVel += (desiredRoll - plane.roll) * 18 * dt;
+    plane.rollVel *= Math.exp(-6.0 * dt);
+    plane.roll = Math.max(-0.95, Math.min(0.95, plane.roll + plane.rollVel * dt));
+
+    plane.pitchVel += (desiredPitch - plane.pitch) * 14 * dt;
+    plane.pitchVel *= Math.exp(-5.6 * dt);
+    plane.pitch = Math.max(-0.55, Math.min(0.55, plane.pitch + plane.pitchVel * dt));
+
+    const turnRate = Math.sin(plane.roll) * (1.35 + Math.min(0.55, plane.speed / 26));
+    plane.yaw = wrapAngle(plane.yaw + turnRate * dt);
+
+    // Keep infinite satellite tiles, sky dome, and horizon plane centered seamlessly on the plane
+    updateStreamingTiles(p.x, p.z);
+    skyDome.position.set(p.x, 0, p.z);
+    baseHorizonPlane.position.set(p.x, -0.45, p.z);
+
+    const pitchAccel = -Math.sin(plane.pitch) * 7.2;
+    plane.speed = Math.max(13.0, Math.min(30.0, plane.speed + (pitchAccel + 4.4 - 0.011 * plane.speed * plane.speed) * dt));
+
+    const cosP = Math.cos(plane.pitch);
+    plane.vel.set(
+      -Math.sin(plane.yaw) * cosP * plane.speed,
+      Math.sin(plane.pitch) * plane.speed,
+      -Math.cos(plane.yaw) * cosP * plane.speed
+    );
+    p.addScaledVector(plane.vel, dt);
+
+    // Never crashes: smooth altitude cushion
+    if (p.y < 6.0) {
+      p.y += (6.0 - p.y) * Math.min(1, dt * 8.0);
+      plane.pitch = Math.max(plane.pitch, 0.05);
+    }
+    if (p.y > 95) p.y -= (p.y - 95) * Math.min(1, dt * 3.0);
+
+    plane.wobblePhase += dt * 3.6;
+    planeGroup.position.copy(p);
+    planeGroup.rotation.order = 'YXZ';
+    planeGroup.rotation.y = plane.yaw;
+    planeGroup.rotation.x = plane.pitch + Math.cos(plane.wobblePhase * 0.8) * 0.012;
+    planeGroup.rotation.z = plane.roll + Math.sin(plane.wobblePhase) * 0.022;
+
+    updateTrails(
+      new THREE.Vector3(-0.94, 0.14, 0.84).applyMatrix4(planeGroup.matrixWorld),
+      new THREE.Vector3(0.94, 0.14, 0.84).applyMatrix4(planeGroup.matrixWorld)
+    );
+  }
+
+  // Always Aerial Camera
+  const camTarget = new THREE.Vector3();
+  const camLook = new THREE.Vector3();
+
+  function updateAerialCamera(dt) {
+    const p = plane.pos;
+    const sinY = Math.sin(plane.yaw), cosY = Math.cos(plane.yaw);
+    camTarget.set(p.x + sinY * 32, p.y + 24, p.z + cosY * 32);
+    camera.position.lerp(camTarget, 1 - Math.exp(-5.0 * dt));
+
+    camLook.set(p.x - sinY * 14, p.y - 2.5, p.z - cosY * 14);
+    camera.lookAt(camLook);
+    camera.rotation.z += plane.roll * 0.045;
+
+    sunLight.position.set(p.x + sunDir.x * 260, sunDir.y * 260 + 45, p.z + sunDir.z * 260);
+    sunLight.target.position.set(p.x, 0, p.z);
+    sunLight.target.updateMatrixWorld();
+  }
+
+  function onResize() {
+    const w = container.clientWidth || window.innerWidth;
+    const h = container.clientHeight || window.innerHeight;
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h);
+  }
+  window.addEventListener('resize', onResize);
+
+  let rafId = null, lastTime = 0;
+  function animate(now) {
+    rafId = requestAnimationFrame(animate);
+    const dt = Math.min(0.05, lastTime ? (now - lastTime) * 0.001 : 0.016);
+    lastTime = now;
+
+    for (let i = 0; i < clouds.length; i++) {
+      clouds[i].position.x += 0.7 * dt;
+      if (clouds[i].position.x > 650) clouds[i].position.x = -650;
+    }
+
+    updatePhysics(dt);
+    updateAerialCamera(dt);
+    audio.update(plane.speed);
+    renderer.render(scene, camera);
+  }
+
+  window.onload = function () {
+    updateStreamingTiles(plane.pos.x, plane.pos.z);
+    camera.position.set(plane.pos.x + Math.sin(plane.yaw) * 32, plane.pos.y + 24, plane.pos.z + Math.cos(plane.yaw) * 32);
+    camera.lookAt(plane.pos.x - Math.sin(plane.yaw) * 14, plane.pos.y - 2.5, plane.pos.z - Math.cos(plane.yaw) * 14);
+    onResize();
+    if (rafId !== null) cancelAnimationFrame(rafId);
+    lastTime = performance.now();
+    rafId = requestAnimationFrame(animate);
+  };
+})();
+</script>
 </body>
 </html>
